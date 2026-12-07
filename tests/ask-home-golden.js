@@ -59,7 +59,7 @@ const G = {
   "ng-hours": ["ok but what are the opening hours", "ninja gym hours?", "open on sunday?", "is it open every day"],
   "ng-where": ["where is the gym exactly", "is it in chaweng or lamai", "ninjagym google maps"],
   "ng-ages": ["how old my son need be", "how long is a kids class", "what do kids learn there"],
-  "ng-camps": ["summer camp?", "can i stay and wait", "what is a drop off session"],
+  "ng-camps": ["summer camp?", "can i stay and wait", "what is a drop off session", "how does the day pass work"],
   "ng-price": ["price for kids class", "how much per month for kids", "first class free?"],
   "ng-pay": ["can i pay by promptpay", "cash ok?", "can i pay with visa"],
   "ng-adults": ["can parents train too", "can adult play ninjagym"],
