@@ -86,6 +86,7 @@ const SUBJECTS: Record<string, string> = {
   hininja: 'The HI Ninja side',
   paid: 'Paid by PromptPay',
   site: 'A Bangkok site find',
+  samui: 'A Samui Roadmap question',
   plan: 'An HI Ninja training plan',
   other: 'Something else',
 };
@@ -107,6 +108,13 @@ const PLAN_VIA = 'the Ninja Menu on the course page'; // was ricktew.com/hininja
  *  Rick, the same evening: "we do not need your name and email just ask about the
  *  location": a site find carries the place in "name" and no email (no Reply-To). */
 const SITE_VIA = 'the location search on ricktew.com/partners/locations/';
+
+/** A question from the Samui Roadmap (12 Dec 2026, Rick: "we should create an agent or
+ *  have Kuno available to ask questions (it goes to email in tewbedo)"). The private page
+ *  at /partners/samui/ posts subject "samui". The mail reads "Samui Roadmap: <name>", with
+ *  Reply-To the sender, and is marked Auto-Submitted with X-Samui-Roadmap, so the Ninja
+ *  Agent does not draft an answer to a business deal; Rick answers it himself. */
+const SAMUI_VIA = 'the Samui Roadmap page on ricktew.com/partners/samui/';
 
 /** The PromptPay Paid press (17 Oct 2026, Rick: "I am allowing our promptpay
  *  option for those living in thailand to buy our services"; the Dojo's kit,
@@ -237,7 +245,7 @@ const CAPS = {
   mailbox: { perVisitorHour: 5, replyDay: 100, perDay: 300 },
   notice: { perVisitorHour: 10, replyDay: 0, perDay: 300 },
 };
-const NOTICES = ['paid', 'plan', 'site'];
+const NOTICES = ['paid', 'plan', 'site', 'samui'];
 const HELD_LINE = 'More than 100 messages came in today, so the Ninja Agent did not answer this one. Answer it by hand if it is real.';
 // A question with a link in it is held for a person too (3 Nov 2026, the Digital Dojo's
 // note carried by TEWBEDO: the kit's gauntlet now counts links on every message, and its
@@ -295,13 +303,13 @@ function mailRoute(origin: string | null, to?: string, from?: string) {
 
 async function sendMail(f: {
   name: string; email: string; subjectLabel: string; message: string; sourceLabel: string; sku: string;
-  adCampaign: string; adClick: string; site: boolean; plan: boolean; held: '' | 'day' | 'link'; origin: string | null;
+  adCampaign: string; adClick: string; site: boolean; plan: boolean; samui: boolean; held: '' | 'day' | 'link'; origin: string | null;
 }) {
   const key = Deno.env.get('RESEND_API_KEY');
   const { to, from, tewbedo } = mailRoute(f.origin, Deno.env.get('CONTACT_TO'), Deno.env.get('CONTACT_FROM'));
   if (!key || !to || !from) throw new Error('mail_not_configured');
 
-  const via = f.sku ? 'the PromptPay card on ricktew.com' : f.site ? SITE_VIA : f.plan ? PLAN_VIA : tewbedo ? 'the mailbox on tewbedo.com/aininja/' : 'the mailbox on ricktew.com/aininja/';
+  const via = f.sku ? 'the PromptPay card on ricktew.com' : f.site ? SITE_VIA : f.plan ? PLAN_VIA : f.samui ? SAMUI_VIA : tewbedo ? 'the mailbox on tewbedo.com/aininja/' : 'the mailbox on ricktew.com/aininja/';
   const row = (label: string, value: string) =>
     `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top">${label}</td>` +
     `<td style="padding:4px 0">${value}</td></tr>`;
@@ -342,6 +350,7 @@ async function sendMail(f: {
     ...(f.sku ? { 'Auto-Submitted': 'auto-generated', 'X-PromptPay-Sku': f.sku } : {}),
     ...(f.site ? { 'Auto-Submitted': 'auto-generated', 'X-Site-Find': 'bangkok' } : {}),
     ...(f.plan ? { 'Auto-Submitted': 'auto-generated', 'X-HI-Plan': 'hininja' } : {}),
+    ...(f.samui ? { 'Auto-Submitted': 'auto-generated', 'X-Samui-Roadmap': 'question' } : {}),
     ...(f.held ? { 'Auto-Submitted': 'auto-generated', 'X-Mailbox-Held': f.held } : {}),
     ...(f.adCampaign ? { 'X-Ad-Campaign': f.adCampaign } : {}),
     ...(f.adClick ? { 'X-Ad-Click': f.adClick } : {}),
@@ -364,7 +373,7 @@ async function sendMail(f: {
       // Reply-to is the visitor. TEWBEDO reads this to set the ticket
       // contact, so The Ninja Agent's reply reaches the person who wrote in.
       ...(f.email ? { reply_to: oneLine(f.email, MAX.email) } : {}),
-      subject: oneLine(f.sku ? `Paid PromptPay ${f.sku}: ${subjectName}` : f.site ? `Bangkok site find: ${subjectName}` : f.plan ? `HI Ninja plan: ${subjectName}` : `AI Ninja ${f.subjectLabel}: ${subjectName}`, 180),
+      subject: oneLine(f.sku ? `Paid PromptPay ${f.sku}: ${subjectName}` : f.site ? `Bangkok site find: ${subjectName}` : f.plan ? `HI Ninja plan: ${subjectName}` : f.samui ? `Samui Roadmap: ${subjectName}` : `AI Ninja ${f.subjectLabel}: ${subjectName}`, 180),
       html,
       text,
       // A Paid notice is for Rick to check at the bank, not for the Ninja
@@ -487,7 +496,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    await sendMail({ name, email, subjectLabel, message, sourceLabel, sku: paidSku, adCampaign, adClick, site: subjectKey === 'site', plan: subjectKey === 'plan', held, origin });
+    await sendMail({ name, email, subjectLabel, message, sourceLabel, sku: paidSku, adCampaign, adClick, site: subjectKey === 'site', plan: subjectKey === 'plan', samui: subjectKey === 'samui', held, origin });
   } catch (e) {
     // The mail pipe being down must never reach the visitor. They get the
     // same confirmation and the message survives in the log. Note the SDK

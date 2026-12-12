@@ -342,6 +342,38 @@ console.log('-- a Bangkok site find, through the real handler');
   gate.length = 0;
 }
 
+// ---- A Samui Roadmap question (12 Dec 2026): the ask box on /partners/samui/ ----
+// Subject "samui": "Samui Roadmap: <name>", Reply-To the sender, marked Auto-Submitted with
+// X-Samui-Roadmap so the Ninja Agent does not draft an answer; an email is still required.
+console.log('');
+console.log('-- a Samui Roadmap question, through the real handler');
+{
+  const say = (ok, label, got) => { console.log((ok ? '  PASS  ' : '  FAIL  ') + label); if (!ok) { bad++; console.log('          got', JSON.stringify(got)); } };
+  gate.length = 0;
+  const post = async (body, ip) => {
+    sent = null;
+    await handler(new Request('https://x/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://ricktew.com', 'x-forwarded-for': ip },
+      body: JSON.stringify({ name: 'Jamie Lee', email: 'jamie.lee@gmail.com', subject: 'samui', website: '', elapsedMs: 30000, source: '',
+        message: 'Could the deposit paper be ready before we fly home?', ...body }),
+    }));
+    return sent;
+  };
+  const m = await post({}, '6.6.6.1');
+  say(m && m.subject === 'Samui Roadmap: Jamie Lee', 'a Samui question: subject "Samui Roadmap: <name>"', m && m.subject);
+  say(m && m.reply_to === 'jamie.lee@gmail.com', 'a Samui question: Reply-To the sender', m && m.reply_to);
+  say(m && m.headers && m.headers['Auto-Submitted'] === 'auto-generated' && m.headers['X-Samui-Roadmap'] === 'question',
+    'a Samui question is marked Auto-Submitted with X-Samui-Roadmap, so the Ninja Agent does not answer it', m && m.headers);
+  say(m && m.text.includes('Via: the Samui Roadmap page on ricktew.com/partners/samui/') && m.text.includes('deposit paper'),
+    'a Samui question says where it came from and carries the question', m && m.text);
+  const noMail = await post({ email: '' }, '6.6.6.2');
+  say(noMail === null, 'a Samui question without an email is dropped', noMail && noMail.subject);
+  const evil = await post({ name: '<script>x</script> Jamie' }, '6.6.6.3');
+  say(evil && !evil.subject.includes('<') && !evil.html.includes('<script>'), 'a Samui question escapes markup in the name', evil && evil.subject);
+  gate.length = 0;
+}
+
 // ---- A training plan from the Ninja Menu on /hininja/ (25 Oct 2026) ----
 // Subject "plan": "HI Ninja plan: <name>", Reply-To the visitor, marked Auto-Submitted
 // with X-HI-Plan (the Ninja Agent does not answer while they pay), Via the Ninja Menu.
