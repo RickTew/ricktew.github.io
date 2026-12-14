@@ -363,6 +363,7 @@ console.log('-- a Samui Roadmap question, through the real handler');
   const m = await post({}, '6.6.6.1');
   say(m && m.subject === 'Samui Roadmap: Jamie Lee', 'a Samui question: subject "Samui Roadmap: <name>"', m && m.subject);
   say(m && m.reply_to === 'jamie.lee@gmail.com', 'a Samui question: Reply-To the sender', m && m.reply_to);
+  say(m && Array.isArray(m.to) && m.to.length === 1 && m.to[0] === 'hi@ricktew.com', 'a Samui question goes to hi@ricktew.com, so Rick answers as himself, not as the Ninja Agent', m && m.to);
   say(m && m.headers && m.headers['Auto-Submitted'] === 'auto-generated' && m.headers['X-Samui-Roadmap'] === 'question',
     'a Samui question is marked Auto-Submitted with X-Samui-Roadmap, so the Ninja Agent does not answer it', m && m.headers);
   say(m && m.text.includes('Via: the Samui Roadmap page on ricktew.com/partners/samui/') && m.text.includes('deposit paper'),

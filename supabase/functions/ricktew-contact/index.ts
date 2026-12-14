@@ -115,6 +115,10 @@ const SITE_VIA = 'the location search on ricktew.com/partners/locations/';
  *  Reply-To the sender, and is marked Auto-Submitted with X-Samui-Roadmap, so the Ninja
  *  Agent does not draft an answer to a business deal; Rick answers it himself. */
 const SAMUI_VIA = 'the Samui Roadmap page on ricktew.com/partners/samui/';
+/** Rick's own mailbox, not the Ninja Agent's (14 Dec 2026, Rick's pick "Send it to hi@ricktew.com"):
+ *  TEWBEDO replies from the address a mail arrived on, and aininja@ signs as "The Ninja Agent",
+ *  so his own answers to the family went out under the agent's name. */
+const SAMUI_TO = 'hi@ricktew.com';
 
 /** The PromptPay Paid press (17 Oct 2026, Rick: "I am allowing our promptpay
  *  option for those living in thailand to buy our services"; the Dojo's kit,
@@ -306,7 +310,9 @@ async function sendMail(f: {
   adCampaign: string; adClick: string; site: boolean; plan: boolean; samui: boolean; held: '' | 'day' | 'link'; origin: string | null;
 }) {
   const key = Deno.env.get('RESEND_API_KEY');
-  const { to, from, tewbedo } = mailRoute(f.origin, Deno.env.get('CONTACT_TO'), Deno.env.get('CONTACT_FROM'));
+  const route = mailRoute(f.origin, Deno.env.get('CONTACT_TO'), Deno.env.get('CONTACT_FROM'));
+  const { from, tewbedo } = route;
+  const to = f.samui ? SAMUI_TO : route.to;
   if (!key || !to || !from) throw new Error('mail_not_configured');
 
   const via = f.sku ? 'the PromptPay card on ricktew.com' : f.site ? SITE_VIA : f.plan ? PLAN_VIA : f.samui ? SAMUI_VIA : tewbedo ? 'the mailbox on tewbedo.com/aininja/' : 'the mailbox on ricktew.com/aininja/';
