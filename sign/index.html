@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offse
     <ul class="who" id="who"></ul>
     <form id="form" hidden novalidate>
       <h2 id="formTitle"></h2>
-      <label for="name">Type your full name</label>
+      <label for="name">Type your full legal name, as in your passport</label>
       <input type="text" id="name" autocomplete="name" maxlength="120" aria-describedby="err">
       <label class="tick"><input type="checkbox" id="agree"><span id="agreeText"></span></label>
       <button class="go" id="go" type="submit">Sign</button>
@@ -117,14 +117,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offse
     already: "This was already signed with your link.",
     withdrawn: "This paper was taken back, so it cannot be signed.",
     closed: "The time to sign is over, so nothing changed.",
-    name: "Please type your full name.",
+    name: "Please type your full legal name, first and last name, as in your passport.",
     text: "The text changed while the page was open. Please read it again, then sign."
   };
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
     if (busy) return;
     var name = $("name").value.trim();
-    if (name.length < 3) { $("err").textContent = says.name; $("name").focus(); return; }
+    if (name.length < 3 || !/\S\s+\S/.test(name)) { $("err").textContent = says.name; $("name").focus(); return; }
     if (!$("agree").checked) { $("err").textContent = "Please tick the box if you agree."; $("agree").focus(); return; }
     busy = true; $("go").disabled = true; $("go").textContent = "Signing..."; $("err").textContent = "";
     call("paper_sign", { p_key: key, p_name: name, p_hash: now.hash }).then(function (r) {
