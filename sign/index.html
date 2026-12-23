@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- An empty shell. This repo is public, so no paper is ever written here: the words open only
+     with a private link, and the key in that link (after the #) is never sent to this site. -->
+<title>A paper to sign</title>
+<link href="/assets/fonts/nunito-fraunces-29e533.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#1c2b41;font-family:"Nunito","Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+.sheet{background:#fff;border:1px solid #d8e0ea;border-radius:14px;padding:32px 34px}
+h1{font-size:28px;line-height:1.25;margin:0 0 14px}
+h2{font-size:20px;margin:30px 0 10px}
+ol{padding-left:26px;margin:18px 0 0}li{margin:0 0 14px;padding-left:4px}
+.note{border-radius:10px;padding:14px 16px;margin:0 0 18px;font-weight:700}
+.ok{background:#e4f4e8;color:#1f6137}.info{background:#e8effa;color:#234a82}.stop{background:#fbeceb;color:#95302b}
+.who{list-style:none;padding:0;margin:0}.who li{border-top:1px solid #e3e9f1;padding:12px 0;margin:0}
+.who b,.who span{display:block}.who span{color:#5a6b82;font-size:16px}
+.who .name{font-family:"Fraunces",Georgia,serif;font-size:23px;color:#1c2b41}
+label{display:block;font-weight:700;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:13px 14px;border:2px solid #9fb0c6;border-radius:10px;background:#fff;color:inherit}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;margin:18px 0}
+.tick input{width:24px;height:24px;margin:2px 0 0;flex:none}
+button{font:inherit;font-weight:800;border-radius:10px;padding:14px 24px;border:2px solid #1f5fbf;cursor:pointer}
+.go{background:#1f5fbf;color:#fff;font-size:20px;width:100%}.go:disabled{opacity:.6;cursor:default}
+.copy{background:#fff;color:#1f5fbf;margin-top:20px}
+button:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+.err{color:#95302b;font-weight:700;margin:12px 0 0;min-height:1.5em}
+.small{font-size:15px;color:#5a6b82;margin:14px 0 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:520px){.sheet{padding:24px 20px}h1{font-size:25px}}
+@media print{body{background:#fff;font-size:12pt}main{padding:0}.sheet{border:0;padding:0}form,.copy{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sheet" id="wait"><p id="waitText">Opening the paper...</p></div>
+  <div class="sheet" id="paper" hidden>
+    <p class="note" id="state" role="status" hidden></p>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <ol id="points"></ol>
+    <h2>Signatures</h2>
+    <ul class="who" id="who"></ul>
+    <form id="form" hidden novalidate>
+      <h2 id="formTitle"></h2>
+      <label for="name">Type your full name</label>
+      <input type="text" id="name" autocomplete="name" maxlength="120" aria-describedby="err">
+      <label class="tick"><input type="checkbox" id="agree"><span id="agreeText"></span></label>
+      <button class="go" id="go" type="submit">Sign</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="small">With your signature we keep your name, the time and the internet address you signed from.</p>
+    </form>
+    <button class="copy" id="copy" type="button">Save or print a copy</button>
+    <p class="small" id="print"></p>
+  </div>
+</main>
+<script>
+(function () {
+  var API = "https://qegfhbseccinnxnzfhxw.supabase.co/rest/v1/rpc/";
+  var PUB = "sb_publishable_zSipLXYeyqF7-zzO63yisA_fPtUkXnZ";
+  var key = (location.hash.match(/^#([0-9a-f]{64})$/) || [])[1];
+  var $ = function (id) { return document.getElementById(id); };
+  var now = null, busy = false;
+  function call(fn, body) {
+    return fetch(API + fn, { method: "POST", cache: "no-store", headers: { apikey: PUB, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  }
+  function when(t) {
+    return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }) + " (Bangkok time)";
+  }
+  function put(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+  function note(text, cls) { var s = $("state"); s.textContent = text; s.className = "note " + cls; s.hidden = !text; }
+  function show(p) {
+    now = p;
+    document.title = p.title;
+    $("title").textContent = p.title; $("intro").textContent = p.intro;
+    $("points").replaceChildren.apply($("points"), p.points.map(function (t) { return put("li", t); }));
+    $("who").replaceChildren.apply($("who"), p.people.map(function (x) {
+      var li = document.createElement("li");
+      li.appendChild(put("b", x.name));
+      li.appendChild(put("span", x.signs_for));
+      if (x.signed_at) { li.appendChild(put("span", x.signed_name, "name")); li.appendChild(put("span", "Signed " + when(x.signed_at))); }
+      else li.appendChild(put("span", p.state === "open" ? "Not signed yet" : "Not signed"));
+      return li;
+    }));
+    var left = p.people.filter(function (x) { return !x.signed_at; }).map(function (x) { return x.name; });
+    if (p.state === "signed") note("Everybody has signed. This paper counts from " + when(p.people.map(function (x) { return x.signed_at; }).sort().pop()) + ".", "ok");
+    else if (p.state === "withdrawn") note("This paper was taken back. Nothing changed.", "stop");
+    else if (p.state === "closed") note("This closed on " + when(p.closes_at) + ". Not everybody had signed, so nothing changed.", "stop");
+    else if (p.me.signed) note("Thank you, you have signed. Still to sign: " + left.join(" and ") + ".", "ok");
+    else note("You can sign until " + when(p.closes_at) + ".", "info");
+    $("form").hidden = !(p.state === "open" && !p.me.signed);
+    $("formTitle").textContent = "Sign here, " + p.me.name;
+    $("agreeText").textContent = "I have read this paper and I agree. I sign " + p.me.signs_for.charAt(0).toLowerCase() + p.me.signs_for.slice(1) + ".";
+    $("print").textContent = "Fingerprint of this text: " + p.hash;
+    $("wait").hidden = true; $("paper").hidden = false;
+  }
+  function stop(text) { $("waitText").textContent = text; $("wait").hidden = false; $("paper").hidden = true; }
+  function load(quiet) {
+    return call("paper_open", { p_key: key }).then(function (p) {
+      if (!p) return stop("This link does not open a paper. Please use the whole link from your email.");
+      show(p);
+    }).catch(function () { if (!quiet) stop("The paper could not be opened. Please check your internet and open the link again."); });
+  }
+  if (!key) stop("This link does not open a paper. Please use the whole link from your email.");
+  else { load(false); setInterval(function () { if (!busy && !document.hidden && now && now.state === "open") load(true); }, 20000); }
+  window.addEventListener("hashchange", function () { location.reload(); });
+  $("copy").addEventListener("click", function () { window.print(); });
+  var says = {
+    link: "This link does not work. Please open the link from your email again.",
+    already: "This was already signed with your link.",
+    withdrawn: "This paper was taken back, so it cannot be signed.",
+    closed: "The time to sign is over, so nothing changed.",
+    name: "Please type your full name.",
+    text: "The text changed while the page was open. Please read it again, then sign."
+  };
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var name = $("name").value.trim();
+    if (name.length < 3) { $("err").textContent = says.name; $("name").focus(); return; }
+    if (!$("agree").checked) { $("err").textContent = "Please tick the box if you agree."; $("agree").focus(); return; }
+    busy = true; $("go").disabled = true; $("go").textContent = "Signing..."; $("err").textContent = "";
+    call("paper_sign", { p_key: key, p_name: name, p_hash: now.hash }).then(function (r) {
+      if (r.ok) return load(false).then(function () { window.scrollTo(0, 0); });
+      return load(true).then(function () { $("err").textContent = says[r.error] || "That did not work. Please try again."; if (r.error === "text") $("agree").checked = false; });
+    }).catch(function () { $("err").textContent = "No answer from the server. Please check your internet and press Sign again."; })
+      .then(function () { busy = false; $("go").disabled = false; $("go").textContent = "Sign"; });
+  });
+})();
+</script>
+</body>
+</html>
