@@ -77,6 +77,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offse
   function put(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
   function note(text, cls) { var s = $("state"); s.textContent = text; s.className = "note " + cls; s.hidden = !text; }
   function show(p) {
+    // New words while the page is open: the tick comes off, so they are read before signing.
+    if (now && now.hash !== p.hash) { $("agree").checked = false; $("err").textContent = says.text; window.scrollTo(0, 0); }
     now = p;
     document.title = p.title;
     $("title").textContent = p.title; $("intro").textContent = p.intro;
@@ -118,7 +120,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offse
     withdrawn: "This paper was taken back, so it cannot be signed.",
     closed: "The time to sign is over, so nothing changed.",
     name: "Please type your full legal name, first and last name, as in your passport.",
-    text: "The text changed while the page was open. Please read it again, then sign."
+    text: "The text was changed while the page was open. Please read it again, tick the box and sign."
   };
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
