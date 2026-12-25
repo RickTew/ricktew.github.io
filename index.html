@@ -214,6 +214,9 @@ h1,h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;line-height:1.04;l
 .part h2{margin-top:10px;font-size:clamp(30px,5vw,50px);font-weight:900;overflow-wrap:break-word}
 .part-text > p:not(.eyebrow){margin-top:14px;font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:var(--body);max-width:34em}
 .part-text h3{margin:26px 0 0;font-size:clamp(20px,2.3vw,23px);font-weight:800}
+.part figure.said{aspect-ratio:auto;overflow:visible;margin:22px 0 0;padding:22px 24px;border-radius:12px;background:var(--panel)}
+.said blockquote{margin:0 0 8px;font-size:17px;line-height:1.65;color:var(--ink)}
+.said figcaption{color:var(--muted);font-size:15px}
 .talks{margin:12px 0 0;padding-left:22px;font-size:17px;line-height:1.65;color:var(--body);columns:2;column-gap:36px}
 .talks li{break-inside:avoid}
 @media (max-width:700px){ .talks{columns:1} }
@@ -2537,7 +2540,10 @@ main .old .btn{margin:6px 10px 6px 0}
       <figure><img src="/aininja/assets/story/ninjagym/gym-trapeze-tires.webp" alt="A young ninja swinging on the rings at NinjaGym, red and blue tires behind" width="576" height="360" loading="lazy"></figure>
       <div class="part-text">
         <p>Drop-off sessions, day camps and birthday parties. It runs on an app I built: check-ins, memberships, bookings and the shop.</p>
-        <p class="part-go"><a class="go" href="https://ninjagym.com/" target="_blank" rel="noopener">Go to NinjaGym</a><a class="up" href="#menu">Back to the ring</a></p>
+        <p>My staff, the Guides, run the sessions. I taught kids for many years in a dojo, starting as a teen.</p>
+        <!-- Rick, 25 Dec 2026: "Quote, your line and a link". A public Google review, the reviewer's own words. -->
+        <figure class="said"><blockquote>&ldquo;you can leave your kids with them without worrying.&rdquo;</blockquote><figcaption>Sakarin N., five stars on Google</figcaption></figure>
+        <p class="part-go"><a class="go" href="https://ninjagym.com/" target="_blank" rel="noopener">Go to NinjaGym</a><a class="also" href="https://www.google.com/maps/place/?q=place_id:ChIJLSmnw4zxVDARl8-A9_VYWAU" target="_blank" rel="noopener">All the Google reviews</a><a class="up" href="#menu">Back to the ring</a></p>
       </div>
     </div>
   </section>
