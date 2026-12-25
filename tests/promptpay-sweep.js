@@ -1,6 +1,7 @@
 /* The PromptPay option for payers in Thailand (17 Oct 2026), walked end to
    end. Serve the repo on 8765 first:
      python3 -m http.server 8765   then   node tests/promptpay-sweep.js
+   Faster, the two halves at once: DEV=desktop node ... & DEV=phone node ... & wait
    The mailbox endpoint is mocked: nothing is sent. Desktop and phone:
    - every Buy page's PromptPay button reaches its card with the right SKU,
      and a post's ?src= rides along (the GNS page tags it gns);
@@ -63,6 +64,7 @@ const flag = m => found.push(m);
 
   const b = await chromium.launch();
   for (const [dev, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["phone", devices["iPhone 13"]]]) {
+    if (process.env.DEV && process.env.DEV !== dev) continue;   // DEV=desktop and DEV=phone side by side; neither set runs both
     const ctx = await b.newContext({ ...opts, locale: "en-US" });
     let posts = [];
     // A visit from Thailand, for the walk below.

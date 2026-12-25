@@ -65,7 +65,7 @@
     },
     "HIN-GNS-2W": {
       door: "hi", thb: 69999, kind: "weeks",
-      name: { en: "Martial Arts Ninja Course, 2 weeks", th: "Martial Arts Ninja Course 2 สัปดาห์" },
+      name: { en: "Martial Art Ninja Course, 2 weeks", th: "Martial Art Ninja Course 2 สัปดาห์" },
       gnsName: { en: "Gooffy Ninja ShhT!!, 2 weeks", th: "Gooffy Ninja ShhT!! 2 สัปดาห์" }, /* a buyer from NerdHostel's GNS page (src=gns) keeps its name, as at the checkout */ /* no place in a payment name (Rick, 19 Oct 2026); the checkout's name since 29 Oct 2026 (his click), was Gooffy Ninja ShhT!! */
       field: { en: "Arrival date", th: "วันที่มาถึง" }, type: "date",
       back: "/hininja/#price"
@@ -148,7 +148,7 @@
   function render() {
     var w = WORDS[lang];
     document.documentElement.lang = lang;
-    document.title = w.title + (door === "hi" ? " | Martial Arts Ninja Course | Rick Tew" : " | AI Ninja | Rick Tew");
+    document.title = w.title + (door === "hi" ? " | Martial Art Ninja Course | Rick Tew" : " | AI Ninja | Rick Tew");
     $("t-title").textContent = w.title;
     $("lang").textContent = w.lang;
     if (!item) {

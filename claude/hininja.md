@@ -410,3 +410,19 @@ for a private group training program that is 2 hours per day physical and up to 
   The offer's words are ricktew.com's #p-ninja-course (f9ea313), in the third person. Mastery, Instructor, the belt program's 2 months and price, the stays, the deposit, the checkout links, the small-group lines and the November friend promo are off the page. The belts (yellow to red, a certificate per belt, never in a set time), the system, Rick's record, the WinJitsu box (as the app and the two ways to train from home) and the student quotes stay. The Ninja Menu keeps the Ninja Week and ends on "Reserve a spot", which carries the picks into the request. Its "plan" mail to ricktew-contact stopped. Kuno's ask.js has 44 answers from the page's own sentences; TEWBEDO was told "ask.js changed". The listing's Traveler Facts: shortest stay 3 days; no rooms, no help with rooms, no pick-up, no meals; no single classes.
 - Same day on ricktew.com, to match "Training and coaching only": the WinJitsu fine print on the home page and /winjitsu/ no longer says the app or Ask Sensei Tew comes with the Ninja Course, and the old /camps/ page's note says private group training (the old stays and dorm bed are gone from it).
 - Open, Rick's call (both sites say nothing yet): refunds or moving dates once half is paid, when the other half is due, groups bigger than 6.
+
+## 25 Dec 2026: April 2027, WinJitsu included again, and the name loses its S
+
+Rick's clicks in the martialartcamp.com chat (its two notes of 25 Dec), then his words here: "we have updated martialartcamp.com
+and the /ninja page for April camp etc."
+
+- **"Say April 2027".** The course starts in April 2027; each group sets its dates with Rick when it reserves. This replaces "no
+  start date" of 16 Nov.
+- **"Yes, include it".** Every ninja course student gets all of WinJitsu, with Ask Sensei Tew. This replaces the "no WinJitsu bonus"
+  part of "Training and coaching only" (16 Nov); the rest of that ruling stands.
+- **"Martial Art Ninja Course"** (by Rick Tew), no S, replaces "Martial Arts Ninja Course" of 29 Oct. Rick: "our site is
+  MartialArtCamp and we want to train people to say that too". Changed here in the checkout and thank-you pages, the Terms and
+  assets/promptpay.js. Students' quotes and "mixed martial arts" keep their words. The rest of ricktew.com keeps "martial
+  arts": he said it about martialartcamp.com and has not said it here.
+- NerdHostel's online booking is closed since 14 Dec 2026 on Rick's word ("Close it until I say"), so the course names NerdHostel
+  and links its front page, never /book, and does not say a group can book a dorm, until it reopens.

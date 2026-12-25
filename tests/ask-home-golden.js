@@ -66,6 +66,8 @@ const G = {
   "ng-birthday": ["can i book a birthday party", "birthday party price"],
   "ng-signup": ["do i need to book or just walk in", "how do i book a kids class"],
   "course-stay": ["how long can i stay", "can i stay for 3 weeks", "can i come for just one day", "is accommodation included", "accomodation?", "how long is the ninja course"],
+  "course-start": ["when does the ninja course start", "is there a start date", "when can i come train"],
+  "course-winjitsu": ["does the course include winjitsu", "is winjitsu included"],
   "course-beginner": ["beginner friendly?", "do i need experience", "im 27 and pretty unfit lol is that ok", "how hard is the training"],
   "course-kids": ["can my 9 year old do the ninja course", "is the ninja course for adults only", "can teens do the ninja course", "whats the difference between ninjagym and the course"],
   "book-what": ["how do i book", "book now"],
