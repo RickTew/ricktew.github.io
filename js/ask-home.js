@@ -146,9 +146,9 @@
   var LIBRARY=[
     /* ---- Rick ---- */
     {id:"about", pri:1, q:"Who is Rick Tew?",
-     alt:["who is rick","who is rick tew","about rick","tell me about yourself","tell me about rick","what does rick do","bio","biography","read my story","my story","=rick","=rick tew","=who is he","who is he","rik tew","whats his background","background"],
+     alt:["who is rick","who is rick tew","about rick","tell me about yourself","tell me about rick","what does rick do","bio","biography","read my story","my story","=rick","=rick tew","=who is he","who is he","rik tew","whats his background","background","hi ninja","what is hi ninja","two sides"],
      keys:"bio biography yourself background instructor coach speaker",
-     a:"<p>Hi, I'm Rick Tew: instructor, coach, speaker. My passion is helping people find their key strengths and put them together, so they get more out of life. It started on the mat. Today it also means building the systems a business runs on, and training the people who run it.</p><p>I only teach from experience, and I learn by doing. The martial arts, the camps, the books, the gyms and the apps: this page is all of it, in the order it happened.</p>",
+     a:"<p>Hi, I'm Rick Tew: martial art guide for 30+ years, certified SI (Strategic Intervention) coach and speaker, and the creator of WinJitsu, NinjaGym and Tewtors. I build apps, biz systems and games with AI tools.</p><p>My last name sounds like the number two, so I have two sides. Side one is the HI Ninja, where HI means Human Interaction: the martial arts, the camps, the books, the speaking. Side two is the AI Ninja: apps, websites and games, for my own businesses and for other small businesses.</p>",
      l:[["Read my story","#p-story"],["About Rick Tew","#p-about"]]},
     {id:"now", pri:2, q:"What is Rick doing now?",
      alt:["what is he doing now","what are you doing now","what is rick doing now","what is rick doing","what do you do now","what does he do now","doing now","these days","nowadays","currently","what is he up to","what are you up to","whats new","what is new","focused on","focus now","main focus","working on","is he retired","are you retired","still active","whats he doing","he does so much","what does rick do now","main thing","main thing now","right now"],
@@ -452,14 +452,14 @@
 
     /* ---- The rest of the wheel ---- */
     {id:"ai", q:"Can you build an app or website for my business?",
-     alt:["ai ninja","build me an app","build an app","build a website","build my website","make me a website","for my business","done for you ai","automation","booking system","how much for a website","website cost","app cost"],
+     alt:["ai ninja","tewbedo","what is tewbedo","digital dojo","build me an app","build an app","build a website","build my website","make me a website","for my business","done for you ai","automation","booking system","how much for a website","website cost","app cost"],
      keys:"much cost price restaurant shop ai app apps make made website websites software business businesses automate automation agent agents build builds developer tech booking sabaisen evercool samuikids",
      a:"<p>Yes, through AI Ninja: done-for-you AI for small business, managed by a real person. For owners who hate tech or have no time for it: we build it, host it and run the AI behind it. Three of them: SabaiSen, a spa on Koh Samui; EverCool, an air conditioning firm's site and back office; and SamuiKids, the drop-off guide for kid activities on Koh Samui.</p>",
      l:[["Go to AI Ninja","https://tewbedo.com/",X]]},
     {id:"games", q:"What games have you made?",
-     alt:["games","your games","video games","board game","dungeon hole","tewgo","astrohold","astro hold","arena rpg","tewbit","ninja ryu","ninja village","ninja ninja defense"],
-     keys:"game games gaming play board dungeon hole tewgo astrohold arena rpg tewbit tower defense strategy iphone ryu",
-     a:"<p>Games are my hobby, under my TewBit Games brand: Dungeon Hole (1v1 dungeon strategy), TEWGO (a strategy board game for iPhone and iPad), AstroHold (turn-based space strategy in your browser), Arena RPG (the board game I drew on paper as a kid, built for real now), Ninja Ryū (building a legendary ninja clan from a raided village) and Ninja Ninja Defense (a story-driven tower defense game, a private build for now).</p>",
+     alt:["games","your games","video games","board game","dungeon hole","tewgo","astrohold","astro hold","arena rpg","tewbit","ninja ryu","ninja village","ninja ninja defense","rubblerun","rubble run"],
+     keys:"game games gaming play board dungeon hole tewgo astrohold arena rpg tewbit tower defense strategy iphone ryu rubblerun",
+     a:"<p>Games are my hobby, under my TewBit Games brand: Dungeon Hole (1v1 dungeon strategy), TEWGO (a strategy board game for iPhone and iPad), AstroHold (turn-based space strategy in your browser), RubbleRun (a pocket turn-based night run), Arena RPG (the board game I drew on paper as a kid, built for real now), Ninja Ryū (building a legendary ninja clan from a raided village, coming soon to iPhone) and Ninja Ninja Defense (a story-driven tower defense game, a private build for now).</p>",
      l:[["See the games","#p-games"]]},
 
     /* ---- practical ---- */
