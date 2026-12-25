@@ -1795,7 +1795,7 @@ main .old .btn{margin:6px 10px 6px 0}
     <figure class="fig full"><img src="/assets/images/w/23049e41d3.webp" alt="Travel collage: training on a beach, rock climbing, a Thai boxing ring, wading in the sea and snorkeling" width="1024" height="536" loading="lazy" decoding="async"></figure>
   </div>
   <div class="band">
-    <h2>Students share some B.L.A.S.T. experiences with Rick Tew</h2>
+    <h2 id="p-student-stories">Students share some B.L.A.S.T. experiences with Rick Tew</h2>
   </div>
   <div class="wrap">
     <figure class="fig full"><img class="nat" src="/assets/images/w/05729e10e2.webp" alt="Group at Joshua Tree" width="572" height="428" loading="lazy" decoding="async"></figure>
@@ -3472,9 +3472,27 @@ main .old .btn{margin:6px 10px 6px 0}
     clearTimeout(swapT); main.classList.add("instant"); showCard(frontId());
     setTimeout(function(){ main.classList.remove("instant"); }, 600);
     var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    requestAnimationFrame(function(){ el.scrollIntoView(); });
+    /* A card's own start glides there. A place deeper inside a card goes straight there and is held for a moment:
+       the parts above it get their real height only as they are passed, so a glide stopped screens too early
+       (25 Dec 2026). Any touch, wheel or key from the visitor lets go at once. */
+    if (links[i].getAttribute("data-sec") === "#" + el.id){ requestAnimationFrame(function(){ el.scrollIntoView(); }); return; }
+    clearTimeout(holdT);
+    var left = 14, free = false, kinds = ["wheel", "touchstart", "keydown", "mousedown"];
+    function letGo(){ free = true; clearTimeout(holdT); kinds.forEach(function(k){ window.removeEventListener(k, letGo); }); }
+    kinds.forEach(function(k){ window.addEventListener(k, letGo, { passive: true }); });
+    requestAnimationFrame(function hold(){
+      if (free) return;
+      el.scrollIntoView({ behavior: "instant" });
+      if (--left > 0) holdT = setTimeout(hold, 110); else letGo();
+    });
   }
+  var holdT = 0;
   window.addEventListener("hashchange", goHash);
+  /* the same link pressed again: the address does not change, so nothing above would run */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && !e.defaultPrevented && a.getAttribute("href") === location.hash && cardOfHash() >= 0){ e.preventDefault(); goHash(); }
+  });
 
   window.__ring = { get angle(){ return angle; }, get front(){ return front; }, get shown(){ return shownCard; }, N: N };
   measure();
