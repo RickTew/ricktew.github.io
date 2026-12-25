@@ -213,6 +213,10 @@ h1,h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;line-height:1.04;l
 .part .wrap > *{min-width:0}
 .part h2{margin-top:10px;font-size:clamp(30px,5vw,50px);font-weight:900;overflow-wrap:break-word}
 .part-text > p:not(.eyebrow){margin-top:14px;font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:var(--body);max-width:34em}
+.part-text h3{margin:26px 0 0;font-size:clamp(20px,2.3vw,23px);font-weight:800}
+.talks{margin:12px 0 0;padding-left:22px;font-size:17px;line-height:1.65;color:var(--body);columns:2;column-gap:36px}
+.talks li{break-inside:avoid}
+@media (max-width:700px){ .talks{columns:1} }
 .part-text > p.part-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px}
 .part-go a.go{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;
   font-size:17px;text-decoration:none}
@@ -282,6 +286,12 @@ h1,h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;line-height:1.04;l
 .oldpage .lead-mini{max-width:1120px;margin:0 auto;padding:18px 16px 0}
 .oldpage .lead-mini .part-go{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .oldpage .lead-mini a.go{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+.fold > summary{display:table;margin:0 0 0 max(16px,calc((100% - var(--col))/2));padding:13px 28px;border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:17px;
+  color:var(--ink);cursor:pointer;list-style:none}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary:hover{background:var(--ink);color:#fff}
+.fold > summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fold[open] > summary{margin-bottom:26px}
 .oldpage .back{max-width:1120px;margin:30px auto 0;padding:0 16px}
 .oldpage .back a{color:var(--muted);font-size:15px}
 .old{color:var(--body);font-size:18px;line-height:1.65}
@@ -592,7 +602,7 @@ main .old .btn{margin:6px 10px 6px 0}
     </div>
     <div class="ring-stage" id="ringStage">
       <ul class="ring" id="ring">
-        <li><a href="#p-about" data-sec="#p-about" data-go="Read my story" data-line="Instructor, coach, speaker." data-deck="/aininja/assets/story/rick/rick-cutout-2x.webp|c;/assets/images/wheel/s-logo.webp|c|1800;/assets/images/wheel/sq-ch2-rock-climb.webp;/assets/images/wheel/sq-canyon-jump.webp;/assets/images/wheel/sq-water-kick.webp;/assets/images/wheel/sq-d2ba906768.webp;/assets/images/wheel/sq-652387db39.webp;/assets/images/wheel/sq-g22.webp;/assets/images/wheel/sq-8e2b44eb09.webp;/assets/images/wheel/sq-f5a1733a58.webp;/assets/images/wheel/sq-0c7887b6ac.webp"><img src="/aininja/assets/story/rick/rick-cutout-2x.webp" alt="" class="fit-contain"><span>About</span></a></li>
+        <li><a href="#p-about" data-sec="#p-about" data-go="Read my story" data-line="Instructor, coach, speaker, app builder." data-deck="/aininja/assets/story/rick/rick-cutout-2x.webp|c;/assets/images/wheel/s-logo.webp|c|1800;/assets/images/wheel/sq-ch2-rock-climb.webp;/assets/images/wheel/sq-canyon-jump.webp;/assets/images/wheel/sq-water-kick.webp;/assets/images/wheel/sq-d2ba906768.webp;/assets/images/wheel/sq-652387db39.webp;/assets/images/wheel/sq-g22.webp;/assets/images/wheel/sq-8e2b44eb09.webp;/assets/images/wheel/sq-f5a1733a58.webp;/assets/images/wheel/sq-0c7887b6ac.webp"><img src="/aininja/assets/story/rick/rick-cutout-2x.webp" alt="" class="fit-contain"><span>About</span></a></li>
         <li><a href="#p-therapy" data-sec="#p-therapy" data-go="See how it helps" data-line="Be a Ninja in what you DO." data-deck="/assets/images/wheel/sq-p1414.webp;/assets/images/wheel/sq-p0190.webp;/assets/images/wheel/sq-p0021.webp;/assets/images/wheel/sq-p0258.webp;/assets/images/wheel/sq-p0200.webp"><img src="/assets/images/wheel/sq-p1414.webp" alt=""><span>Martial Arts as Therapy</span></a></li>
         <li><a href="#p-rtms" data-sec="#p-rtms" data-go="See the system" data-line="Rick Tew's Martial Science." data-deck="/assets/images/w/b06e8968d5.webp|c|1800;/assets/images/wheel/sq-g08.webp;/assets/images/wheel/sq-n02.webp;/timeline/clips/ninjagym-anim.webp||5000;/assets/images/wheel/sq-v13.webp"><img src="/assets/images/w/b06e8968d5.webp" alt="" class="fit-contain"><span>RTMS</span></a></li>
         <li><a href="#p-tours" data-sec="#p-tours" data-go="See the tours" data-line="Make life a BLAST." data-deck="/assets/images/w/f1bc48d3f3.webp|c|1800;/assets/images/wheel/sq-canyon-splits.webp;/assets/images/wheel/sq-05729e10e2.webp;/assets/images/wheel/sq-castle-splits.webp;/assets/images/wheel/sq-river-splits.webp"><img data-src="/assets/images/w/f1bc48d3f3.webp" alt="" class="fit-contain"><span>BLAST Tours</span></a></li>
@@ -609,7 +619,7 @@ main .old .btn{margin:6px 10px 6px 0}
       <button type="button" class="clip-play" id="clipPlay" aria-label="Play the clip" hidden><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="menu-foot">
-      <div class="now" aria-live="polite"><span class="vh" id="nowLabel">About: </span><b id="nowName">Instructor, coach, speaker.</b></div>
+      <div class="now" aria-live="polite"><span class="vh" id="nowLabel">About: </span><b id="nowName">Instructor, coach, speaker, app builder.</b></div>
       <button type="button" class="turn prev" id="ringPrev" aria-label="Turn left">&#8592;</button>
       <p class="menu-go"><a id="nowGo" href="#p-about">Read my story</a><a id="nowMore" class="more" href="#p-about" hidden>Read more here</a></p>
       <button type="button" class="turn next" id="ringNext" aria-label="Turn right">&#8594;</button>
@@ -646,6 +656,113 @@ main .old .btn{margin:6px 10px 6px 0}
   <div class="wrap">
     <figure class="fig"><img src="/assets/images/w/652387db39.webp" alt="Rick Tew flying kick over Phi Phi island viewpoint" width="1024" height="575" loading="lazy" decoding="async"></figure>
   </div>
+    </div>
+  </section>
+
+  <!-- The opener (was chapter 1; words unchanged). His story comes right after the bio since 25 Dec 2026 (his click "Your story first, old text folded", after all five readers left in the old third-person text); Roots, First dojo, Holland and the store follow it, then #p-about-old. Each .step
+       carries its own figure: on a phone it shows in line, on a wide screen the script copies the figures into one
+       pinned frame that changes as the steps pass. Pictures are light WebP copies in timeline/img/ of the old About's
+       PNGs (same pictures; the originals stay where the other pages use them). -->
+  <section class="story shown" id="p-story" data-card="p-about" aria-labelledby="ch1">
+    <header class="landed sub">
+      <h2 id="ch1">Get a Black Belt in what you do.</h2>
+      <p>Hi, I'm Rick Tew.</p>
+    </header>
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="steps">
+          <div class="step"><figure><img src="/timeline/img/ch1-splits.webp" alt="Rick Tew in the splits on a red mat" loading="lazy"></figure>
+            <p>Even though my last name says otherwise, there is only one of me. But I do have a split personality. I believe we all do, and the mix of those traits is what makes us who we are.</p></div>
+          <div class="step"><figure><img src="/timeline/img/ch1-speaking.webp" alt="Rick Tew speaking to groups and teaching classes" loading="lazy"></figure>
+            <p>My passion is helping people find their key strengths and put them together, so they get more out of life. It started on the mat. Today it also means building the systems a business runs on, and training the people who run it.</p></div>
+          <div class="step"><figure class="contain"><img src="/timeline/img/ch1-stage.webp" alt="BLAST, WinJitsu and Rick Tew on stage" loading="lazy"></figure>
+            <p>I only teach from experience, and I learn by doing. The martial arts, the camps, the books, the gyms and the apps: this page is all of it, in the order it happened.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story shown" id="p-roots" data-card="p-about" aria-labelledby="ch2">
+    <header class="landed sub">
+      <h2 id="ch2">It is in the doing.</h2>
+      <p>While others talk, I try to walk.</p>
+    </header>
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="steps">
+          <div class="step"><figure class="contain"><img src="/timeline/img/ch2-early-years.webp" alt="Rick Tew's early years of training, outdoors and in the backyard" loading="lazy"></figure>
+            <p>That walk began when I was a boy and ran away from home to be in California. It worked, and a new journey began.</p></div>
+          <div class="step"><figure><img src="/timeline/img/ch2-rock-climb.webp" alt="Rick Tew climbing a rock face" loading="lazy"></figure>
+            <p>As a young teen I joined the Boy Scouts. I still remember working with my Dad to finish the sit-ups for another award on my belt. Scouting gave me trips into the outdoors and a system for setting goals, and it is why I have taken students to places like Yosemite.</p></div>
+          <div class="step"><figure class="contain"><img src="/timeline/img/ch2-jump-kick.webp" alt="Rick Tew in a black gi, mid jump kick" loading="lazy"></figure>
+            <p>I connected with shows like Godzilla, where the one everybody saw as the bad guy was often the good guy. The underdog is misunderstood, but endures and wins. That is how I saw the ninja, and it pulled me into the martial arts.</p></div>
+          <div class="step"><figure class="contain"><img src="/aininja/assets/story/ninja/world/us-early-years.webp" alt="Rick Tew training as a teen" loading="lazy"></figure>
+            <p>In my teens I fell in love with the ninja art of ninjitsu. My first training center was the backyard, with carpet wrapped around a plum tree for a striking dummy. A TV crew filmed me there throwing stars, climbing ropes and running my obstacle course.</p>
+            <p>My goals were simple: get the splits, earn a black belt, open my own dojo. Done, done and done.</p></div>
+          <div class="step"><figure><img src="/aininja/assets/story/rick/childhood-game.webp" alt="The arena game Rick built on paper as a kid: hand-drawn boards, character sheets, hand-cut tiles" loading="lazy"></figure>
+            <p>I also drew a game by hand: the boards, the character sheets, the cut-out tiles. Today it is Arena RPG, and I am building it for real with AI.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- First dojo (was chapter 3, 2 Nov 2026; words unchanged). Words: the old About (git 74bb80d, "I Was a Teenage
+       Ninja"), /hininja/about/ ("teach officially when he was 16", "his own dojo ... at 19") and Rick's own order for
+       the teaching timeline (26 Oct). Ages only as his teen notes (16, 19). The kick's twin "tew 17 double swords" is
+       the same yard, so it is left out (no two places in a row). -->
+  <section class="story shown" id="p-first-dojo" data-card="p-about" aria-labelledby="ch3">
+    <header class="landed sub">
+      <h2 id="ch3">I was a teenage ninja.</h2>
+      <p>By 16 I was already teaching.</p>
+    </header>
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="steps">
+          <div class="step"><figure class="contain"><img src="/assets/images/rick-teen-flying-side-kick.webp" alt="Rick Tew as a teenager in a red and black uniform, mid flying side kick" loading="lazy"></figure>
+            <p>From that point on I have been teaching, sharing and living the martial arts.</p></div>
+          <div class="step"><figure class="contain"><img src="/timeline/img/ch3-early-years.webp" alt="Rick Tew in his late teens: holding a certificate, rafting, at the Cacaxtla ruins in Mexico, a stage show, stunt practice on a rooftop, and training in ninja gear" loading="lazy"></figure>
+            <p>At 19 I opened my own dojo, a martial arts training school.</p>
+            <p>Then I took a break to study more martial arts and join stunt school. I learned Tony Robbins' tactics too, and my goals grew into a new dream: to move and live in Europe.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part shown" id="p-holland" data-card="p-about" aria-labelledby="h-holland">
+    <header class="landed sub">
+      <h2 id="h-holland">A ninja in the Netherlands.</h2>
+      <p>I spent more than six years in and out of the Netherlands, mostly in the Naarden Bussum area.</p>
+    </header>
+    <div class="wrap">
+      <figure class="contain"><img src="/timeline/img/holland-karate-cover.webp" alt="Rick Tew on the cover of a Dutch karate magazine" loading="lazy"></figure>
+      <div class="part-text">
+        <p>I was in magazines and on TV, taught seminars across the country, and trained students outdoors at Naarden Vesting, an old war fortress with a lot of grass and places to jump around.</p>
+        <p>I was even offered a part in a popular Dutch film. I turned it down to spend time with students in Spain. My tour idea was born in Holland too: the first group on my California tour was Dutch.</p>
+        <p class="part-go"><a class="up" href="#menu">Back to the ring</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part flip shown" id="p-martialartsupply" data-card="p-about" aria-labelledby="h-martialartsupply">
+    <header class="landed sub">
+      <h2 id="h-martialartsupply">MartialArtSupply.com</h2>
+      <p>Business isn't usual.</p>
+    </header>
+    <div class="wrap">
+      <figure class="contain"><img src="/timeline/img/martialartsupply-banner.webp" alt="The old Martial Art Supply.com banner" loading="lazy"></figure>
+      <div class="part-text">
+        <p>I built martialartsupply.com from the ground up, into a business many people copied, in the same years as CMS.</p>
+        <p class="part-go"><a class="up" href="#menu">Back to the ring</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The old About page, whole, word for word, behind one button (Rick, 25 Dec 2026: "Your story first, old text
+       folded"). Nothing was cut; he trims it. -->
+  <section class="oldpage shown" id="p-about-old" data-card="p-about" aria-label="The whole old About page">
+    <details class="fold">
+      <summary>Read the whole old About page</summary>
+    <div class="old">
   <div class="wrap">
     <div class="row">
       <div class="col-img"><img class="nat" src="/assets/images/w/f5a1733a58.webp" alt="Rick Tew portrait and high kick" width="415" height="406" loading="lazy" decoding="async"></div>
@@ -995,12 +1112,8 @@ main .old .btn{margin:6px 10px 6px 0}
     </div>
     <figure class="fig"><img src="/assets/images/w/97a5aab5ab.webp" alt="Rick Tew with students" width="1200" height="628" loading="lazy" decoding="async"></figure>
     <div class="imgrow">
-      <img src="/assets/images/w/66d60e5f7c.webp" alt="Magazine spread" width="1200" height="849" loading="lazy" decoding="async">
-      <img src="/assets/images/w/87fb58b78e.webp" alt="Magazine spread" width="1200" height="849" loading="lazy" decoding="async">
-    </div>
-    <div class="imgrow">
-      <img src="/assets/images/w/531bbf1239.webp" alt="Magazine spread" width="1200" height="674" loading="lazy" decoding="async">
-      <img src="/assets/images/w/2038262013.webp" alt="Magazine spread" width="1200" height="674" loading="lazy" decoding="async">
+      <img src="/assets/images/w/article-black-belt-1.webp" alt="Taking on Life with a Black Belt: the magazine headline and a wall of training photos" width="1108" height="1400" loading="lazy" decoding="async">
+      <img src="/assets/images/w/article-black-belt-2.webp" alt="Photos from the same article: climbing, a group of students, a kick over water, Rick Tew's black belt and the splits between two rocks" width="1033" height="1400" loading="lazy" decoding="async">
     </div>
     <div class="prose">
       <p class="lead-bold lbl">A NOTE FROM RICK</p>
@@ -1025,104 +1138,7 @@ main .old .btn{margin:6px 10px 6px 0}
   </div>
     </div>
     <p class="back"><a class="up" href="#menu">Back to the ring</a></p>
-  </section>
-
-  <!-- The opener (was chapter 1; words unchanged). My story sits at the bottom of About since 4 Nov 2026 (Rick: "put the my story in the bottom section of the about"); Roots, First dojo, Holland and the store follow it. Each .step
-       carries its own figure: on a phone it shows in line, on a wide screen the script copies the figures into one
-       pinned frame that changes as the steps pass. Pictures are light WebP copies in timeline/img/ of the old About's
-       PNGs (same pictures; the originals stay where the other pages use them). -->
-  <section class="story shown" id="p-story" data-card="p-about" aria-labelledby="ch1">
-    <header class="landed sub">
-      <h2 id="ch1">Get a Black Belt in what you do.</h2>
-      <p>Hi, I'm Rick Tew.</p>
-    </header>
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="steps">
-          <div class="step"><figure><img src="/timeline/img/ch1-splits.webp" alt="Rick Tew in the splits on a red mat" loading="lazy"></figure>
-            <p>Even though my last name says otherwise, there is only one of me. But I do have a split personality. I believe we all do, and the mix of those traits is what makes us who we are.</p></div>
-          <div class="step"><figure><img src="/timeline/img/ch1-speaking.webp" alt="Rick Tew speaking to groups and teaching classes" loading="lazy"></figure>
-            <p>My passion is helping people find their key strengths and put them together, so they get more out of life. It started on the mat. Today it also means building the systems a business runs on, and training the people who run it.</p></div>
-          <div class="step"><figure class="contain"><img src="/timeline/img/ch1-stage.webp" alt="BLAST, WinJitsu and Rick Tew on stage" loading="lazy"></figure>
-            <p>I only teach from experience, and I learn by doing. The martial arts, the camps, the books, the gyms and the apps: this page is all of it, in the order it happened.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="story shown" id="p-roots" data-card="p-about" aria-labelledby="ch2">
-    <header class="landed sub">
-      <h2 id="ch2">It is in the doing.</h2>
-      <p>While others talk, I try to walk.</p>
-    </header>
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="steps">
-          <div class="step"><figure class="contain"><img src="/timeline/img/ch2-early-years.webp" alt="Rick Tew's early years of training, outdoors and in the backyard" loading="lazy"></figure>
-            <p>That walk began when I was a boy and ran away from home to be in California. It worked, and a new journey began.</p></div>
-          <div class="step"><figure><img src="/timeline/img/ch2-rock-climb.webp" alt="Rick Tew climbing a rock face" loading="lazy"></figure>
-            <p>As a young teen I joined the Boy Scouts. I still remember working with my Dad to finish the sit-ups for another award on my belt. Scouting gave me trips into the outdoors and a system for setting goals, and it is why I have taken students to places like Yosemite.</p></div>
-          <div class="step"><figure class="contain"><img src="/timeline/img/ch2-jump-kick.webp" alt="Rick Tew in a black gi, mid jump kick" loading="lazy"></figure>
-            <p>I connected with shows like Godzilla, where the one everybody saw as the bad guy was often the good guy. The underdog is misunderstood, but endures and wins. That is how I saw the ninja, and it pulled me into the martial arts.</p></div>
-          <div class="step"><figure class="contain"><img src="/aininja/assets/story/ninja/world/us-early-years.webp" alt="Rick Tew training as a teen" loading="lazy"></figure>
-            <p>In my teens I fell in love with the ninja art of ninjitsu. My first training center was the backyard, with carpet wrapped around a plum tree for a striking dummy. A TV crew filmed me there throwing stars, climbing ropes and running my obstacle course.</p>
-            <p>My goals were simple: get the splits, earn a black belt, open my own dojo. Done, done and done.</p></div>
-          <div class="step"><figure><img src="/aininja/assets/story/rick/childhood-game.webp" alt="The arena game Rick built on paper as a kid: hand-drawn boards, character sheets, hand-cut tiles" loading="lazy"></figure>
-            <p>I also drew a game by hand: the boards, the character sheets, the cut-out tiles. Today it is Arena RPG, and I am building it for real with AI.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- First dojo (was chapter 3, 2 Nov 2026; words unchanged). Words: the old About (git 74bb80d, "I Was a Teenage
-       Ninja"), /hininja/about/ ("teach officially when he was 16", "his own dojo ... at 19") and Rick's own order for
-       the teaching timeline (26 Oct). Ages only as his teen notes (16, 19). The kick's twin "tew 17 double swords" is
-       the same yard, so it is left out (no two places in a row). -->
-  <section class="story shown" id="p-first-dojo" data-card="p-about" aria-labelledby="ch3">
-    <header class="landed sub">
-      <h2 id="ch3">I was a teenage ninja.</h2>
-      <p>By 16 I was already teaching.</p>
-    </header>
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="steps">
-          <div class="step"><figure class="contain"><img src="/assets/images/rick-teen-flying-side-kick.webp" alt="Rick Tew as a teenager in a red and black uniform, mid flying side kick" loading="lazy"></figure>
-            <p>From that point on I have been teaching, sharing and living the martial arts.</p></div>
-          <div class="step"><figure class="contain"><img src="/timeline/img/ch3-early-years.webp" alt="Rick Tew in his late teens: holding a certificate, rafting, at the Cacaxtla ruins in Mexico, a stage show, stunt practice on a rooftop, and training in ninja gear" loading="lazy"></figure>
-            <p>At 19 I opened my own dojo, a martial arts training school.</p>
-            <p>Then I took a break to study more martial arts and join stunt school. I learned Tony Robbins' tactics too, and my goals grew into a new dream: to move and live in Europe.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="part shown" id="p-holland" data-card="p-about" aria-labelledby="h-holland">
-    <header class="landed sub">
-      <h2 id="h-holland">A ninja in the Netherlands.</h2>
-      <p>I spent more than six years in and out of the Netherlands, mostly in the Naarden Bussum area.</p>
-    </header>
-    <div class="wrap">
-      <figure class="contain"><img src="/timeline/img/holland-karate-cover.webp" alt="Rick Tew on the cover of a Dutch karate magazine" loading="lazy"></figure>
-      <div class="part-text">
-        <p>I was in magazines and on TV, taught seminars across the country, and trained students outdoors at Naarden Vesting, an old war fortress with a lot of grass and places to jump around.</p>
-        <p>I was even offered a part in a popular Dutch film. I turned it down to spend time with students in Spain. My tour idea was born in Holland too: the first group on my California tour was Dutch.</p>
-        <p class="part-go"><a class="up" href="#menu">Back to the ring</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="part flip shown" id="p-martialartsupply" data-card="p-about" aria-labelledby="h-martialartsupply">
-    <header class="landed sub">
-      <h2 id="h-martialartsupply">MartialArtSupply.com</h2>
-      <p>Business isn't usual.</p>
-    </header>
-    <div class="wrap">
-      <figure class="contain"><img src="/timeline/img/martialartsupply-banner.webp" alt="The old Martial Art Supply.com banner" loading="lazy"></figure>
-      <div class="part-text">
-        <p>I built martialartsupply.com from the ground up, into a business many people copied, in the same years as CMS.</p>
-        <p class="part-go"><a class="up" href="#menu">Back to the ring</a></p>
-      </div>
-    </div>
+    </details>
   </section>
 
   <section class="oldpage lands" id="p-therapy" data-card="p-therapy" aria-label="Martial Arts as Therapy">
@@ -2492,11 +2508,21 @@ main .old .btn{margin:6px 10px 6px 0}
     <div class="wrap">
       <div class="duo">
         <figure class="clip"><video muted loop playsinline preload="none" poster="/timeline/clips/speaking.webp" aria-label="Rick Tew speaking with a microphone at a seminar"><source src="/timeline/clips/speaking.mp4" type="video/mp4"></video></figure>
-        <figure class="contain"><img src="/aininja/assets/story/ninja/world/us-press-blackbelt.webp" alt="Black Belt magazine pages with photos of Rick Tew's techniques" loading="lazy"></figure>
+        <figure class="contain"><img src="/aininja/assets/story/ninja/world/us-press-blackbelt.webp" alt="Magazine headline, Taking on Life with a Black Belt, beside a wall of photos of Rick Tew training" loading="lazy"></figure>
       </div>
       <div class="part-text">
         <p>My work has been in Black Belt magazine, and on TV in the US and Holland.</p>
-        <p class="part-go"><a class="up" href="#menu">Back to the ring</a></p>
+        <h3>What I speak about</h3>
+        <p>Dynamic principles based on my 5 Level System for Life Balance, with real life experience and stories.</p>
+        <ul class="talks">
+          <li>Using Strengths</li><li>Leading with Talents</li><li>Organizing motivation</li><li>Taking Action</li><li>Balancing Life</li>
+          <li>Mind, Body and Spirit</li><li>Constant Energy</li><li>Overcoming limitations</li><li>Crushing Fears</li><li>Building Confidence</li>
+        </ul>
+        <h3>How it works</h3>
+        <ul class="talks">
+          <li>Keynote Speaker</li><li>One to Multi-day Interactive Seminars</li><li>Private Group Intensive Workshops</li>
+        </ul>
+        <p class="part-go"><a class="go" href="#contact" data-pick="speaker">Book Rick Tew</a><a class="up" href="#menu">Back to the ring</a></p>
       </div>
     </div>
   </section>
@@ -3228,12 +3254,15 @@ main .old .btn{margin:6px 10px 6px 0}
   var nowName = document.getElementById("nowName"), nowLabel = document.getElementById("nowLabel"), nowGo = document.getElementById("nowGo"), nowMore = document.getElementById("nowMore");
 
   function mod(a, n){ return ((a % n) + n) % n; }
-  /* one line, always: shrink the title a half pixel at a time only if it would spill, never below 15px */
+  /* one line, always: shrink the title a half pixel at a time only if it would spill. It goes under 15px only on the
+     narrowest phones: a cut line hides its end ("speaker, app b...", 25 Dec 2026) */
   function fitTitle(){
     nowName.style.fontSize = "";
     var f = parseFloat(getComputedStyle(nowName).fontSize);
-    while (nowName.scrollWidth > nowName.clientWidth && f > 15){ f -= 0.5; nowName.style.fontSize = f + "px"; }
+    while (nowName.scrollWidth > nowName.clientWidth && f > 12.5){ f -= 0.5; nowName.style.fontSize = f + "px"; }
   }
+  /* the first line is measured before the heading font is in, and that font is wider: measure again */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   function show(i){
     var im = links[i].querySelector("img[data-src]");
