@@ -37,10 +37,10 @@ const TH_PAGES = ["/aininja/shop/ain-mamamia/", "/aininja/shop/ain-spa-booking/"
 const CASES = [
   { from: "/aininja/shop/ain-mamamia/", btn: "#ppMamaMia", sku: "AIN-MAMAMIA", door: "/aininja/shop/promptpay/",
     buy: "#buyMamaMia", card: "#cardMamaMia", relay: "/aininja/shop/buy/",
-    payee: "Managed Hosting · Rick Tew Co., Ltd.", amount: "฿6,999 to build, first month included", then: "Then ฿1,997 a month for the hosting, or ฿19,997 for the year.", field: "Baby's first name", value: "Luna" },
+    payee: "Managed Hosting · Rick Tew Co., Ltd.", amount: "฿6,999 to build, first month included", then: "Then ฿2,222 a month for the hosting, or ฿22,222 for the year.", field: "Baby's first name", value: "Luna" },
   { from: "/aininja/shop/ain-spa-booking/", btn: "#ppSpaBooking", sku: "AIN-SPA-BOOKING", door: "/aininja/shop/promptpay/",
     buy: "#buySpaBooking", card: "#cardSpaBooking", relay: "/aininja/shop/buy/",
-    payee: "Managed Hosting · Rick Tew Co., Ltd.", amount: "฿6,999 to build, first month included", then: "Then ฿1,997 a month for the hosting, or ฿19,997 for the year.", field: "Studio name", value: "Sabai Test Studio" },
+    payee: "Managed Hosting · Rick Tew Co., Ltd.", amount: "฿6,999 to build, first month included", then: "Then ฿2,222 a month for the hosting, or ฿22,222 for the year.", field: "Studio name", value: "Sabai Test Studio" },
 ];
 
 const found = [];

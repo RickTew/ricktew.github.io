@@ -137,3 +137,7 @@ PromptPay 086-294-4374). Card stays Stripe, Tew's Inc, USD, unchanged.
 
 **28 Dec 2026: the Ninja Course is off the PromptPay card.** `HIN-GNS-2W` left `ITEMS`; every line above about its ฿69,999 card is
 history. The course is paid at the one checkout (`claude/hininja.md`, 28 Dec 2026).
+
+**28 Dec 2026: the app cards' hosting line is ฿2,222 a month or ฿22,222 a year,** Rick's 3 Dec 2026 price ("Match: ฿2,222 / ฿22,222",
+tewbedo-site 9acb58f). This older copy of the card still said ฿1,997 / ฿19,997. The build stays ฿6,999. On the next baht price
+change, both copies move: this file and tewbedo-site's `public/assets/promptpay.js`.

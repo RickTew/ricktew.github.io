@@ -50,15 +50,17 @@
      is "Managed Hosting" (Rick, 6 Nov 2026, matching tewbedo.com; was "R2 Hosting Thailand"), the HI side the company. */
   var PAYEE = { ai: "Managed Hosting · Rick Tew Co., Ltd.", hi: "Rick Tew Co., Ltd." };
 
+  /* The hosting is ฿2,222 a month or ฿22,222 a year since 3 Dec 2026 (Rick: "Match: ฿2,222 / ฿22,222", tewbedo.com's copy of
+     this card the same day; this copy followed on 28 Dec). The figures in the note at the top are history. */
   var ITEMS = {
     "AIN-MAMAMIA": {
-      door: "ai", thb: 6999, month: 1997, year: 19997, kind: "build",
+      door: "ai", thb: 6999, month: 2222, year: 22222, kind: "build",
       name: { en: "MamaMia", th: "MamaMia" },
       field: { en: "Baby's first name", th: "ชื่อของลูก" }, type: "text",
       back: "/aininja/shop/ain-mamamia/#ain-mamamia"
     },
     "AIN-SPA-BOOKING": {
-      door: "ai", thb: 6999, month: 1997, year: 19997, kind: "build",
+      door: "ai", thb: 6999, month: 2222, year: 22222, kind: "build",
       name: { en: "Spa booking site", th: "เว็บไซต์จองสปา" },
       field: { en: "Studio name", th: "ชื่อร้าน" }, type: "text",
       back: "/aininja/shop/ain-spa-booking/#ain-spa-booking"
