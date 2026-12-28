@@ -415,7 +415,7 @@
     {id:"camps", q:"Do you run live-in ninja camps?",
      alt:["ninja camp","ninja camps","live in camp","live-in camp","training camp","cms","college of martial science","yosemite camp"],
      keys:"camp camps live residential cms college yosemite multi first industry",
-     a:"<p>I created CMS, the College of Martial Science, near Yosemite National Park: a live-in, multi martial arts ninja training camp. I was the first in the martial arts industry to run live-in Ninja Training Camps. After that dream came true in the States, I set a new goal: a program in Asia, and I picked Thailand. Today that is the Ninja Course: private group training, on Koh Samui or where you are.</p>",
+     a:"<p>I created CMS, the College of Martial Science, near Yosemite National Park: a live-in, multi martial arts ninja training camp. People came to live and train with me, not just for a weekend. We traveled, camped, hiked and climbed, and I taught them to be instructors and guides. After that dream came true in the States, I set a new goal: a program in Asia, and I picked Thailand. Today that is the Ninja Course: private group training, on Koh Samui or where you are.</p>",
      l:[["Ninja Camps","#p-camps"],["The Ninja Course","#p-ninja-course"]]},
     {id:"tours", q:"What are BLAST Tours?",
      alt:["blast tours","what is blast","=blast","tours","travel and training","yosemite","joshua tree","grand canyon","adventure tours","next blast tour","next tour","still a tour","tour still running"],
