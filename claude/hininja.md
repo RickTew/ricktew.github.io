@@ -426,3 +426,16 @@ and the /ninja page for April camp etc."
   arts": he said it about martialartcamp.com and has not said it here.
 - NerdHostel's online booking is closed since 14 Dec 2026 on Rick's word ("Close it until I say"), so the course names NerdHostel
   and links its front page, never /book, and does not say a group can book a dorm, until it reopens.
+
+## 28 Dec 2026: one person can book the course again, on the 2027 list only
+
+- **Rick's clicks here, 28 Dec 2026:** "Yes, open it when ready" (the course checkout) and "Yes, match it" (the home page's course box,
+  the chat box and the old course pages take the same offer once the new martialartcamp.com/ninja is live). This ends the 16 Nov stop
+  for one person; the private group offer's words stay on ricktew.com until that page is live.
+- **`/hininja/buy/`:** a HIN- item goes on only with `p=3`. `p=2`, no `p` or anything else is an old link and stops, so it can never
+  sell an old price. `bed=` rides along for 1, 2, 4, 8 and 12. On a course link, a value the page would drop, or one sent twice, stops
+  with "Pick your stay again": dropped, the order would be another stay, or one without its bed. The shop checks the same list again
+  and has its own switch, which opens on Rick's GO in the Digital Dojo chat. Test: `node tests/hininja-buy-hop.mjs`.
+- **The PromptPay card no longer sells the course** (`HIN-GNS-2W` is out of `assets/promptpay.js`): its 2-week price ended. An old
+  link to it says the product is missing.
+- No new course prices in this public repo until the martialartcamp.com page is live.

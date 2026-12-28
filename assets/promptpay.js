@@ -62,14 +62,9 @@
       name: { en: "Spa booking site", th: "เว็บไซต์จองสปา" },
       field: { en: "Studio name", th: "ชื่อร้าน" }, type: "text",
       back: "/aininja/shop/ain-spa-booking/#ain-spa-booking"
-    },
-    "HIN-GNS-2W": {
-      door: "hi", thb: 69999, kind: "weeks",
-      name: { en: "Martial Art Ninja Course, 2 weeks", th: "Martial Art Ninja Course 2 สัปดาห์" },
-      gnsName: { en: "Gooffy Ninja ShhT!!, 2 weeks", th: "Gooffy Ninja ShhT!! 2 สัปดาห์" }, /* a buyer from NerdHostel's GNS page (src=gns) keeps its name, as at the checkout */ /* no place in a payment name (Rick, 19 Oct 2026); the checkout's name since 29 Oct 2026 (his click), was Gooffy Ninja ShhT!! */
-      field: { en: "Arrival date", th: "วันที่มาถึง" }, type: "date",
-      back: "/hininja/#price"
     }
+    /* The Ninja Course left this card on 28 Dec 2026: its old 2-week price ended, and the course is paid at the one
+       checkout. An old link to it says the product is missing. */
   };
 
   /* Both languages. The kit's lines are the Dojo's Thai, live on the three

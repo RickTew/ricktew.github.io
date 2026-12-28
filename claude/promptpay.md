@@ -134,3 +134,6 @@ PromptPay 086-294-4374). Card stays Stripe, Tew's Inc, USD, unchanged.
   month comparison with `/gns/` stays clean. Still to build and test, in
   the app, before the full move: the $2,222's audio and video reply path,
   one end-to-end test purchase, the lesson videos, belt tests.
+
+**28 Dec 2026: the Ninja Course is off the PromptPay card.** `HIN-GNS-2W` left `ITEMS`; every line above about its ฿69,999 card is
+history. The course is paid at the one checkout (`claude/hininja.md`, 28 Dec 2026).

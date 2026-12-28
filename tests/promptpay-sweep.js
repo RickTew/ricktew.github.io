@@ -41,9 +41,6 @@ const CASES = [
   { from: "/aininja/shop/ain-spa-booking/", btn: "#ppSpaBooking", sku: "AIN-SPA-BOOKING", door: "/aininja/shop/promptpay/",
     buy: "#buySpaBooking", card: "#cardSpaBooking", relay: "/aininja/shop/buy/",
     payee: "Managed Hosting · Rick Tew Co., Ltd.", amount: "฿6,999 to build, first month included", then: "Then ฿1,997 a month for the hosting, or ฿19,997 for the year.", field: "Studio name", value: "Sabai Test Studio" },
-  { from: "https://www.nerdhostel.com/gns", btn: "#ppGns", sku: "HIN-GNS-2W", door: "/hininja/promptpay/",
-    buy: "#buyGns", card: "#cardGns", relay: "/hininja/buy/", usd: true,
-    payee: "Rick Tew Co., Ltd.", amount: "฿69,999 for 2 weeks, all in", then: "", field: "Arrival date", value: "2027-01-22" },
 ];
 
 const found = [];
@@ -193,22 +190,8 @@ const flag = m => found.push(m);
       await p.close();
     }
 
-    // The GNS card as NerdHostel's GNS page links it (that page moved there on 23 Oct 2026):
-    // tagged gns-<post>, its back link returns to NerdHostel, and the Paid mail says gns.
-    {
-      const at = dev + " GNS card";
-      const p = await ctx.newPage(); watch(p, at);
-      await p.goto(BASE + "/hininja/promptpay/?sku=HIN-GNS-2W&src=gns-instagram", { waitUntil: "load" });
-      if ((await p.getAttribute("#back-link", "href")) !== "https://www.nerdhostel.com/gns") flag(at + ": the card's back link does not return to NerdHostel's GNS page");
-      posts = [];
-      await p.fill("#ppName", "Somchai Test"); await p.fill("#ppEmail", "somchai.test@example.com"); await p.fill("#ppField", "2027-01-22");
-      await p.waitForTimeout(3100); await p.click("#ppSend"); await p.waitForTimeout(400);
-      if (!posts[0] || posts[0].source !== "gns") flag(at + ": the Paid mail's source is " + JSON.stringify(posts[0] && posts[0].source) + ", not gns");
-      await p.close();
-    }
-
     // A SKU off the list, and a SKU from the other door.
-    for (const u of ["/aininja/shop/promptpay/?sku=NOPE-NOPE", "/aininja/shop/promptpay/?sku=HIN-GNS-2W", "/hininja/promptpay/?sku=AIN-MAMAMIA", "/hininja/promptpay/"]) {
+    for (const u of ["/aininja/shop/promptpay/?sku=NOPE-NOPE", "/aininja/shop/promptpay/?sku=HIN-GNS-2W", "/hininja/promptpay/?sku=AIN-MAMAMIA", "/hininja/promptpay/?sku=HIN-GNS-2W", "/hininja/promptpay/?sku=HIN-GNS-2W&src=gns", "/hininja/promptpay/"]) {
       const p = await ctx.newPage(); watch(p, dev + " " + u);
       await p.goto(BASE + u, { waitUntil: "load" });
       if (!(await p.isVisible("#gone")) || (await p.isVisible("#pay"))) flag(dev + " " + u + ": did not show the missing line");
@@ -253,5 +236,5 @@ const flag = m => found.push(m);
   }
   await b.close();
   if (found.length) { console.log(found.length + " finding(s):"); found.forEach(f => console.log("  " + f)); process.exit(1); }
-  console.log("PromptPay sweep clean: 3 cards, the GNS page, 4 bad links, the Thailand-only lines on " + TH_PAGES.length + " pages (from Thailand, from elsewhere, no answer), desktop and phone, the one-place wall.");
+  console.log("PromptPay sweep clean: 2 cards, 6 bad links (the ended course card among them), the Thailand-only lines on " + TH_PAGES.length + " pages (from Thailand, from elsewhere, no answer), desktop and phone, the one-place wall.");
 })().catch(e => { console.error(e); process.exit(1); });
