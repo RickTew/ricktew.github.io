@@ -59,16 +59,20 @@
     var seen={}, bk=$("ncBook"), all=["p-ninja-course","nc-top","nc-ways","nc-menu","nc-reserve"], io2=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target.id]=e.isIntersecting; }); bk.classList.toggle("on",!!seen[all[0]]&&!all.slice(1).some(function(k){ return seen[k]; })); },{rootMargin:"-60px 0px -60px 0px"});
     all.forEach(function(k){ io2.observe($(k)); });
   }
-  /* the split kick: plays once as it comes into view, then the film becomes the photo; a press plays it again */
-  (function(){
-    var k=document.querySelector(".nc-kick"); if(!k) return; var v=k.querySelector("video"), timer, run=0;
+  /* the films: each plays once as it comes into view, then becomes its photo (or stops on its last picture); a press plays
+     it again. The film and its first picture load only when it is near. */
+  [].forEach.call(document.querySelectorAll(".nc-kick,.nc-film"),function(k){
+    var v=k.querySelector("video"), timer, run=0, wait=k.classList.contains("flash")?0:350;
     function photo(){ k.classList.add("go","photo"); }
-    function play(){ var me=++run; clearTimeout(timer); k.classList.remove("go","photo"); v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){ if(me===run) photo(); }); timer=setTimeout(function(){ if(me===run) photo(); },6000); }
-    v.addEventListener("ended",function(){ var me=run; clearTimeout(timer); timer=setTimeout(function(){ if(me===run) photo(); },350); });
+    function near(){ if(v.dataset.poster){ v.poster=v.dataset.poster; delete v.dataset.poster; } v.preload="auto"; }
+    function play(){ var me=++run; near(); clearTimeout(timer); k.classList.remove("go","photo"); v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){ if(me===run) photo(); }); timer=setTimeout(function(){ if(me===run) photo(); },9000); }
+    v.addEventListener("ended",function(){ var me=run; clearTimeout(timer); timer=setTimeout(function(){ if(me===run) photo(); },wait); });
     v.addEventListener("error",photo); k.querySelector("button").addEventListener("click",play);
-    if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)) return;
+    if(!("IntersectionObserver" in window)){ near(); return; }
+    var n=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ n.disconnect(); near(); } },{rootMargin:"700px 0px"}); n.observe(k);
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); play(); } },{threshold:.6}); o.observe(k);
-  })();
+  });
   /* a link to a folded part opens the fold (and the fold around it) */
   function unfold(h){ var e=h&&h.length>1&&document.getElementById(h.slice(1)); while(e&&e.id!=="p-ninja-course"){ if(e.tagName==="DETAILS") e.open=true; e=e.parentElement; } }
   document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="#nc-"]'); if(a) unfold(a.getAttribute("href")); },true);

@@ -57,6 +57,28 @@ main .part .nc .nc-kick.photo .cam img{opacity:1;-webkit-mask-size:330% 330%;mas
 .nc-kick.go .cam{transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
 main .part .nc .nc-kick.go .cam img{transition:opacity .7s ease-in-out .15s,-webkit-mask-size 1.1s ease-in .2s,mask-size 1.1s ease-in .2s}
 
+/* the other films (the Digital Dojo's, 29 Dec 2026; film and photo untouched): flash = the film's flash is the photo's,
+   match = the canyon film melts into its photo, hold = stops on its last picture */
+.nc-kickrow.nc-other{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+main .part .nc figure.nc-film{aspect-ratio:auto;overflow:visible;background:none;border-radius:0;margin:0}
+.nc-film button{display:block;position:relative;width:100%;aspect-ratio:var(--r);padding:0;border:0;border-radius:14px;background:#121011;cursor:pointer;overflow:hidden}
+main .part .nc .nc-film :is(video,img,i){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+main .part .nc .nc-film :is(img,i){opacity:0}
+main .part .nc .nc-film.photo img{opacity:1}
+.nc-film .cam{position:absolute;inset:0;transform-origin:0 0}
+.nc-film.match .cam{transform:translate(var(--x),var(--y)) scale(var(--k))}
+main .part .nc .nc-film.match img{opacity:1}
+main .part .nc .nc-film.match video{inset:auto;z-index:1;-webkit-mask:radial-gradient(closest-side,#000 50%,transparent) center/340% 340% no-repeat;mask:radial-gradient(closest-side,#000 50%,transparent) center/340% 340% no-repeat}
+main .part .nc .nc-film.match.photo video{opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+main .part .nc .nc-film.go.match video{transition:opacity .8s ease-in-out .45s,-webkit-mask-size .7s ease-out,mask-size .7s ease-out}
+.nc-film.match.photo .cam{transform:none}
+.nc-film.go .cam{transition:transform 1.4s cubic-bezier(.45,0,.2,1)}
+.nc-film.flash i{background:#fff;pointer-events:none}
+main .part .nc .nc-film.go.flash i{animation:nc-flash 1.3s ease-out both}
+@keyframes nc-flash{0%{opacity:.55}6%{opacity:1}14%{opacity:1}100%{opacity:0}}
+.nc-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+main .part .nc #nc-been > figure.nc-film{margin-top:20px}
+
 /* the Ninja Menu */
 .nc-menu{margin-top:14px;padding:clamp(18px,4vw,28px);border:1px solid var(--edge);border-radius:18px;background:#fff;box-shadow:0 18px 44px rgba(16,20,24,.10);scroll-margin-top:16px}
 .nc .mc-k{font:800 15px/1.4 var(--b-font);color:var(--blue)}
@@ -196,7 +218,7 @@ main .part .nc .nc-book img{width:96px;height:auto;border-radius:6px}
   .nc a.nc-book{right:auto;left:12px;bottom:12px;padding:10px 20px}
   .nc-offer a{padding:14px 12px}
   .nc-offer i{font-size:21px}
-  .nc-kickrow{grid-template-columns:1fr;gap:20px}
+  .nc-kickrow,.nc-kickrow.nc-other{grid-template-columns:1fr;gap:20px}
   main .part .nc figure.nc-kick{width:300px;max-width:100%;margin:0 auto}
   .nc-menu,.nc .nc-form{padding:18px 14px}
   .nc .tiles{gap:7px}

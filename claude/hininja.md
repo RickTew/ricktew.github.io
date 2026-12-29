@@ -471,7 +471,9 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   Terms, and martialartcamp.com (tell that chat).
 - The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks.
 - Nothing about a new training center, and no early discount, until the Digital Dojo says the checkout gives it.
-- The split kick film and photo are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof.
+- The films of Rick are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof. Five are on the page: the split
+  kick (#nc-kick), the wall flip (#nc-flip), the canyon jump and two splits (#nc-been); his GO for the last four, 29 Dec: "GO, publish them". The beach back
+  flip is Junior, never Rick: never use it. Before any film names Rick, he says it is him.
 - The form's mail is subject "course" in ricktew-contact: "Ninja Course Request: <name>", to hi@, Auto-Submitted, X-Ninja-Course. Buy links carry
   src=ricktew-ninja[-source]; ad clicks keep gns-gads-<campaign>-<g|b|w><click id>.
 - Tests: `python3 tests/serve.py`, then `node tests/ninja-home-book.mjs`, `node tests/ninja-home-pages.mjs`, `node tests/ask-home-golden.js`.
