@@ -447,7 +447,8 @@ and the /ninja page for April camp etc."
   `js/ask-home.js`, /camps/, /about/, the old-link line on `/hininja/buy/`, llms.txt and the Terms.
 - **That page owns the prices.** A price, the bed, the $222 or the first-class promise changes there first; then it changes here in
   `index.html` (#p-ninja-course), `js/ask-home.js` (the course- answers and `private`) and `llms.txt`. The Terms name no figure on purpose.
-- Private groups stay, with their 16 Nov prices, under the course. Their form is martialartcamp.com/ninja#reserve now, not Contact.
+- Private groups stay, with their 16 Nov prices, under the course, and every $1,555 a day says it is for a private group (Rick, 28 Dec,
+  in the martialartcamp chat: "Keep it, say it clearly"): the belt program is $1,555 too. Their form is martialartcamp.com/ninja#reserve now, not Contact.
 - **Leave out here** (its chat's list): any place closer than "Koh Samui, Thailand" (so no "across the street from NinjaGym" beside the
   course), class hours, "the first", baht, and WinJitsu coaching on stays up to 3 months (they get the app).
 - Gooffy Ninja ShhT!! has been sold by the day on NerdHostel since 29 Oct 2026: its old "2 weeks, $2,222" came off llms.txt and the
