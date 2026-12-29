@@ -88,6 +88,13 @@ const G = {
   "course-beginner": ["beginner friendly?", "do i need experience", "im 27 and pretty unfit lol is that ok", "how hard is the training"],
   "course-kids": ["can my 9 year old do the ninja course", "is the ninja course for adults only", "can teens do the ninja course", "whats the difference between ninjagym and the course"],
   "book-what": ["how do i book", "book now"],
+  /* the 2027 course, one person again (28 Dec 2026) */
+  course_p: ["how much is the ninja course", "how much is the ninja course for a week", "price for 2 weeks", "book the ninja course", "is there a class in the morning"],
+  "course-solo_p": ["can i join the ninja course on my own", "im travelling solo can i train"],
+  "course-pay": ["how do i pay for the ninja course", "is there a deposit for the course", "can i pay a deposit"],
+  "course-refund": ["can i get a refund on the ninja course", "what if i dont like it", "can i change my dates", "can i cancel the course"],
+  private_p: ["do you give private lessons", "private training for my group", "can you come to germany and train us"],
+  "course-stay_p": ["how much is mastery", "what is the belt program", "can i do one class", "how much is a bed", "price for 3 months"],
   roots_p: ["where is rick from", "is rick from thailand", "where is he from originally", "is rick american"],
   winjitsu_p: ["winjitzu what is", "what does win stand for"],
   "from-home_p": ["how much is the winjitsu app", "how much does winjitsu cost", "how much per month"],

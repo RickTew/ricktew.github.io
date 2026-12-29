@@ -439,3 +439,17 @@ and the /ninja page for April camp etc."
 - **The PromptPay card no longer sells the course** (`HIN-GNS-2W` is out of `assets/promptpay.js`): its 2-week price ended. An old
   link to it says the product is missing.
 - No new course prices in this public repo until the martialartcamp.com page is live.
+
+## 29 Dec 2026: ricktew.com carries the 2027 course offer (his click of 28 Dec, "Yes, match it")
+
+- The new martialartcamp.com/ninja went live on 28 Dec, and its chat sent the words (MARTIALARTCAMP-NOTE-2026-12-28-new-offer.md).
+  Now the same here: the home page's course section and wheel card (it opens the course page in a new tab, as before 16 Nov),
+  `js/ask-home.js`, /camps/, /about/, the old-link line on `/hininja/buy/`, llms.txt and the Terms.
+- **That page owns the prices.** A price, the bed, the $222 or the first-class promise changes there first; then it changes here in
+  `index.html` (#p-ninja-course), `js/ask-home.js` (the course- answers and `private`) and `llms.txt`. The Terms name no figure on purpose.
+- Private groups stay, with their 16 Nov prices, under the course. Their form is martialartcamp.com/ninja#reserve now, not Contact.
+- **Leave out here** (its chat's list): any place closer than "Koh Samui, Thailand" (so no "across the street from NinjaGym" beside the
+  course), class hours, "the first", baht, and WinJitsu coaching on stays up to 3 months (they get the app).
+- Gooffy Ninja ShhT!! has been sold by the day on NerdHostel since 29 Oct 2026: its old "2 weeks, $2,222" came off llms.txt and the
+  /about/ quiz, whose "full reset" answer now points to the Ninja Course.
+- Tests: `node tests/ask-home-golden.js` (247), `node tests/hininja-buy-hop.mjs` (73).

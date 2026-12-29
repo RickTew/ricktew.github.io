@@ -45,7 +45,7 @@ a{color:#175a94;font-weight:800}
      28 Dec 2026: one person can book again, on the 2027 list only. A HIN- item with p=3 goes on; one with p=2 or no p is
      an old link and still stops here, so it can never sell an old price. */
   if(/^HIN-/.test(sku) && pl!=="3"){
-    document.getElementById("msg").innerHTML='The Ninja Course is private group training now, for 2 or more people. <a href="/#p-ninja-course">See the prices and reserve a spot</a>.';
+    document.getElementById("msg").innerHTML='That link is from an older offer. <a href="https://martialartcamp.com/ninja">See the Ninja Course\'s stays and prices for 2027 at martialartcamp.com/ninja</a>.';
     return;
   }
   /* A course link says exactly what is sold. A value this page would drop (a bed of 3 weeks, a 9th week) or one sent twice
