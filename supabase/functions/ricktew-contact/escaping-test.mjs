@@ -375,6 +375,39 @@ console.log('-- a Samui Roadmap question, through the real handler');
   gate.length = 0;
 }
 
+// ---- Reserve a spot on ricktew.com/ninja (29 Dec 2026): live-in, a private group or a school ----
+// Subject "course": "Ninja Course Request: <name>", Reply-To the sender, marked Auto-Submitted with
+// X-Ninja-Course so no agent answers it: Rick does. An email is required.
+console.log('');
+console.log('-- a Ninja Course request, through the real handler');
+{
+  const say = (ok, label, got) => { console.log((ok ? '  PASS  ' : '  FAIL  ') + label); if (!ok) { bad++; console.log('          got', JSON.stringify(got)); } };
+  gate.length = 0;
+  const post = async (body, ip) => {
+    sent = null;
+    await handler(new Request('https://x/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://ricktew.com', 'x-forwarded-for': ip },
+      body: JSON.stringify({ name: 'Jamie Lee', email: 'jamie.lee@gmail.com', subject: 'course', website: '', elapsedMs: 30000, source: '',
+        message: 'From Request a spot on ricktew.com/ninja\n\nProgram: Live-in: a day to a few months\nPeople: 2 people\nFirst day: 2027-05-01\nLevel: New to martial art\n\nCan we share a dorm room?', ...body }),
+    }));
+    return sent;
+  };
+  const m = await post({}, '6.6.7.1');
+  say(m && m.subject === 'Ninja Course Request: Jamie Lee', 'a course request: subject "Ninja Course Request: <name>"', m && m.subject);
+  say(m && m.reply_to === 'jamie.lee@gmail.com', 'a course request: Reply-To the sender', m && m.reply_to);
+  say(m && Array.isArray(m.to) && m.to.length === 1 && m.to[0] === 'hi@ricktew.com', 'a course request goes to hi@ricktew.com', m && m.to);
+  say(m && m.headers && m.headers['Auto-Submitted'] === 'auto-generated' && m.headers['X-Ninja-Course'] === 'request', 'a course request is marked so no agent answers it', m && m.headers);
+  say(m && m.text.includes('Via: Reserve a spot on ricktew.com/ninja') && m.text.includes('\n\nFrom Request a spot on ricktew.com/ninja\n'), 'a course request keeps its first line and says where it came from', m && m.text);
+  const ad = await post({ source: 'gads', adCampaign: '77', adClick: 'gclid:AbC1' }, '6.6.7.2');
+  say(ad && ad.headers['X-Ad-Campaign'] === '77' && ad.headers['X-Ad-Click'] === 'gclid:AbC1' && ad.headers['X-Ninja-Course'] === 'request', 'a course request from an ad keeps the ad marks', ad && ad.headers);
+  const noMail = await post({ email: '' }, '6.6.7.3');
+  say(noMail === null, 'a course request without an email is dropped', noMail && noMail.subject);
+  const evil = await post({ name: '<img src=x onerror=1> Jamie\nBcc: x@y.zz', message: '<script>x</script> From Request a spot, please' }, '6.6.7.4');
+  say(evil === null || (!/[<\n]/.test(evil.subject) && !evil.html.includes('<script>') && !evil.html.includes('<img')), 'a course request escapes markup and newlines', evil && evil.subject);
+  gate.length = 0;
+}
+
 // ---- A training plan from the Ninja Menu on /hininja/ (25 Oct 2026) ----
 // Subject "plan": "HI Ninja plan: <name>", Reply-To the visitor, marked Auto-Submitted
 // with X-HI-Plan (the Ninja Agent does not answer while they pay), Via the Ninja Menu.

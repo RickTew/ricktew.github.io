@@ -87,6 +87,7 @@ const SUBJECTS: Record<string, string> = {
   paid: 'Paid by PromptPay',
   site: 'A Bangkok site find',
   samui: 'A Samui Roadmap question',
+  course: 'A Ninja Course request',
   plan: 'An HI Ninja training plan',
   other: 'Something else',
 };
@@ -114,6 +115,11 @@ const SITE_VIA = 'the location search on ricktew.com/partners/locations/';
  *  at /partners/samui/ posts subject "samui". The mail reads "Samui Roadmap: <name>", with
  *  Reply-To the sender, and is marked Auto-Submitted with X-Samui-Roadmap, so the Ninja
  *  Agent does not draft an answer to a business deal; Rick answers it himself. */
+/** Reserve a spot on the Ninja Course section of the home page (29 Dec 2026): live-in, a private group or a
+ *  school, talked through before anything is paid. The mail reads "Ninja Course Request: <name>", the words
+ *  TEWBEDO sorts the camp page's requests on, with Reply-To the sender. Auto-Submitted with X-Ninja-Course,
+ *  so the Ninja Agent does not promise a bed or a date; Rick answers it himself. */
+const COURSE_VIA = 'Reserve a spot on ricktew.com/ninja';
 const SAMUI_VIA = 'the Samui Roadmap page on ricktew.com/partners/samui/';
 /** Rick's own mailbox, not the Ninja Agent's (14 Dec 2026, Rick's pick "Send it to hi@ricktew.com"):
  *  TEWBEDO replies from the address a mail arrived on, and aininja@ signs as "The Ninja Agent",
@@ -249,7 +255,7 @@ const CAPS = {
   mailbox: { perVisitorHour: 5, replyDay: 100, perDay: 300 },
   notice: { perVisitorHour: 10, replyDay: 0, perDay: 300 },
 };
-const NOTICES = ['paid', 'plan', 'site', 'samui'];
+const NOTICES = ['paid', 'plan', 'site', 'samui', 'course'];
 const HELD_LINE = 'More than 100 messages came in today, so the Ninja Agent did not answer this one. Answer it by hand if it is real.';
 // A question with a link in it is held for a person too (3 Nov 2026, the Digital Dojo's
 // note carried by TEWBEDO: the kit's gauntlet now counts links on every message, and its
@@ -307,15 +313,15 @@ function mailRoute(origin: string | null, to?: string, from?: string) {
 
 async function sendMail(f: {
   name: string; email: string; subjectLabel: string; message: string; sourceLabel: string; sku: string;
-  adCampaign: string; adClick: string; site: boolean; plan: boolean; samui: boolean; held: '' | 'day' | 'link'; origin: string | null;
+  adCampaign: string; adClick: string; site: boolean; plan: boolean; samui: boolean; course: boolean; held: '' | 'day' | 'link'; origin: string | null;
 }) {
   const key = Deno.env.get('RESEND_API_KEY');
   const route = mailRoute(f.origin, Deno.env.get('CONTACT_TO'), Deno.env.get('CONTACT_FROM'));
   const { from, tewbedo } = route;
-  const to = f.samui ? SAMUI_TO : route.to;
+  const to = f.samui || f.course ? SAMUI_TO : route.to;
   if (!key || !to || !from) throw new Error('mail_not_configured');
 
-  const via = f.sku ? 'the PromptPay card on ricktew.com' : f.site ? SITE_VIA : f.plan ? PLAN_VIA : f.samui ? SAMUI_VIA : tewbedo ? 'the mailbox on tewbedo.com/aininja/' : 'the mailbox on ricktew.com/aininja/';
+  const via = f.sku ? 'the PromptPay card on ricktew.com' : f.site ? SITE_VIA : f.plan ? PLAN_VIA : f.samui ? SAMUI_VIA : f.course ? COURSE_VIA : tewbedo ? 'the mailbox on tewbedo.com/aininja/' : 'the mailbox on ricktew.com/aininja/';
   const row = (label: string, value: string) =>
     `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top">${label}</td>` +
     `<td style="padding:4px 0">${value}</td></tr>`;
@@ -357,6 +363,7 @@ async function sendMail(f: {
     ...(f.site ? { 'Auto-Submitted': 'auto-generated', 'X-Site-Find': 'bangkok' } : {}),
     ...(f.plan ? { 'Auto-Submitted': 'auto-generated', 'X-HI-Plan': 'hininja' } : {}),
     ...(f.samui ? { 'Auto-Submitted': 'auto-generated', 'X-Samui-Roadmap': 'question' } : {}),
+    ...(f.course ? { 'Auto-Submitted': 'auto-generated', 'X-Ninja-Course': 'request' } : {}),
     ...(f.held ? { 'Auto-Submitted': 'auto-generated', 'X-Mailbox-Held': f.held } : {}),
     ...(f.adCampaign ? { 'X-Ad-Campaign': f.adCampaign } : {}),
     ...(f.adClick ? { 'X-Ad-Click': f.adClick } : {}),
@@ -379,7 +386,7 @@ async function sendMail(f: {
       // Reply-to is the visitor. TEWBEDO reads this to set the ticket
       // contact, so The Ninja Agent's reply reaches the person who wrote in.
       ...(f.email ? { reply_to: oneLine(f.email, MAX.email) } : {}),
-      subject: oneLine(f.sku ? `Paid PromptPay ${f.sku}: ${subjectName}` : f.site ? `Bangkok site find: ${subjectName}` : f.plan ? `HI Ninja plan: ${subjectName}` : f.samui ? `Samui Roadmap: ${subjectName}` : `AI Ninja ${f.subjectLabel}: ${subjectName}`, 180),
+      subject: oneLine(f.sku ? `Paid PromptPay ${f.sku}: ${subjectName}` : f.site ? `Bangkok site find: ${subjectName}` : f.plan ? `HI Ninja plan: ${subjectName}` : f.samui ? `Samui Roadmap: ${subjectName}` : f.course ? `Ninja Course Request: ${subjectName}` : `AI Ninja ${f.subjectLabel}: ${subjectName}`, 180),
       html,
       text,
       // A Paid notice is for Rick to check at the bank, not for the Ninja
@@ -502,7 +509,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    await sendMail({ name, email, subjectLabel, message, sourceLabel, sku: paidSku, adCampaign, adClick, site: subjectKey === 'site', plan: subjectKey === 'plan', samui: subjectKey === 'samui', held, origin });
+    await sendMail({ name, email, subjectLabel, message, sourceLabel, sku: paidSku, adCampaign, adClick, site: subjectKey === 'site', plan: subjectKey === 'plan', samui: subjectKey === 'samui', course: subjectKey === 'course', held, origin });
   } catch (e) {
     // The mail pipe being down must never reach the visitor. They get the
     // same confirmation and the message survives in the log. Note the SDK
