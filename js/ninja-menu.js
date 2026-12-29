@@ -171,6 +171,14 @@
   /* a week still being filled (under 5 picks) gives way to a quick pick, which is a full week by itself; before 28 Dec
      2026 the quick picks went grey, or the plan grew to 2 weeks without a word */
   function swap(){ return !ready() && stay().cap===1 && plan.picks.length>0 && !plan.picks.some(isQuick); }
+  /* a shorter stay keeps the picks it has room for, full weeks first; the others wait, and come back with a longer stay (29 Dec
+     2026: the "A day" row took a plan of 2 weeks of picks as it was, and the second week was gone on the next visit) */
+  var spare=[];
+  function fit(){
+    var all=[].concat.apply([],weeksOf()).concat(spare.filter(function(id){ return plan.picks.indexOf(id)<0; }));
+    plan.picks=[]; spare=[];
+    all.forEach(function(id){ (room(isQuick(id))?plan.picks:spare).push(id); });
+  }
   try{
     var saved=JSON.parse(localStorage.getItem(KEY)||"null");
     /* a plan saved before 29 Oct 2026 kept the stay as weeks; its 8 was the belt, now the 2 months */
@@ -213,7 +221,7 @@
   }
   /* a pick in the plan, tapped to take it out; a Ninja Week no longer complete goes back to the menu */
   function chip(id,where,focus){
-    var c=btn("chip"+(isQuick(id)?" quick":""),byId[id].name,function(){ toggle(id); if(step==="ready" && !ready()) step="menu"; render(focus); });
+    var c=btn("chip"+(isQuick(id)?" quick":""),byId[id].name,function(){ toggle(id); if(!ready() && (step==="ready" || step==="book" && !stay().belt)) step="menu"; render(focus); });
     c.setAttribute("aria-label","Remove "+byId[id].name+" from your "+where);
     c.appendChild(el("span","x","×")).setAttribute("aria-hidden","true");
     return c;
@@ -270,7 +278,7 @@
     st.appendChild(el("span","stay-l","How long?"));
     var used=weeksOf().length;
     /* the days are one choice ("Days", $222 a day) with its own row of 1 to 4 under it */
-    var pick=function(k){ plan.stay=k; keep(); render(false); var f=root.querySelector('.stays:not(.ways-o) .stay-o[aria-pressed="true"]'); if(f) f.focus(); };
+    var pick=function(k){ plan.stay=k; fit(); keep(); render(false); var f=root.querySelector('.stays:not(.ways-o) .stay-o[aria-pressed="true"]'); if(f) f.focus(); };
     STAYS.forEach(function(o){
       if(o.day>1 || o.extra) return;
       var on=o.day ? !!stay().day : o.key===plan.stay || stay().base===o.key;
@@ -323,7 +331,9 @@
       row.appendChild(chips);
       t.appendChild(row);
     });
-    t.appendChild(el("p","tray-n",!plan.picks.length?"No picks needed for the belt program. Add some if you like.":room(false)?plan.picks.length+" picked. Add more for your other weeks if you like, up to "+PER_WEEK+" a week.":plan.picks.length+" picked. "+(stay().day?"That fills your days.":"That fills your stay.")));
+    var out=spare.filter(function(id){ return !has(id); }).length;
+    if(out) t.appendChild(el("p","tray-n",out>1?out+" more picks do not fit this stay. They come back if you pick a longer one.":"1 more pick does not fit this stay. It comes back if you pick a longer one."));
+    if(plan.picks.length || stay().belt) t.appendChild(el("p","tray-n",!plan.picks.length?"No picks needed for the belt program. Add some if you like.":room(false)?plan.picks.length+" picked. Add more for your other weeks if you like, up to "+PER_WEEK+" a week.":plan.picks.length+" picked. "+(stay().day?"That fills your days.":"That fills your stay.")));
     return t;
   }
 
@@ -452,7 +462,9 @@
       }
     }
     else if(step==="ready"){
-      hd=head("Your Ninja Week","Your Ninja Week is ready");
+      /* the belt program and live-in book without picks; any other stay needs its 5 first, said here and not after the form */
+      var need=!ready() && !stay().belt && !livesIn() ? WEEK_MIN-plan.picks.length : 0;
+      hd=head("Your Ninja Week",ready()?"Your Ninja Week is ready":need?"Pick "+need+" more":"Your stay");
       root.appendChild(hd.frag);
       var get=el("ul","mc-get");
       /* short ticks, not sentences (Rick's pick "Short ticks", 27 Oct 2026); the times, who teaches
@@ -466,8 +478,8 @@
       root.appendChild(el("p","mc-p","Now pick how you live, then how long you stay."));
       root.appendChild(tray());
       var row=el("div","mc-stack");
-      row.appendChild(bookBtn("btn btn-red"));
-      if(room(false)) row.appendChild(btn("btn btn-quiet","Add more picks",function(){ go("menu"); }));
+      row.appendChild(need?btn("btn btn-red","Pick "+need+" more",function(){ go("menu"); }):bookBtn("btn btn-red"));
+      if(!need && room(false)) row.appendChild(btn("btn btn-quiet","Add more picks",function(){ go("menu"); }));
       root.appendChild(row);
     }
     else if(step==="book"){
@@ -476,7 +488,7 @@
       root.appendChild(hd.frag);
       root.appendChild(tray(true));
       /* one step up from each stay, and the belt program; nothing past the belt or the 3 months */
-      var k=stay().key, set=function(n){ return function(){ plan.stay=n; keep(); render(false); }; };
+      var k=stay().key, set=function(n){ return function(){ plan.stay=n; fit(); keep(); render(false); }; };
       var DAYUP="Stay longer? Add a day for $66, or make it a week for $333.";
       var UP={d1:[DAYUP,"d2","2 days in all, $132"], d2:[DAYUP,"d3","3 days in all, $198"], d3:[DAYUP,"d4","4 days in all, $264"],
         d4:["Stay longer? A week is 7 days with 5 classes, $333."],
@@ -628,7 +640,7 @@
       if(!find(k)) return;
       /* a price card books training only; Book now keeps the way and the stay they had */
       if(a.getAttribute("data-stay")!=="keep") setWay("train");
-      plan.stay=k; keep(); step=livesIn()?(ready()?"ready":"menu"):(stay().belt||ready())?"book":"menu"; render(false);
+      plan.stay=k; fit(); keep(); step=livesIn()?(ready()?"ready":"menu"):(stay().belt||ready())?"book":"menu"; render(false);
       setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
     });
   });

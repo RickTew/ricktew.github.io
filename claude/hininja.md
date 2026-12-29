@@ -476,4 +476,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   flip is Junior, never Rick: never use it. Before any film names Rick, he says it is him.
 - The form's mail is subject "course" in ricktew-contact: "Ninja Course Request: <name>", to hi@, Auto-Submitted, X-Ninja-Course. Buy links carry
   src=ricktew-ninja[-source]; ad clicks keep gns-gads-<campaign>-<g|b|w><click id>.
-- Tests: `python3 tests/serve.py`, then `node tests/ninja-home-book.mjs`, `node tests/ninja-home-pages.mjs`, `node tests/ask-home-golden.js`.
+- Tests: `python3 tests/serve.py`, then `node tests/ninja-home-book.mjs`, `node tests/ninja-home-pages.mjs`, `node tests/ask-home-golden.js`, and the sim sweep
+  `node tests/ninja-sim-sweep.mjs` (every stay, random clicks, every form request, the payment hop, the chat; about 40 s; its LIST holds the prices by hand, so
+  a price change goes there too). First run 29 Dec 2026: two faults, both fixed. A price row could book a day with 2 weeks of picks (now `fit()` keeps what the
+  stay holds, and the rest comes back with a longer stay), and a stay could reach the booking form without its 5 picks and be refused after it was filled in.
