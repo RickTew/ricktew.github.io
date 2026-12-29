@@ -16,6 +16,9 @@ Personal brand and portfolio site for Rick Tew. Everything he makes lives here: 
    thanks/, promptpay/, about/, img/, the PDFs, the video, the tapes and every asset (the page and NerdHostel load
    them), and the mailbox (ricktew-contact allows martialartcamp.com since 1393177). The walls below are history for
    this chat; they travel with the page in claude/hininja.md.
+   **29 Dec 2026: the main page for ads and marketing is https://ricktew.com/ninja** (Rick: "it is not 'moving' we are just having a main page for
+   the ads and marketing to link to as it should sell better that way"). Both pages stay and say the same. Every page here links /ninja/, and
+   /hininja/ forwards there. Rules, files and tests: the last block of claude/hininja.md.
 2. **ricktew.com becomes one authority page** ("One authority page"): who Rick is, his history, interests and
    companies, each linking out. Terms, Privacy and the checkout hops stay underneath until each moves.
    **SWITCHED 2 Nov 2026 (Rick: "the new home page means ricktew.com not ricktew.com/timeline"):** `index.html` IS the

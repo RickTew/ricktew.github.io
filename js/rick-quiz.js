@@ -24,7 +24,7 @@
   var LINKS = {
     rtms: "/rtms/",
     winjitsu: "/winjitsu/",
-    camp: "https://martialartcamp.com/ninja",
+    camp: "/ninja/",
     coaching: "/aininja/#opt-8c",
     ninjagym: "https://ninjagym.com",
     contact: "/aininja/#opt-8c",
@@ -70,7 +70,7 @@
     paths: {
       rtms: { name: "RTMS, the Martial Science", line: "Rick Tew's Martial Science. Movement, not moves. A self-powered, five-level ninja-MMA system you make your own." },
       winjitsu: { name: "WinJitsu, the mental martial art", line: "The True Art of Winning. Train the mind to beat the negative Ninja: fear, doubt, stress, and the voice that says quit." },
-      camp: { name: "the Ninja Course", line: "On Koh Samui, Thailand. One 2-hour class a day, Monday to Friday, built from what you pick on the Ninja Menu. Arrive any day from 2 April 2027." },
+      camp: { name: "the Ninja Course", line: "On Koh Samui, Thailand, built from what you pick on the Ninja Menu. Train once a day, or live in and train twice a day. Arrive any day from 2 April 2027." },
       coaching: { name: "coaching with Rick", line: "Get a Black Belt in what you DO. Strategy, action, and the BLAST workshop to turn what you know into what you ship." },
     },
     pathKey: function (a) { return a.goal; },

@@ -32,7 +32,7 @@ a{color:#175a94;font-weight:800}
 <body>
 <main>
   <p id="msg">Taking you to the secure checkout...</p>
-  <noscript><p>The checkout needs JavaScript. Turn it on and press Buy again, or <a href="/hininja/#ask">Ask the Ninja</a>.</p></noscript>
+  <noscript><p>The checkout needs JavaScript. Turn it on and press Buy again, or <a href="/ninja/">Ask the Ninja</a>.</p></noscript>
 </main>
 <script>
 (function(){
@@ -45,7 +45,7 @@ a{color:#175a94;font-weight:800}
      28 Dec 2026: one person can book again, on the 2027 list only. A HIN- item with p=3 goes on; one with p=2 or no p is
      an old link and still stops here, so it can never sell an old price. */
   if(/^HIN-/.test(sku) && pl!=="3"){
-    document.getElementById("msg").innerHTML='That link is from an older offer. <a href="https://martialartcamp.com/ninja">See the Ninja Course\'s stays and prices for 2027 at martialartcamp.com/ninja</a>.';
+    document.getElementById("msg").innerHTML='That link is from an older offer. <a href="/ninja/">See the Ninja Course\'s stays and prices for 2027</a>.';
     return;
   }
   /* A course link says exactly what is sold. A value this page would drop (a bed of 3 weeks, a 9th week) or one sent twice
@@ -53,12 +53,12 @@ a{color:#175a94;font-weight:800}
   if(/^HIN-/.test(sku)){
     var ok={p:/^3$/,weeks:/^[1-8]$/,days:/^[1-4]$/,months:/^[1-3]$/,pay:/^(deposit|full)$/,bed:/^(1|2|4|8|12)$/};
     for(var k in ok){ var v=q.getAll(k); if(v.length>1||(v.length&&!ok[k].test(v[0]))){
-      document.getElementById("msg").innerHTML='That link does not match one of the stays. <a href="https://martialartcamp.com/ninja">Pick your stay again</a>.';
+      document.getElementById("msg").innerHTML='That link does not match one of the stays. <a href="/ninja/">Pick your stay again</a>.';
       return;
     } }
   }
   if(!/^[A-Z]{2,5}-[A-Z0-9-]{2,40}$/.test(sku)){
-    document.getElementById("msg").innerHTML='That link is missing its product. <a href="/hininja/">Back to the Martial Art Ninja Course</a>.';
+    document.getElementById("msg").innerHTML='That link is missing its product. <a href="/ninja/">Back to the Martial Art Ninja Course</a>.';
     return;
   }
   location.replace(FN+"?sku="+encodeURIComponent(sku)+(/^[A-Za-z0-9_-]{1,200}$/.test(src)?"&src="+encodeURIComponent(src):"")+(/^[1-8]$/.test(weeks)?"&weeks="+weeks:"")+(/^[1-4]$/.test(days)?"&days="+days:"")+(/^[1-3]$/.test(months)?"&months="+months:"")+(/^[23]$/.test(pl)?"&p="+pl:"")+(/^(1|2|4|8|12)$/.test(bed)?"&bed="+bed:"")+(/^(deposit|full)$/.test(pay)?"&pay="+pay:"")+"&cur=thb"); /* every Buy pays Rick Tew Co., 21 Oct 2026: see /assets/th.js */

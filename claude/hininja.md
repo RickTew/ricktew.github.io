@@ -454,3 +454,24 @@ and the /ninja page for April camp etc."
 - Gooffy Ninja ShhT!! has been sold by the day on NerdHostel since 29 Oct 2026: its old "2 weeks, $2,222" came off llms.txt and the
   /about/ quiz, whose "full reset" answer now points to the Ninja Course.
 - Tests: `node tests/ask-home-golden.js` (247), `node tests/hininja-buy-hop.mjs` (73).
+
+## 29 Dec 2026: ricktew.com/ninja is the main page for ads and marketing
+
+Rick, by click in TEWBEDO, "ricktew.com/ninja (Recommended)"; in the Digital Dojo chat: "it is not 'moving' we are just having a main page for the
+ads and marketing to link to as it should sell better that way". **Both pages stay**: martialartcamp.com/ninja keeps its place, and the two say the same.
+His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and the palm tree logo, "Yes, that one".
+
+- `/ninja/` is a small forward to `/#nc-top` (keeps what is after the ?, maps the old #parts). The page itself is `section#p-ninja-course` in index.html;
+  `css/ninja-course.css`, `js/ninja-menu.js` (STAYS and LIVE hold the prices), `js/ninja-course.js` (the form, Book now, the film), pictures in `ninja/img/`.
+- His words for it: "can a customer grasp the offer in 5 seconds"; "stop saying ninja course at the top but mabe more obvious first like Thailand Camp,
+  then Koh Samui island Ninja Camp"; "show the island logo a bit more"; "super easy to fnd the offers and buy while also very easy to see the social
+  proof"; "easy to get bcak to booking".
+- Two ways: training only (in the checkout) and live-in (the Reserve a spot form only: never straight to a checkout, and never print how many long stays fit).
+- A price or a refund line changes in all of these: index.html (#nc-offer rows, #nc-ways, #nc-every, the form), js/ninja-menu.js, js/ask-home.js, llms.txt, the
+  Terms, and martialartcamp.com (tell that chat).
+- The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks.
+- Nothing about a new training center, and no early discount, until the Digital Dojo says the checkout gives it.
+- The split kick film and photo are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof.
+- The form's mail is subject "course" in ricktew-contact: "Ninja Course Request: <name>", to hi@, Auto-Submitted, X-Ninja-Course. Buy links carry
+  src=ricktew-ninja[-source]; ad clicks keep gns-gads-<campaign>-<g|b|w><click id>.
+- Tests: `python3 tests/serve.py`, then `node tests/ninja-home-book.mjs`, `node tests/ninja-home-pages.mjs`, `node tests/ask-home-golden.js`.

@@ -83,6 +83,8 @@ const G = {
   "ng-birthday": ["can i book a birthday party", "birthday party price"],
   "ng-signup": ["do i need to book or just walk in", "how do i book a kids class"],
   "course-stay": ["how long can i stay", "can i stay for 3 weeks", "can i come for just one day", "is accommodation included", "accomodation?", "how long is the ninja course"],
+  "course-visa": ["do i need a visa", "can i get a student visa", "which visa do i need"],
+  "course-livein": ["what is live in", "are meals included", "is breakfast included", "can i live there and train twice a day", "whats the difference between live in and training only", "do you pick me up at the airport"],
   "course-start": ["when does the ninja course start", "is there a start date", "when can i come train"],
   "course-winjitsu": ["does the course include winjitsu", "is winjitsu included"],
   "course-beginner": ["beginner friendly?", "do i need experience", "im 27 and pretty unfit lol is that ok", "how hard is the training"],
@@ -100,7 +102,7 @@ const G = {
   "from-home_p": ["how much is the winjitsu app", "how much does winjitsu cost", "how much per month"],
   about_p: ["rik tew who is he", "rick tew"],
   thai: ["\u0e40\u0e23\u0e35\u0e22\u0e19\u0e28\u0e34\u0e25\u0e1b\u0e30\u0e44\u0e14\u0e49\u0e44\u0e2b\u0e21"],
-  miss_p: ["do i need a visa", "best pad thai", "is rick married"],
+  miss_p: ["best pad thai", "is rick married"],
 };
 let bad = 0, n = 0;
 for (const [want, qs] of Object.entries(G)) for (const q of qs) {
