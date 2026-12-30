@@ -476,8 +476,12 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   rooms come later, as "an add-on or upgrade after they choose and pay their program based on TIME"; nothing about them on the page until they exist.
 - **Live-in gets paid right on the page (his click, 30 Dec 2026, "Pay right on the page"):** NOT LIVE YET, the checkout has to sell it first ($555 holds the spot from
   2 weeks up, or the whole stay). Until then live-in stays on the form.
-- The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks.
+- The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks. "Never more than you paid"
+  stands beside it since 30 Dec 2026: a live-in day costs $111, so one day gives nothing back.
 - Nothing about a new training center on this page.
+- **This chat leads the camp page and its prices (Rick, 30 Dec 2026, in the Digital Dojo chat):** "okay I am gettig price questions from 4 chats so one ricktew should be
+  managing the ninja camp page and everyone else should match them". The checkout, martialartcamp.com and TEWBEDO follow this page and bring camp price questions here,
+  not to Rick. Collect them and ask Rick once.
 - **The early price (Rick's click, 29 Dec 2026, "10% off until 31 January"; his click of 30 Dec turned it on in the checkout):** 10% off a stay from a week to 3 months,
   both ways, extra days included, rounded down to whole dollars. Never a single day, Instructor or Mastery. The part that holds the spot ($222, $555) stays the same.
   The HTML keeps the list prices; `showEarly()` in js/ninja-menu.js strikes them through and puts the early ones beside them on every `data-early`, and shows the
