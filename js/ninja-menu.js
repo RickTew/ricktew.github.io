@@ -606,10 +606,12 @@
     pays.appendChild(send); if(twoWays) pays.appendChild(whole); f.appendChild(pays);
     var err=el("p","err"); err.setAttribute("role","alert"); f.appendChild(err);
     /* live-in, after the first class: a week or less keeps $177, from 2 weeks up the $555, never more than was paid (one day is $111) */
+    /* cancelled before arrival (Rick's click, 30 Dec 2026: "All but the hold"): the part that holds the spot is kept, for a day or a week $66 or $177 */
+    var hold=twoWays?deposit():livesIn()?LIVE_KEPT:DAY, cancelled=total()>hold?"If you cancel before you come, we keep "+money(hold)+", and anything more you paid goes back to you. ":"";
     var back=!livesIn()?"Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."
       :total()<=LIVE_KEPT?"All sales are final."
       :"Not for you after your first class? We keep "+money(twoWays?LIVE_DEPOSIT:LIVE_KEPT)+", and the rest goes back to you. After that, all sales are final.";
-    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. If you cancel, it is kept. Or pay in full now. ":"A day or a week is paid in full. ")+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
+    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. Or pay in full now. ":"A day or a week is paid in full. ")+cancelled+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
     var askA=btn("mc-ask","A question about your plan? Ask the ninja",function(){ if(window.rtAskOpen) window.rtAskOpen(); });
     f.appendChild(askA);
     f.addEventListener("submit",function(e){

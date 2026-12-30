@@ -101,6 +101,7 @@ const G = {
   "course-dorm": ["how many people sleep in a dorm room", "is there air conditioning in the dorm", "what is the dorm like", "How many people are in a dorm room, and is there air conditioning?"],
   "course-gift": ["can i buy it for my son", "can i book this for someone else", "Can I pay for my son? He is 20."],
   "course-hurt": ["What happens if my son gets hurt? Is there insurance?", "is there insurance", "do you have a doctor", "do i need travel insurance"],
+  "course-wear": ["what do i wear", "what should i bring", "what do i need to bring", "do i need a uniform", "What do I wear and bring, and do I need insurance?"],
   "course-refund_p": ["If I pay in full and cancel before I arrive, how much money do I get back?", "what if i have to cancel before i come"],
   course_w: ["how much is one week", "how much is a week"],
   renew_p: ["how do i cancel", "do i have to cancel the month"],
