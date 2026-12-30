@@ -516,8 +516,21 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **"Small group" is off both camp pages too (his click, 30 Dec 2026, "Take it off both"):** nothing on the page limits how many can come. Kept: Mastery's private and
   small-group sessions with Rick, and martialartcamp.com's private groups of 2 to 6.
 
-## 30 Dec 2026, at the wrap: slides and more excitement (NOT LIVE YET)
+## 30 Dec 2026, evening: no photo stands alone, they come as slides
 
-- Rick: "improve the visuals so it doesn ever just show one photo but slides and the page needs to be more exciting etc." So on ricktew.com/ninja no spot shows
-  one photo alone: photos come as slides. The walls for photos stay (never two from the same place in a row, the last to the first too; captions sell; no
-  specifics in a picture; no photo of him leading fitness). Then the sim sweep and three made-up customers.
+- Rick: "improve the visuals so it doesn ever just show one photo but slides and the page needs to be more exciting etc." Every photo spot on ricktew.com/ninja is a set
+  of 4 to 8 now (`.sl` in index.html, js/ninja-course.js, css/ninja-course.css; pictures in `ninja/img/s/`). A new spot gets a set too, never one photo.
+- **The top is the Ninja Menu in pictures:** one slide for each of its eight areas, the menu's own gold icons are the dots, "Pick yours" opens that area
+  (`data-area` in js/ninja-menu.js). On a phone the photo, both prices, the date and Book now fit on the first screen: keep it so (tests/ninja-home-book.mjs checks it).
+- **The two film spots** (split kick, wall flip) play first, then show students under "Your turn.", which opens Kicks or Rolls in the menu. The films stay untouched.
+- **The next photo cuts in along a blade.** A set moves only while it is on screen; an arrow, a dot, a swipe or the pause button stops it for good; nothing moves for people who
+  switched motion off; only the photo on show and the next one load; without JavaScript it is a strip to push sideways.
+- **The photos** are Rick's own, cut from the originals in the Rick Tew Archive by `crop.py` on Kingston (Studio/RickTew/takes/ninja-camp-slides-2026-12-30/). Women are on the second and
+  third slide at the top and first among the students: a reader felt "small" when the first students were all men.
+- **Three made-up customers read it the same evening** (phone, computer, phone; exciting 6, 6 and 7 of 10; all three reached the payment page). Fixed from their lists: "Beginners welcome" back on
+  the first phone screen, the words "a shared men's or women's dorm" open the dorm photos, a Self-defense photo with faces, a line in the booking form for somebody who books for another
+  person, and chat answers on meals, the belt program, other women and the evening class. Left alone because Rick ruled on them: no class hours, no number of beds.
+- **The walls, checked by `node tests/ninja-slides.mjs`** (about 20 s; Safari's engine with WK=<pw_run.sh>): never two photos from one place in a row, the last to the first too, no photo
+  twice, alt text on each. Its PLACE list names where each photo was taken: a new photo goes in there. By eye: no kids, no Rick leading fitness, no place, price or date in a picture,
+  no price or number of beds beside the dorm, and no trip to another island beside "Explore", because the camp does not sell one.
+- The class names start with `s-` on purpose: `.now` belongs to the home page's wheel.

@@ -39,5 +39,5 @@ async function links(w){ const p=await open(w,'/ninja/#reserve'); t(w+' /ninja#r
 const row=(s)=>`#nc-ways [data-stay="${s}"]`, lrow=s=>`#nc-ways .live [data-stay="${s}"]`; const W=[1280,390];
 const jobs=W.flatMap(w=>[()=>train(w,'1','&weeks=1&p=3',row('1')),()=>train(w,'m1','&months=1&p=3&pay=deposit',row('m1')),()=>train(w,'m2','&months=2&p=3&pay=deposit',row('m2')),()=>live(w,'d1','1 day','$111','&days=1&p=4&sleep=own','own'),()=>live(w,'1','1 week',NOW?'$499':'$555','&weeks=1&p=4&sleep=dorm','dorm'),()=>live(w,'2','2 weeks',NOW?'$999':'$1,111','&weeks=2&p=4&sleep=later&pay=deposit','later'),()=>live(w,'m3','3 months',NOW?'$3,597':'$3,997','&months=3&p=4&sleep=dorm&pay=full','dorm',true),()=>again(w),()=>ask(w),()=>links(w),()=>sales(w)]);
 async function lane(){ for(let j;(j=jobs.shift());) await j().catch(e=>{bad++;console.log('STOPPED',e.message.split('\n').slice(0,3).join(' | '),(e.stack.match(/book\.mjs:\d+/g)||[]).join(' '));}); }
-await Promise.all([lane(),lane(),lane(),lane()]);
+await Promise.all(Array.from({length:7},lane));
 console.log(ok+' ok, '+bad+' failed'); await b.close(); process.exit(bad?1:0);

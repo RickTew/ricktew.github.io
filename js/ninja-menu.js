@@ -566,6 +566,7 @@
     nm.i.addEventListener("input",function(){ draft.name=nm.i.value; });
     em.i.addEventListener("input",function(){ draft.email=em.i.value; });
     r2.appendChild(nm.d); r2.appendChild(em.d); f.appendChild(r2);
+    f.appendChild(el("p","mc-small","Booking for somebody else? Write the name of the person who comes, and an email you read."));
     /* Rick, 29 Oct 2026: "include desired arrival date or estimated arival date" */
     var ar=fld("planArrive","Your arrival date, or your best guess","date","off",10);
     ar.d.className="fld fr"; ar.i.min=FIRST_DAY; ar.i.value=draft.arrive;
@@ -653,6 +654,14 @@
       /* live-in books without picks; data-step="ready" shows first what they get and how long they can stay */
       plan.stay=k; if(livesIn() && stay().extra) plan.stay=stay().base;
       fit(); keep(); step=livesIn()?(a.getAttribute("data-step")||"book"):(stay().belt||ready())?"book":"menu"; render(false);
+      setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
+    });
+  });
+  /* a photo at the top opens its own area of the menu (30 Dec 2026) */
+  [].forEach.call(document.querySelectorAll("#p-ninja-course a[data-area]"),function(a){
+    a.addEventListener("click",function(){
+      var c=MENU.filter(function(m){ return m.id===a.getAttribute("data-area"); })[0]; if(!c) return;
+      openCat=c; step="pick"; render(false);
       setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
     });
   });

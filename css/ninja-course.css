@@ -25,11 +25,65 @@ main .part .wrap.nc > .nc-b{margin-top:clamp(56px,9vw,84px);scroll-margin-top:20
 .nc-offer s,.nc-rows s{margin-right:3px;color:var(--muted);font-size:.72em;font-weight:700}
 .nc-way .nc-early{margin-top:12px;color:var(--body);font-size:16px}
 .nc .early-n{grid-column:1/-1;margin:0}
-main .part .nc figure.nc-photo{margin-top:28px;aspect-ratio:16/10}
+
+/* slides: never one photo alone (Rick, 30 Dec 2026). js/ninja-course.js adds .on, the dots and the arrows; without it, a strip to push sideways */
+.sl{position:relative;margin-top:24px}
+.sl-v{position:relative;display:flex;list-style:none;aspect-ratio:var(--sr,16/10);overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:#fff}
+.sl-v li{position:relative;flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;background:#fff}
+main .part .nc .sl-v li > img{display:block;width:100%;height:100%;object-fit:cover}
+@media not (scripting:none){ .sl-v li ~ li{display:none} } /* the other photos wait for the code, so a phone does not load them all */
+.sl.on .sl-v{display:block;overflow:hidden;touch-action:pan-y}
+.sl.on .sl-v li{position:absolute;inset:0;display:none}
+.sl.on .sl-v li:is(.s-now,.s-near,.s-was,.s-in){display:block}
+.sl.on .sl-v li.s-near{visibility:hidden}
+.sl.on .sl-v li:is(.s-was,.s-in){visibility:visible}
+.sl.on .sl-v li.s-was{z-index:1}
+.sl.on .sl-v li.s-in{z-index:2}
+.sl-b{position:absolute;inset:0;z-index:3;display:none;background:#fff;pointer-events:none}
+.nc .sl-c{position:absolute;inset:auto 0 0;z-index:1;display:grid;gap:4px;justify-items:start;padding:72px 16px 14px;background:linear-gradient(transparent,rgba(8,10,14,.5) 45%,rgba(8,10,14,.86));color:#fff;text-decoration:none}
+.sl-c b{font:900 32px/.95 var(--t-font);letter-spacing:-.025em}
+.sl-c span{font:800 17px/1.4 var(--b-font);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.nc .sl-c:hover span{text-decoration-thickness:3px}
+.nc .sl-c:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.sl-dots{display:flex}
+.sl-dot{position:relative;width:34px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.sl-dot::before{content:"";position:absolute;left:3px;right:3px;top:19px;height:6px;background:#aab1ba;transform:skewX(-20deg);transition:background .15s}
+.sl-dot:hover::before{background:var(--blue)}
+.sl-dot[aria-current]::before{background:var(--ink)}
+.sl-nav{display:flex;gap:6px;margin-right:4px}
+.sl-nav button{width:48px;height:44px;padding:0;border:0;border-radius:6px;background:var(--ink);cursor:pointer;transform:skewX(-10deg)}
+.sl-nav button:hover{background:var(--blue)}
+.sl-nav svg{display:block;width:24px;height:24px;margin:auto;transform:skewX(10deg);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sl-nav .sl-stop{background:transparent}
+.sl-nav .sl-stop svg{stroke:var(--ink)}
+.sl-nav .sl-stop:hover{background:var(--panel)}
+.sl-kick{--sr:3/4;margin:0}
+.sl-flip{--sr:1.0359;margin:0}
+.sl-wide{--sr:16/9}
+.sl-been{margin-top:12px}
+/* the top: the eight areas of the Ninja Menu; its own icons are the dots */
+.nc-hero{display:grid;gap:18px}
+.nc-first{display:flex;flex-direction:column}
+.sl-top{--sr:16/9;margin:0;order:-1}
+.sl-top .sl-c b{font-size:clamp(40px,11.5vw,54px)}
+.sl-top .sl-c{padding-right:124px}
+.sl-top .sl-nav{position:absolute;right:16px;bottom:14px;z-index:4}
+.sl-top .sl-nav button{background:rgba(8,10,14,.62)}
+.sl-top .sl-nav .sl-stop svg{stroke:#fff}
+.sl-top .sl-nav button:hover{background:var(--blue)}
+.nc .sl-top .sl-nav button:focus-visible{outline-color:#fff}
+.sl-top .sl-bar{margin-top:8px}
+.sl-top .sl-dots{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.sl-top .sl-dot{width:auto;height:auto;aspect-ratio:1;border-radius:9px;overflow:hidden}
+.sl-top .sl-dot::before{display:none}
+main .part .nc .sl-top .sl-dot img{display:block;width:100%;height:100%;border-radius:9px;opacity:.5;transition:opacity .15s}
+main .part .nc .sl-top .sl-dot:is(:hover,[aria-current]) img{opacity:1}
+.sl-top .sl-dot[aria-current]{box-shadow:0 0 0 3px var(--ink)}
 
 /* the top: what it is, both offers and the date, before any scrolling */
 main .landed.nc-top{scroll-margin-top:12px}
-main .landed.nc-top .lcard{width:clamp(130px,34vw,250px);aspect-ratio:auto;border-color:#000;background:#000}
+main .landed.nc-top .lcard{width:clamp(130px,34vw,250px);aspect-ratio:1024/769;border-color:#000;background:#000}
 main .landed.nc-top .lcard img{display:block;width:100%;height:auto;aspect-ratio:1024/769;object-fit:contain;background:#000}
 .nc .nc-say{color:var(--ink);font-weight:800;font-size:20px}
 main .landed.nc-top > p{color:var(--ink);font-weight:800}
@@ -39,7 +93,7 @@ main .landed.nc-top > p{color:var(--ink);font-weight:800}
 .nc-offer b{font-weight:800;font-size:18px;color:var(--blue)}
 .nc-offer span{color:var(--body)}
 .nc-offer i{margin-top:auto;padding-top:6px;font:800 24px/1.1 var(--t-font);font-style:normal;letter-spacing:-.01em}
-main .part .nc figure.nc-gap{margin-top:clamp(56px,9vw,84px)}
+main .part .wrap.nc > .nc-gap{margin-top:clamp(56px,9vw,84px)}
 .nc-three{display:grid;gap:14px;margin-top:20px}
 main .part .nc .nc-three img{width:64px;height:64px}
 /* the way back to booking, always one press away; gone while the prices, the menu or the form are on screen */
@@ -212,7 +266,25 @@ main .part .nc figure.nc-q{aspect-ratio:auto;overflow:visible;padding:18px 20px;
 main .part .nc .nc-q img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .nc-book{display:flex;gap:18px;align-items:center}
 main .part .nc .nc-book img{width:96px;height:auto;border-radius:6px}
+@media (max-width:999px){
+  .nc-first .nc-how{order:9;margin-top:20px}
+}
+@media (min-width:1000px){
+  /* words left, photos right, both on the first screen; the photos of the other sets step out of the column */
+  main .landed.nc-top{max-width:min(1152px,100vw - 48px)}
+  main .landed.nc-top h2{font-size:78px}
+  .nc-hero{width:min(1120px,100vw - 80px);margin-left:calc((100% - min(1120px,100vw - 80px))/2);grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:start}
+  .nc-offer s{display:block;margin:0 0 4px}
+  .sl-top{--sr:1.42;order:0}
+  .sl-top .sl-c{padding:110px 200px 20px 24px}
+  .sl-top .sl-c b{font-size:56px}
+  .sl-wide{width:min(1000px,100vw - 80px);margin-left:calc((100% - min(1000px,100vw - 80px))/2)}
+}
 @media (max-width:680px){
+  .sl:not(.sl-kick,.sl-flip){margin-inline:-16px}
+  .sl:not(.sl-kick,.sl-flip) .sl-v{border-radius:0}
+  .sl:not(.sl-kick,.sl-flip) .sl-bar{padding-inline:16px}
+  .sl-wide{--sr:3/2}
   .nc-ways{grid-template-columns:1fr;grid-template-rows:none;gap:16px}
   .nc-way{grid-row:auto;grid-template-rows:none;padding:20px 18px}
   .nc-terms div{grid-template-columns:1fr}
@@ -224,7 +296,25 @@ main .part .nc .nc-book img{width:96px;height:auto;border-radius:6px}
   .nc-offer i{font-size:21px}
   .nc-offer s{display:block;margin:0 0 4px}
   .nc-kickrow,.nc-kickrow.nc-other{grid-template-columns:1fr;gap:20px}
-  main .part .nc figure.nc-kick{width:300px;max-width:100%;margin:0 auto}
+  .sl-kick{width:300px;max-width:100%;margin:0 auto}
+  /* the top: the photo, both prices, the date and Book now fit on the first screen */
+  main .landed.nc-top{margin-bottom:14px;column-gap:16px}
+  main .landed.nc-top .lcard{grid-row:1 / span 2;width:122px}
+  main .landed.nc-top h2{align-self:end}
+  main .landed.nc-top > p{grid-column:2;margin-top:4px;font-size:17px;line-height:1.3;text-wrap:balance}
+  .nc-hero{gap:14px}
+  .nc .nc-say{line-height:1.3;text-wrap:balance}
+  .sl-top{--sr:1.8}
+  .sl-top .sl-stop{position:absolute;right:0;bottom:50px}
+  /* the chat button shows only its ninja while Book now is on the first screen: its words covered it */
+  .nc-atbook .ask-launch{gap:0;padding:10px 11px;font-size:0}
+  .sl-top .sl-c{padding:56px 118px 12px 16px}
+  .sl-top .sl-c b{font-size:min(37px,9.4vw)}
+  .nc-first .nc-offer{margin:8px 0 10px}
+  .nc-first .nc-offer a{padding:12px}
+  .nc-first p + p{margin-top:6px}
+  .nc-first .when,.nc-first .nc-early{line-height:1.4}
+  .nc-first .nc-acts{margin-top:14px}
   .nc-menu,.nc .nc-form{padding:18px 14px}
   .nc .tiles{gap:7px}
   .nc .tile{padding:10px 2px;font-size:15px}
