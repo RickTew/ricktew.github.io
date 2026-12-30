@@ -22,7 +22,9 @@
      Since 29 Oct 2026 ?days=1-4 and ?months=1-3 too: the Day and the Month (his clicks; Digital Dojo 42bf1b95).
      And ?p=2: the second price list, his "Easy door" (Digital Dojo stayKeyFor); without it, the first list.
      Since 28 Dec 2026 ?p=3: the 2027 list, the only one a course item (HIN-) still sells on, and ?bed=1, 2, 4, 8 or 12:
-     the weeks of a bed added to the stay. -->
+     the weeks of a bed added to the stay.
+     Since 30 Dec 2026 ?p=4: the live-in list (Rick's clicks "Pay right on the page" and "Yes, turn it on"), one stay of 1 to 4 days, 1 or
+     2 weeks or 1 to 3 months, ?pay only from 2 weeks up, ?sleep=dorm, own or later, and never a bed: with live-in it is free. -->
 <style>
 body{margin:0;background:#fff;color:#101418;font:600 17px/1.6 "Nunito","Helvetica Neue",Arial,sans-serif}
 main{max-width:560px;margin:18vh auto 0;padding:0 24px;text-align:center}
@@ -38,21 +40,25 @@ a{color:#175a94;font-weight:800}
 (function(){
   var FN="https://qegfhbseccinnxnzfhxw.supabase.co/functions/v1/ricktew-shop/buy";
   var q; try{ q=new URLSearchParams(location.search); }catch(e){ q=null; }
-  var sku=(q&&q.get("sku"))||"", src=(q&&q.get("src"))||"", weeks=(q&&q.get("weeks"))||"", pay=(q&&q.get("pay"))||"", days=(q&&q.get("days"))||"", months=(q&&q.get("months"))||"", pl=(q&&q.get("p"))||"", bed=(q&&q.get("bed"))||"";
+  var sku=(q&&q.get("sku"))||"", src=(q&&q.get("src"))||"", weeks=(q&&q.get("weeks"))||"", pay=(q&&q.get("pay"))||"", days=(q&&q.get("days"))||"", months=(q&&q.get("months"))||"", pl=(q&&q.get("p"))||"", bed=(q&&q.get("bed"))||"", sleep=(q&&q.get("sleep"))||"";
   /* 16 Nov 2026, Rick: "I will not be offering the Rick Tew training as before ... I will only be doing PRIVATE group
      training of two or more people." The old stays (a day to Mastery) no longer sell here: the course's HIN- items stop
      at this page and point to the new offer. Other items pass through as before.
-     28 Dec 2026: one person can book again, on the 2027 list only. A HIN- item with p=3 goes on; one with p=2 or no p is
+     28 Dec 2026: one person can book again, on the 2027 lists only. A HIN- item with p=3 (training only) or p=4 (live-in) goes on; one with p=2 or no p is
      an old link and still stops here, so it can never sell an old price. */
-  if(/^HIN-/.test(sku) && pl!=="3"){
+  if(/^HIN-/.test(sku) && pl!=="3" && pl!=="4"){
     document.getElementById("msg").innerHTML='That link is from an older offer. <a href="/ninja/">See the Ninja Course\'s stays and prices for 2027</a>.';
     return;
   }
   /* A course link says exactly what is sold. A value this page would drop (a bed of 3 weeks, a 9th week) or one sent twice
      stops here: dropped, it would sell another stay than the link said, or one without its bed. */
   if(/^HIN-/.test(sku)){
-    var ok={p:/^3$/,weeks:/^[1-8]$/,days:/^[1-4]$/,months:/^[1-3]$/,pay:/^(deposit|full)$/,bed:/^(1|2|4|8|12)$/};
-    for(var k in ok){ var v=q.getAll(k); if(v.length>1||(v.length&&!ok[k].test(v[0]))){
+    var none=/^(?!)/, ok=pl==="4"
+      ? {p:/^4$/,weeks:/^[12]$/,days:/^[1-4]$/,months:/^[1-3]$/,pay:weeks==="2"||months?/^(deposit|full)$/:none,bed:none,sleep:/^(dorm|own|later)$/}
+      : {p:/^3$/,weeks:/^[1-8]$/,days:/^[1-4]$/,months:/^[1-3]$/,pay:/^(deposit|full)$/,bed:/^(1|2|4|8|12)$/,sleep:none};
+    /* live-in is one stay: never a week with days on top, never no stay at all */
+    var one=pl!=="4"||(weeks?1:0)+(days?1:0)+(months?1:0)===1;
+    for(var k in ok){ var v=q.getAll(k); if(!one||v.length>1||(v.length&&!ok[k].test(v[0]))){
       document.getElementById("msg").innerHTML='That link does not match one of the stays. <a href="/ninja/">Pick your stay again</a>.';
       return;
     } }
@@ -61,7 +67,7 @@ a{color:#175a94;font-weight:800}
     document.getElementById("msg").innerHTML='That link is missing its product. <a href="/ninja/">Back to the Martial Art Ninja Course</a>.';
     return;
   }
-  location.replace(FN+"?sku="+encodeURIComponent(sku)+(/^[A-Za-z0-9_-]{1,200}$/.test(src)?"&src="+encodeURIComponent(src):"")+(/^[1-8]$/.test(weeks)?"&weeks="+weeks:"")+(/^[1-4]$/.test(days)?"&days="+days:"")+(/^[1-3]$/.test(months)?"&months="+months:"")+(/^[23]$/.test(pl)?"&p="+pl:"")+(/^(1|2|4|8|12)$/.test(bed)?"&bed="+bed:"")+(/^(deposit|full)$/.test(pay)?"&pay="+pay:"")+"&cur=thb"); /* every Buy pays Rick Tew Co., 21 Oct 2026: see /assets/th.js */
+  location.replace(FN+"?sku="+encodeURIComponent(sku)+(/^[A-Za-z0-9_-]{1,200}$/.test(src)?"&src="+encodeURIComponent(src):"")+(/^[1-8]$/.test(weeks)?"&weeks="+weeks:"")+(/^[1-4]$/.test(days)?"&days="+days:"")+(/^[1-3]$/.test(months)?"&months="+months:"")+(/^[23]$/.test(pl)||(pl==="4"&&/^HIN-/.test(sku))?"&p="+pl:"")+(/^(1|2|4|8|12)$/.test(bed)?"&bed="+bed:"")+(/^(deposit|full)$/.test(pay)?"&pay="+pay:"")+(pl==="4"&&/^(dorm|own|later)$/.test(sleep)?"&sleep="+sleep:"")+"&cur=thb"); /* every Buy pays Rick Tew Co., 21 Oct 2026: see /assets/th.js */
 })();
 </script>
 </body>

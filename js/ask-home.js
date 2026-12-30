@@ -401,7 +401,7 @@
      alt:["live in","live-in","living in","live there","live with you","can i live there","what is live in","whats included","what is included in live in","difference between live in and training only","training only or live in","train twice a day","two classes a day","breakfast","breakfast voucher","are meals included","is food included","airport pick up","airport pickup","t shirt"],
      keys:"live living breakfast meals meal food toastie airport pickup shirt twice both included difference",
      a:"<p>You live here, and you train twice a day. In the price: both 2-hour classes, a breakfast voucher each class day, the WinJitsu app and a T-shirt. A bed in a shared men's or women's dorm is free, if you need one. Airport pick-up too, if you stay 2 weeks or longer.</p><p>A day is $111, a week $555, 2 weeks $1,111, a month $1,999. Your own place already, or not sure yet? That is fine too.</p>"+EARLY_S,
-     l:[["The two ways to come","#nc-ways"],["Reserve live-in","#nc-reserve"]]},
+     l:[["The two ways to come","#nc-ways"],["Book in the Ninja Menu","#nc-menu"]]},
     {id:"course-start", pri:4, q:"When does the Ninja Course start?",
      alt:["when does the ninja course start","when does the course start","is there a start date","start date","whats the start date","when can i come train","when can we come","when can we train","when is the ninja course","when is the next course","when is the next camp","april","april 2027","what dates","course dates"],
      keys:"start starts date dates when april next begin begins opening course camp ninja",

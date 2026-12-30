@@ -2789,7 +2789,7 @@ main .old .btn{margin:6px 10px 6px 0}
         <p>Pick your tactics and Rick builds a workshop for everyone, in a small group. Go at your own pace. Beginners welcome.</p>
         <div class="nc-offer">
           <a href="#nc-menu" data-way="train"><b>Training only</b><span>One 2-hour class a day</span><i data-early>$333 a week</i></a>
-          <a href="#nc-reserve" data-program="live-in" data-length="1"><b>Live-in</b><span>Both classes, breakfast and a free bed</span><i data-early>$555 a week</i></a>
+          <a href="#nc-menu" data-stay="1" data-way="live" data-step="ready"><b>Live-in</b><span>Both classes, breakfast and a free bed</span><i data-early>$555 a week</i></a>
         </div>
         <p class="nc-early" hidden>Early price: 10% off, from a week to 3 months. Book until 31 January 2027.</p>
         <p class="when">Register now. Arrive any day from 2 April 2027.</p>
@@ -2830,17 +2830,17 @@ main .old .btn{margin:6px 10px 6px 0}
               <li>Airport pick-up, if you stay 2 weeks or longer</li>
             </ul>
             <ul class="nc-rows">
-              <li><a href="#nc-reserve" data-program="live-in" data-length="days"><b>A day</b><small>Up to 4 days</small><i>$111</i></a></li>
-              <li><a href="#nc-reserve" data-program="live-in" data-length="1"><b>1 week</b><small>7 nights, 10 classes</small><i data-early>$555</i></a></li>
-              <li><a href="#nc-reserve" data-program="live-in" data-length="2"><b>2 weeks</b><small>14 nights, 20 classes</small><i data-early>$1,111</i></a></li>
-              <li><a href="#nc-reserve" data-program="live-in" data-length="m1"><b>1 month</b><small>30 days</small><i data-early>$1,999</i></a></li>
-              <li><a href="#nc-reserve" data-program="live-in" data-length="m2"><b>2 months</b><small>The belt program</small><i data-early>$2,998</i></a></li>
-              <li><a href="#nc-reserve" data-program="live-in" data-length="m3"><b>3 months</b><small>Then $999 a month</small><i data-early>$3,997</i></a></li>
+              <li><a href="#nc-menu" data-stay="d1" data-way="live"><b>A day</b><small>Up to 4 days</small><i>$111</i></a></li>
+              <li><a href="#nc-menu" data-stay="1" data-way="live"><b>1 week</b><small>7 nights, 10 classes</small><i data-early>$555</i></a></li>
+              <li><a href="#nc-menu" data-stay="2" data-way="live"><b>2 weeks</b><small>14 nights, 20 classes</small><i data-early>$1,111</i></a></li>
+              <li><a href="#nc-menu" data-stay="m1" data-way="live"><b>1 month</b><small>30 days</small><i data-early>$1,999</i></a></li>
+              <li><a href="#nc-menu" data-stay="m2" data-way="live"><b>2 months</b><small>The belt program</small><i data-early>$2,998</i></a></li>
+              <li><a href="#nc-menu" data-stay="m3" data-way="live"><b>3 months</b><small>Then $999 a month</small><i data-early>$3,997</i></a></li>
               <li><a href="#nc-reserve" data-program="year"><b>Instructor</b><small>1 year</small><i>$6,666</i></a></li>
               <li><a href="#nc-reserve" data-program="mastery"><b>Mastery</b><small>Up to 2 years</small><i>$9,999</i></a></li>
             </ul>
             <p class="nc-early" hidden>Early price, until 31 January 2027. A single day, Instructor and Mastery keep their price.</p>
-            <a class="btn" href="#nc-reserve" data-program="live-in">Reserve live-in</a>
+            <a class="btn" href="#nc-menu" data-stay="keep" data-way="live" data-step="ready">Book live-in</a>
           </div>
         </div>
       </div>
@@ -2916,7 +2916,7 @@ main .old .btn{margin:6px 10px 6px 0}
 
       <div class="nc-b" id="nc-reserve">
         <h3>Reserve a spot.</h3>
-        <p>For live-in, a private group or your school. Training only? <a href="#nc-menu">Book in the Ninja Menu</a>.</p>
+        <p>For Instructor, Mastery, a private group or your school. Training only, or live-in up to 3 months? <a href="#nc-menu">Book in the Ninja Menu</a>.</p>
         <form class="nc-form" id="reserveForm" novalidate>
           <div class="row2">
             <div class="fld"><label for="reserveName">Your name</label><input id="reserveName" name="name" maxlength="100" autocomplete="name" required></div>
@@ -2925,7 +2925,7 @@ main .old .btn{margin:6px 10px 6px 0}
           <div class="fld"><label for="reserveProgram">Which program?</label>
             <select id="reserveProgram" required>
               <option value="">Pick one</option>
-              <option value="live-in" data-kind="live">Live-in: a day to a few months</option>
+              <option value="live-in" data-kind="live">Live-in: a question, or longer than 3 months</option>
               <option value="year" data-kind="long">Live-in: Instructor, 1 year</option>
               <option value="mastery" data-kind="long">Live-in: Mastery, up to 2 years</option>
               <option value="private-samui" data-kind="private">A private group on Koh Samui</option>

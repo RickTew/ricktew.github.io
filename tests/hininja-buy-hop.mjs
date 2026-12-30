@@ -29,6 +29,15 @@ const cases = [
     ['weeks=2&bed=2&p=3&pay=deposit', 'weeks=2&p=3&bed=2&pay=deposit'], ['months=1&bed=4&p=3&pay=deposit', 'months=1&p=3&bed=4&pay=deposit'],
     ['months=2&bed=8&p=3&pay=deposit', 'months=2&p=3&bed=8&pay=deposit'], ['months=3&bed=12&p=3&pay=full', 'months=3&p=3&bed=12&pay=full'],
   ].flatMap(([i, o]) => ['ricktew-plan', 'ricktew-plan-insta', 'gns-gads-Cj0KCQiA_x-9'].map((c) => [`?${G}&src=${c}&${i}`, `?${G}&src=${c}&${o}${T}`])),
+  // live-in (30 Dec 2026): one stay, never a bed, ?pay only from 2 weeks up, and where they sleep rides on
+  ...[['days=1&p=4&sleep=later', 'days=1&p=4&sleep=later'], ['days=4&p=4', 'days=4&p=4'], ['weeks=1&p=4&sleep=dorm', 'weeks=1&p=4&sleep=dorm'],
+    ['weeks=2&p=4&sleep=own&pay=deposit', 'weeks=2&p=4&pay=deposit&sleep=own'], ['months=1&p=4&sleep=dorm&pay=full', 'months=1&p=4&pay=full&sleep=dorm'],
+    ['months=2&p=4&sleep=later&pay=deposit', 'months=2&p=4&pay=deposit&sleep=later'], ['months=3&p=4&pay=full&sleep=own', 'months=3&p=4&pay=full&sleep=own'],
+  ].flatMap(([i, o]) => ['ricktew-ninja', 'gns-gads-Cj0KCQiA_x-9'].map((c) => [`?${G}&src=${c}&${i}`, `?${G}&src=${c}&${o}${T}`])),
+  ...['', 'weeks=1&days=1', 'weeks=2&months=1', 'weeks=3', 'weeks=8', 'days=5', 'months=4', 'weeks=2&bed=2', 'weeks=1&bed=1', 'weeks=1&pay=deposit', 'days=2&pay=full',
+    'weeks=2&pay=half', 'weeks=2&sleep=hotel', 'weeks=2&sleep=', 'weeks=2&sleep=dorm&sleep=own', 'weeks=2&p=3', 'weeks=1&weeks=2'].map((x) => [`?${G}&p=4&${x}`, 'STOP']),
+  [`?${G}&p=3&weeks=2&sleep=dorm`, 'STOP'],   // training only has no sleeping answer
+  ['?sku=AIN-MAMAMIA&p=4', `?sku=AIN-MAMAMIA${T}`],
   // everything else as before
   ['?sku=AIN-MAMAMIA&src=x', `?sku=AIN-MAMAMIA&src=x${T}`], ['?sku=AIN-MAMAMIA&p=2', `?sku=AIN-MAMAMIA&p=2${T}`],
   ['?sku=WJA-HOME-1M', `?sku=WJA-HOME-1M${T}`], ['?sku=hin-gns-2w&p=3', 'STOP'], ['', 'STOP'],

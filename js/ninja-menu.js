@@ -113,7 +113,7 @@
   /* 28 Dec 2026, Rick's click "Lower, bed extra": the THIRD price list, p=3 at the checkout. Training only. Its $111 bed is
      gone since 30 Dec 2026 (Rick: "we don't sell beds we just provide them for free but sell the training"; his click "Take
      the $111 bed off"): never sell a bed here. A week takes up to 3 extra days, since a 4th would cost more than 2 weeks. */
-  var DAY=66, DEPOSIT=222;
+  var DAY=66, DEPOSIT=222, LIVE_DEPOSIT=555, LIVE_KEPT=177; /* LIVE_KEPT: a week or less, after the first class */
   var STAYS=[
     {key:"d1", cap:1, name:"1 day", price:66, book:"Book my day", day:1},
     {key:"d2", cap:1, name:"2 days", price:132, book:"Book my 2 days", day:2},
@@ -124,10 +124,13 @@
     {key:"m1", cap:4, name:"1 month", price:888, two:true, book:"Book my month"},
     {key:"m2", cap:8, name:"2 months, the belt program", price:1555, two:true, book:"Book my 2 months", belt:true},
     {key:"m3", cap:12, name:"3 months", price:1999, two:true, book:"Book my 3 months"}];
-  /* 29 Dec 2026, DRAFT ("Two ways to come"): how they live comes first, then how long. Live-in (CMS) has both classes and a breakfast voucher in
-     the price, and a dorm bed free for who needs one; it is not in the checkout, so its button fills the page's own form at #reserve. */
+  /* 29 Dec 2026 ("Two ways to come"): how they live comes first, then how long. Live-in (CMS) has both classes and a breakfast voucher in
+     the price, and a dorm bed free for who needs one. Since 30 Dec 2026 it is paid right on the page too (Rick's clicks "Pay right on the
+     page" and "Yes, turn it on"): the checkout's list p=4, $555 holds a spot from 2 weeks up, no days on top of a week, and never a bed. */
   var LIVE={d1:111, d2:222, d3:333, d4:444, "1":555, "2":1111, m1:1999, m2:2998, m3:3997};
   function livesIn(){ return plan.way==="live"; }
+  function list(o){ return livesIn() ? LIVE[o.key] : o.price; }
+  function deposit(){ return livesIn() ? LIVE_DEPOSIT : DEPOSIT; }
   /* THE EARLY PRICE (Rick's click, 29 Dec 2026: "10% off until 31 January", both ways, a week to 3 months; live in the checkout
      since 30 Dec 2026). The checkout's own rule: 90%, rounded down to whole dollars, on the whole stay with its extra days, never a
      single day, Instructor or Mastery; it stops when 31 January is over in all of the US. The page keeps the list prices in its HTML,
@@ -135,7 +138,7 @@
   var EARLY_END=Date.UTC(2027,1,1,10);
   function early(){ return Date.now()<EARLY_END; }
   function off(n){ return early() ? Math.floor(n*90/100) : n; }
-  function cost(o){ var n=livesIn() ? LIVE[o.key] : o.price; return o.day ? n : off(n); }
+  function cost(o){ var n=list(o); return o.day ? n : off(n); }
   function maxExtra(w){ return String(w)==="1" ? 3 : 4; }
   [1,2].forEach(function(w){ for(var d=1; d<=maxExtra(w); d++) STAYS.push({key:"w"+w+"d"+d, cap:w, base:String(w), extra:d,
     name:w+(w>1?" weeks":" week")+" and "+d+(d>1?" days":" day"), price:(w===1?333:555)+DAY*d, two:w===2, book:"Book my stay"}); });
@@ -213,7 +216,7 @@
   function checkoutUrl(pay){
     /* a partner's or a post's ?src= rides on the order too (ricktew-plan-nerdhostel) */
     var src=AD&&AD.click ? "gns-gads-"+AD.campaign+"-"+AD.letter+AD.click : "ricktew-ninja"+(SRC!=="direct"?"-"+SRC:"");
-    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+"&p=3"+(pay==="deposit"||pay==="full"?"&pay="+pay:"");
+    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+(livesIn()?"&p=4&sleep="+draft.sleep:"&p=3")+(pay==="deposit"||pay==="full"?"&pay="+pay:"");
   }
 
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
@@ -236,14 +239,15 @@
   function levelText(it){ return it.level ? BELTS[it.level] : ""; }
 
   var step="menu", openCat=null;
-  var draft={name:"", email:"", friend:"", cls:"", arrive:""}; /* what was typed in the form survives a re-render (a week added on the form step) */
+  var draft={name:"", email:"", friend:"", cls:"", arrive:"", sleep:"later"}; /* what was typed in the form survives a re-render (a week added on the form step) */
   function go(s,focus){ step=s; render(focus!==false); }
 
   /* how they live: one choice for the menu, the price lists and the form. Live-in has no days on top of a week */
   function setWay(w){
     plan.way=w==="live"?"live":"train";
     if(livesIn() && stay().extra) plan.stay=stay().base;
-    if(livesIn() && step==="book") step="ready";
+    /* live-in books without picks; training only needs its week first */
+    if(!livesIn() && step==="book" && !ready() && !stay().belt) step="ready";
     keep(); showWay();
   }
   function showWay(){
@@ -251,8 +255,8 @@
     [].forEach.call(document.querySelectorAll(".way-tabs"),function(t){ t.hidden=false;
       [].forEach.call(t.querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-way")===plan.way?"true":"false"); }); });
   }
-  /* the big button under a plan: to the booking step, or for live-in to the form */
-  function bookBtn(cls){ return livesIn() ? btn(cls,"Reserve live-in: "+stay().name+", "+money(cost(stay())),function(){ toReserve("live-in",stay().day?"days":stay().key); var r=document.getElementById("nc-reserve"); if(r) r.scrollIntoView({block:"start"}); }) : btn(cls,stay().book,function(){ go("book"); }); }
+  /* the big button under a plan, both ways to the booking step */
+  function bookBtn(cls){ return btn(cls,livesIn()?"Book live-in: "+stay().name+", "+money(total()):stay().book,function(){ go("book"); }); }
   function toReserve(program,length){
     var g=document.getElementById("reserveProgram"), t=document.getElementById("reserveMsg");
     if(g && program){ g.value=program; g.dispatchEvent(new Event("change",{bubbles:true})); }
@@ -267,7 +271,7 @@
     if(onBook){
       var sl=el("div","stay-line");
       sl.appendChild(el("span","stay-l","Your stay"));
-      sl.appendChild(el("b",null,stay().name+", "+money(total())));
+      sl.appendChild(el("b",null,(livesIn()?"Live-in, ":"")+stay().name+", "+money(total())));
       sl.appendChild(btn("mc-back","Change",function(){ go("ready"); }));
       t.appendChild(sl);
     } else {
@@ -340,7 +344,7 @@
     });
     var out=spare.filter(function(id){ return !has(id); }).length;
     if(out) t.appendChild(el("p","tray-n",out>1?out+" more picks do not fit this stay. They come back if you pick a longer one.":"1 more pick does not fit this stay. It comes back if you pick a longer one."));
-    if(plan.picks.length || stay().belt) t.appendChild(el("p","tray-n",!plan.picks.length?"No picks needed for the belt program. Add some if you like.":room(false)?plan.picks.length+" picked. Add more for your other weeks if you like, up to "+PER_WEEK+" a week.":plan.picks.length+" picked. "+(stay().day?"That fills your days.":"That fills your stay.")));
+    if(plan.picks.length || stay().belt || livesIn()) t.appendChild(el("p","tray-n",!plan.picks.length?(livesIn()?"No picks needed to book live-in. Add some if you like.":"No picks needed for the belt program. Add some if you like."):room(false)?plan.picks.length+" picked. Add more for your other weeks if you like, up to "+PER_WEEK+" a week.":plan.picks.length+" picked. "+(stay().day?"That fills your days.":"That fills your stay.")));
     return t;
   }
 
@@ -420,7 +424,7 @@
         qs.appendChild(b);
       });
       root.appendChild(qs);
-      if(!ready()) root.appendChild(weekProgress());
+      if(!ready() && !livesIn()) root.appendChild(weekProgress()); /* live-in can book without picks */
       else {
         root.appendChild(tray());
         root.appendChild(bookBtn("btn btn-red mc-go"));
@@ -461,7 +465,7 @@
       bar.appendChild(el("span",null,ready()?"Your Ninja Week is ready":plan.picks.length+" of "+WEEK_MIN+" picked"));
       bar.appendChild(ready()?btn("btn btn-red","See my week",function(){ go("ready"); }):btn("btn btn-quiet","Other areas",function(){ go("menu"); }));
       root.appendChild(bar);
-      if(!ready()){
+      if(!ready() && !livesIn()){
         root.appendChild(weekProgress());
       } else {
         root.appendChild(tray());
@@ -497,8 +501,8 @@
       /* one step up from each stay, and the belt program; nothing past the belt or the 3 months */
       var k=stay().key, set=function(n){ return function(){ plan.stay=n; fit(); keep(); render(false); }; };
       var $k=function(n){ return money(cost(find(n))); }, DAYTXT=early()?"Add a day":"Add a day for "+money(DAY);
-      var DAYUP="Stay longer? Add a day for $66, or make it a week for "+$k("1")+".";
-      var UP={d1:[DAYUP,"d2","2 days in all, $132"], d2:[DAYUP,"d3","3 days in all, $198"], d3:[DAYUP,"d4","4 days in all, $264"],
+      var DAYUP="Stay longer? Add a day for "+$k("d1")+", or make it a week for "+$k("1")+".";
+      var UP={d1:[DAYUP,"d2","2 days in all, "+$k("d2")], d2:[DAYUP,"d3","3 days in all, "+$k("d3")], d3:[DAYUP,"d4","4 days in all, "+$k("d4")],
         d4:["Stay longer? A week is 7 days with 5 classes, "+$k("1")+"."],
         "1":["Stay longer? Make it 2 weeks for "+$k("2")+", or a month for "+$k("m1")+".","2","2 weeks in all, "+$k("2")],
         "2":["Stay longer? Make it a month for "+$k("m1")+", or 2 months in the belt program for "+$k("m2")+".","m1","1 month, "+$k("m1")],
@@ -512,7 +516,7 @@
         up.appendChild(el("p",null,UP[0]));
         if(UP[1]) up.appendChild(btn("btn btn-quiet",UP[2],set(UP[1])));
         if(stay().day) up.appendChild(btn("btn btn-quiet","1 week, "+$k("1"),set("1")));
-        if(k==="1"||k==="2") up.appendChild(btn("btn btn-quiet",early()?find("w"+k+"d1").name+", "+$k("w"+k+"d1"):"Add a day, $66",set("w"+k+"d1")));
+        if((k==="1"||k==="2") && !livesIn()) up.appendChild(btn("btn btn-quiet",early()?find("w"+k+"d1").name+", "+$k("w"+k+"d1"):"Add a day, $66",set("w"+k+"d1")));
         up.appendChild(btn("btn btn-quiet","2 months, the belt program, "+$k("m2"),set("m2")));
         root.appendChild(up);
       }
@@ -530,15 +534,17 @@
   function longDate(v){ var p=v.split("-"); return (+p[2])+" "+MONTHS[+p[1]-1]+" "+p[0]; }
   var FIRST_DAY="2027-04-02"; /* the page: "Arrive any day from 2 April 2027" (Rick, 28 Dec 2026) */
 
+  var SLEEP={later:"decides later", dorm:"a free dorm bed, please", own:"own place"};
   function planText(friend,pay){
-    var lines=["My plan, from the Ninja Menu on the Ninja Course page.","","Stay: "+stay().name+", "+money(total())+(stay().belt?" (yellow belt first)":"")];
-    if(total()<stay().price) lines.push("Early price: 10% off, already taken off. The list price is "+money(stay().price));
-    if(pay==="deposit") lines.push("Paying: "+money(DEPOSIT)+" now to hold the spot, the rest, "+money(total()-DEPOSIT)+", 2 weeks before arrival");
+    var lines=["My plan, from the Ninja Menu on the Ninja Course page.","","Stay: "+(livesIn()?"Live-in, ":"")+stay().name+", "+money(total())+(stay().belt?" (yellow belt first)":"")];
+    if(total()<list(stay())) lines.push("Early price: 10% off, already taken off. The list price is "+money(list(stay())));
+    if(pay==="deposit") lines.push("Paying: "+money(deposit())+" now to hold the spot, the rest, "+money(total()-deposit())+", 2 weeks before arrival");
     if(pay==="full") lines.push("Paying: in full now, "+money(total()));
     if(!pay) lines.push("Paying: in full, "+money(total()));
     if(friend) lines.push("Friend, FREE (booked in November): "+friend+", same dates, same stay");
     if(draft.arrive) lines.push("Arrival, desired or estimated: "+longDate(draft.arrive));
-    if(draft.cls) lines.push("Class: "+(draft.cls==="unsure"?"not sure yet":draft.cls));
+    if(livesIn()) lines.push("Class: both, morning and evening","Sleeping: "+SLEEP[draft.sleep]);
+    else if(draft.cls) lines.push("Class: "+(draft.cls==="unsure"?"not sure yet":draft.cls));
     lines.push("");
     if(!plan.picks.length) lines.push("No picks yet.");
     weeksOf().forEach(function(wk,w){
@@ -574,27 +580,36 @@
       fr.i.addEventListener("input",function(){ draft.friend=fr.i.value; });
       f.appendChild(fr.d);
     }
-    f.appendChild(el("p","mc-small","Training only comes without a bed. Need one? With live-in, a dorm bed is free."));
+    if(!livesIn()) f.appendChild(el("p","mc-small","Training only comes without a bed. Need one? With live-in, a dorm bed is free."));
     /* which class (Rick, 28 Dec 2026: "Two classes a day", each student picks one); it rides in the plan mail */
-    var cls=el("fieldset","mc-bed"); cls.appendChild(el("legend",null,"Which class?"));
-    [["morning","Morning"],["evening","Evening"],["unsure","Not sure yet"]].forEach(function(o){
-      var b=el("button","bed-o",o[1]); b.type="button"; b.setAttribute("data-class",o[0]);
-      b.setAttribute("aria-pressed",draft.cls===o[0]?"true":"false");
-      b.addEventListener("click",function(){ draft.cls=o[0];
-        [].forEach.call(cls.querySelectorAll(".bed-o"),function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); }); });
-      cls.appendChild(b);
-    });
-    f.appendChild(cls);
+    function choice(legend,opts,key,attr){
+      var box=el("fieldset","mc-bed"); box.appendChild(el("legend",null,legend));
+      opts.forEach(function(o){
+        var b=el("button","bed-o",o[1]); b.type="button"; b.setAttribute(attr,o[0]);
+        b.setAttribute("aria-pressed",draft[key]===o[0]?"true":"false");
+        b.addEventListener("click",function(){ draft[key]=o[0];
+          [].forEach.call(box.querySelectorAll(".bed-o"),function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); }); });
+        box.appendChild(b);
+      });
+      f.appendChild(box);
+    }
+    /* live-in has both classes, so it asks where they sleep; the answer rides to the checkout and in the plan mail */
+    if(livesIn()) choice("Where will you sleep?",[["later","I will decide later"],["dorm","A free dorm bed"],["own","My own place"]],"sleep","data-sleep");
+    else choice("Which class?",[["morning","Morning"],["evening","Evening"],["unsure","Not sure yet"]],"cls","data-class");
     /* a stay with no pay-now price (a day, the 1 week) has one button, paid in full: no ?pay rides to the checkout */
     var twoWays=!!stay().two, payWith=twoWays?"deposit":"";
     var pays=el("div","mc-pay");
-    var send=el("button","btn btn-red",twoWays?"Hold my spot: "+money(DEPOSIT)+" now":stay().book+": "+money(total())); send.type="submit"; send.setAttribute("data-pay",twoWays?"deposit":"none");
+    var send=el("button","btn btn-red",twoWays?"Hold my spot: "+money(deposit())+" now":stay().book+": "+money(total())); send.type="submit"; send.setAttribute("data-pay",twoWays?"deposit":"none");
     var whole=el("button","btn btn-quiet",twoWays?"Pay in full now: "+money(total()):""); whole.type="submit"; whole.setAttribute("data-pay","full");
     send.addEventListener("click",function(){ payWith=twoWays?"deposit":""; });
     whole.addEventListener("click",function(){ payWith="full"; });
     pays.appendChild(send); if(twoWays) pays.appendChild(whole); f.appendChild(pays);
     var err=el("p","err"); err.setAttribute("role","alert"); f.appendChild(err);
-    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?"$222 holds your spot. It is part of the price: the rest, "+money(total()-DEPOSIT)+", is due 2 weeks before you arrive. If you cancel, it is kept. Or pay in full now. ":"A day or a week is paid in full. ")+"Ill, or your flights change? Your dates can move, within a year of buying. Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."));
+    /* live-in, after the first class: a week or less keeps $177, from 2 weeks up the $555, never more than was paid (one day is $111) */
+    var back=!livesIn()?"Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."
+      :total()<=LIVE_KEPT?"All sales are final."
+      :"Not for you after your first class? We keep "+money(twoWays?LIVE_DEPOSIT:LIVE_KEPT)+", and the rest goes back to you. After that, all sales are final.";
+    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. If you cancel, it is kept. Or pay in full now. ":"A day or a week is paid in full. ")+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
     var askA=btn("mc-ask","A question about your plan? Ask the ninja",function(){ if(window.rtAskOpen) window.rtAskOpen(); });
     f.appendChild(askA);
     f.addEventListener("submit",function(e){
@@ -606,8 +621,8 @@
       draft.arrive=ar.i.value;
       if(!draft.arrive){ fail("Your arrival date, or your best guess."); return; }
       if(draft.arrive<FIRST_DAY){ fail("Classes start 2 April 2027: pick a date from then."); return; }
-      if(!draft.cls){ fail("Which class: morning, evening or not sure yet?"); return; }
-      if(!ready() && !stay().belt){ fail("Build your Ninja Week first: 5 picks from the menu."); return; }
+      if(!livesIn() && !draft.cls){ fail("Which class: morning, evening or not sure yet?"); return; }
+      if(!livesIn() && !ready() && !stay().belt){ fail("Build your Ninja Week first: 5 picks from the menu."); return; }
       var trap=document.getElementById("askWebsite");
       var data={name:name, email:email, subject:"plan", message:planText(fr?fr.i.value.trim():"",payWith), website:trap?trap.value:"",
         elapsedMs:Date.now()-shown, source:AD?"gads":SRC};
@@ -630,9 +645,11 @@
       var k=a.getAttribute("data-stay"); if(k==="8") k="m2"; /* the belt's old key, in links already out */
       if(k==="keep") k=plan.stay; /* Book now: the stay stays what it was */
       if(!find(k)) return;
-      /* a price card books training only; Book now keeps the way and the stay they had */
-      if(a.getAttribute("data-stay")!=="keep") setWay("train");
-      plan.stay=k; fit(); keep(); step=livesIn()?(ready()?"ready":"menu"):(stay().belt||ready())?"book":"menu"; render(false);
+      /* a price card names its way (training only when it does not); "keep" keeps the stay they had, and the way too unless it names one */
+      var w=a.getAttribute("data-way"); if(w || a.getAttribute("data-stay")!=="keep") setWay(w||"train");
+      /* live-in books without picks; data-step="ready" shows first what they get and how long they can stay */
+      plan.stay=k; if(livesIn() && stay().extra) plan.stay=stay().base;
+      fit(); keep(); step=livesIn()?(a.getAttribute("data-step")||"book"):(stay().belt||ready())?"book":"menu"; render(false);
       setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
     });
   });
@@ -644,7 +661,7 @@
   });
   /* the two ways: the switch in the prices, and every link that names a way */
   [].forEach.call(document.querySelectorAll("#p-ninja-course [data-way]"),function(a){
-    if(root.contains(a)) return;
+    if(root.contains(a) || a.hasAttribute("data-stay")) return; /* a price row does both, above */
     a.addEventListener("click",function(){ setWay(a.getAttribute("data-way")); render(false); });
   });
   showWay();
