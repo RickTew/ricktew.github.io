@@ -478,7 +478,7 @@
      l:[["The two ways to come","#nc-ways"],["Build my class","#nc-menu"]]},
     /* no number and no limit anywhere (Rick's click, 30 Dec 2026, "Take the number off") */
     {id:"course-size", q:"How big are the groups?",
-     alt:["~how big are the groups","~how big is the group","~how big are the classes","~group size","~class size","~how many people in a class","~how many people are in a class","~how many students in a class"],
+     alt:["~how big are the groups","~how big is the group","~how big are the classes","~group size","~class size","~small group","~small groups","~how many people in a class","~how many people are in a class","~how many students in a class"],
      keys:"",
      a:"<p>The size of a group is not on this page, so ask. Tell us when you want to come, and the reply comes to your inbox.</p>",
      l:[["The two ways to come","#nc-ways"]], send:true},

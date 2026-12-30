@@ -513,3 +513,5 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   that covers martial art training." (4) "Gym clothes, barefoot".
 - **No class size on the page (his click in the TEWBEDO chat, 30 Dec 2026, "Take the number off"):** "up to 16 people" is gone from the page and the chat, with
   no other number or limit in its place. "Students come from 16 to their 60s" is about age and stays.
+- **"Small group" is off both camp pages too (his click, 30 Dec 2026, "Take it off both"):** nothing on the page limits how many can come. Kept: Mastery's private and
+  small-group sessions with Rick, and martialartcamp.com's private groups of 2 to 6.

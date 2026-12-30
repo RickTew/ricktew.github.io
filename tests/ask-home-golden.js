@@ -107,7 +107,7 @@ const G = {
   renew_p: ["how do i cancel", "do i have to cancel the month"],
   "ng-safe_p": ["is ninjagym safe for my kids", "who watches the kids", "do the ninjagym guides have first aid"],
   "ng-where_p": ["where is ninjagym", "where is the gym"],
-  "course-size": ["how big are the groups", "how many people in a class", "what is the class size"],
+  "course-size": ["how big are the groups", "how many people in a class", "what is the class size", "is it a small group"],
   "course-age": ["How old are the students?", "what is the age of the students"],
   "course-room": ["is there a private room", "can i have my own room", "Already have a place, or want your own room?"],
   "course-rank": ["i already have a black belt does it count", "I already have rank in another art. Does it count?"],

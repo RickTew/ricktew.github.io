@@ -480,7 +480,7 @@
       var get=el("ul","mc-get");
       /* short ticks, not sentences (Rick's pick "Short ticks", 27 Oct 2026); the times, who teaches
          and the dates are on the page below, in When and How */
-      ["A small-group workshop, built from everyone's picks",
+      ["A workshop, built from everyone's picks",
        livesIn()?"Both 2-hour classes, morning and evening":"One 2-hour class a day: pick morning or evening",
        "The WinJitsu app",
        livesIn()?"A breakfast voucher each class day, a T-shirt, and a free dorm bed if you need one":"You sleep at your own place",
