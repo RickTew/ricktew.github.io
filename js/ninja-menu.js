@@ -239,7 +239,7 @@
   function levelText(it){ return it.level ? BELTS[it.level] : ""; }
 
   var step="menu", openCat=null;
-  var draft={name:"", email:"", friend:"", cls:"", arrive:"", sleep:"later"}; /* what was typed in the form survives a re-render (a week added on the form step) */
+  var draft={name:"", email:"", friend:"", cls:"", arrive:"", sleep:""}; /* what was typed in the form survives a re-render (a week added on the form step) */
   function go(s,focus){ step=s; render(focus!==false); }
 
   /* how they live: one choice for the menu, the price lists and the form. Live-in has no days on top of a week */
@@ -621,6 +621,7 @@
       draft.arrive=ar.i.value;
       if(!draft.arrive){ fail("Your arrival date, or your best guess."); return; }
       if(draft.arrive<FIRST_DAY){ fail("Classes start 2 April 2027: pick a date from then."); return; }
+      if(livesIn() && !draft.sleep){ fail("Where will you sleep: pick one. You can decide later."); return; }
       if(!livesIn() && !draft.cls){ fail("Which class: morning, evening or not sure yet?"); return; }
       if(!livesIn() && !ready() && !stay().belt){ fail("Build your Ninja Week first: 5 picks from the menu."); return; }
       var trap=document.getElementById("askWebsite");
@@ -651,6 +652,13 @@
       plan.stay=k; if(livesIn() && stay().extra) plan.stay=stay().base;
       fit(); keep(); step=livesIn()?(a.getAttribute("data-step")||"book"):(stay().belt||ready())?"book":"menu"; render(false);
       setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
+    });
+  });
+  /* "Book now" once there is a plan goes back to that plan, not to the price list (three readers, 30 Dec 2026) */
+  [].forEach.call(document.querySelectorAll('#p-ninja-course .nc-acts a[href="#nc-ways"],#ncBook'),function(a){
+    a.addEventListener("click",function(){
+      var has=step!=="menu"||ready(); a.setAttribute("href",has?"#nc-menu":"#nc-ways");
+      if(has && step==="menu"){ step="ready"; render(false); }
     });
   });
   /* Reserve a spot (Instructor, Mastery, a private group, a school): the picks go into the message, the card's program into the form (28 Dec 2026) */

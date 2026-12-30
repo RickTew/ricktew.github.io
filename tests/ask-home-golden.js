@@ -95,6 +95,17 @@ const G = {
   "course-solo_p": ["can i join the ninja course on my own", "im travelling solo can i train"],
   "course-pay": ["how do i pay for the ninja course", "is there a deposit for the course", "can i pay a deposit"],
   "course-refund": ["can i get a refund on the ninja course", "what if i dont like it", "can i change my dates", "can i cancel the course"],
+  /* the readers of 30 Dec 2026, in their own words */
+  "course-day": ["what time are the classes", "what time is class", "what happens on the first day", "what does a typical day look like", "whats the schedule", "what time does training start"],
+  "course-where": ["where exactly is the camp", "where is the ninja course", "where is the camp"],
+  "course-dorm": ["how many people sleep in a dorm room", "is there air conditioning in the dorm", "what is the dorm like", "How many people are in a dorm room, and is there air conditioning?"],
+  "course-gift": ["can i buy it for my son", "can i book this for someone else", "Can I pay for my son? He is 20."],
+  "course-hurt": ["What happens if my son gets hurt? Is there insurance?", "is there insurance", "do you have a doctor", "do i need travel insurance"],
+  "course-refund_p": ["If I pay in full and cancel before I arrive, how much money do I get back?", "what if i have to cancel before i come"],
+  course_w: ["how much is one week", "how much is a week"],
+  renew_p: ["how do i cancel", "do i have to cancel the month"],
+  "ng-safe_p": ["is ninjagym safe for my kids", "who watches the kids", "do the ninjagym guides have first aid"],
+  "ng-where_p": ["where is ninjagym", "where is the gym"],
   "course-size": ["how big are the groups", "how many people in a class", "How big are the groups, and how old are the students?"],
   "course-room": ["is there a private room", "can i have my own room", "Already have a place, or want your own room?"],
   "course-rank": ["i already have a black belt does it count", "I already have rank in another art. Does it count?"],
@@ -118,7 +129,7 @@ for (const [want, qs] of Object.entries(G)) for (const q of qs) {
   n++;
   const r = ask.answer(q);
   const got = r.kind === "answer" ? r.entry.id : r.kind === "choose" ? "choose:" + r.entries.map(e => e.id).join("/") : r.kind;
-  const goal = want.replace(/_p$/, "");
+  const goal = want.replace(/_[pw]$/, "");
   if (got !== goal) { bad++; console.log("FAIL", JSON.stringify(q), "want", want, "got", got, r.kind === "miss" ? "near " + r.near.map(e => e.id).join(",") : ""); }
 }
 console.log(`${n - bad} of ${n} pass`);

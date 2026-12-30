@@ -499,3 +499,11 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   `node tests/ninja-sim-sweep.mjs` (every stay, random clicks, every form request, the payment hop, the chat; about 40 s; its LIST holds the prices by hand, so
   a price change goes there too; `WHEN=after` looks at the page as if January were over). First run 29 Dec 2026: two faults, both fixed. A price row could book a day with 2 weeks of picks (now `fit()` keeps what the
   stay holds, and the rest comes back with a longer stay), and a stay could reach the booking form without its 5 picks and be refused after it was filled in.
+
+## 30 Dec 2026: three made-up customers read /ninja (his click "Yes, 3 readers")
+
+- Fixed from it: nobody's bed is chosen for them on the live-in form (they pick: decide later, a free dorm bed, or their own place), "Book now" goes back to
+  a plan once there is one, "Longer" says $899 for the second and third month while the early price is on, and the chat answers a day and its class
+  times, where the course is, the dorm, booking for somebody else, getting hurt, and cancelling before arrival. Its prices say today's price first.
+- The payment page opens in the buyer's own money (euros or dollars when read on 30 Dec), so the page needs no word about baht. A stand-in payment page in a test must show dollars.
+- Still as he ruled it: no class hours, no place closer than Koh Samui.
