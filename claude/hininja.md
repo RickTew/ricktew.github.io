@@ -534,6 +534,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   person, and chat answers on meals, the belt program, other women and the evening class. Left alone because Rick ruled on them: no class hours, no number of beds.
 - **Rick's rule for this course's photos: tight crops, and no pads, mitts or kick shields** ("it makes it look like we focus on boxing or kickboxing"). It stood only in the martialartcamp.com notes
   until 30 Dec; the photos were recut for it the same evening. Crop out punching bags and stacks of pads behind people too. Mats and the exercise ball are fine.
+  The woman kicking the canvas target on the wall (p2) stays, Rick's click, 30 Dec: it reads as a dojo, not a boxing gym.
 - **The walls, checked by `node tests/ninja-slides.mjs`** (about 20 s; Safari's engine with WK=<pw_run.sh>): never two photos from one place in a row, the last to the first too, no photo
   twice, alt text on each. Its PLACE list names where each photo was taken: a new photo goes in there. By eye: no kids, no Rick leading fitness, no place, price or date in a picture,
   no price or number of beds beside the dorm, and no trip to another island beside "Explore", because the camp does not sell one.
