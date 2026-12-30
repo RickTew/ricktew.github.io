@@ -515,3 +515,9 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   no other number or limit in its place. "Students come from 16 to their 60s" is about age and stays.
 - **"Small group" is off both camp pages too (his click, 30 Dec 2026, "Take it off both"):** nothing on the page limits how many can come. Kept: Mastery's private and
   small-group sessions with Rick, and martialartcamp.com's private groups of 2 to 6.
+
+## 30 Dec 2026, at the wrap: slides and more excitement (NOT LIVE YET)
+
+- Rick: "improve the visuals so it doesn ever just show one photo but slides and the page needs to be more exciting etc." So on ricktew.com/ninja no spot shows
+  one photo alone: photos come as slides. The walls for photos stay (never two from the same place in a row, the last to the first too; captions sell; no
+  specifics in a picture; no photo of him leading fitness). Then the sim sweep and three made-up customers.
