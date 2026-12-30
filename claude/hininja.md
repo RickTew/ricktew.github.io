@@ -522,7 +522,9 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   of 4 to 8 now (`.sl` in index.html, js/ninja-course.js, css/ninja-course.css; pictures in `ninja/img/s/`). A new spot gets a set too, never one photo.
 - **The top is the Ninja Menu in pictures:** one slide for each of its eight areas, the menu's own gold icons are the dots, "Pick yours" opens that area
   (`data-area` in js/ninja-menu.js). On a phone the photo, both prices, the date and Book now fit on the first screen: keep it so (tests/ninja-home-book.mjs checks it).
-- **The two film spots** (split kick, wall flip) play first, then show students under "Your turn.", which opens Kicks or Rolls in the menu. The films stay untouched.
+- **The split kick film** plays first, then shows students under "Your turn.", which opens Kicks in the menu. The films stay untouched. **The wall flip film moved down** to "Been there, done
+  that." on Rick's click, 30 Dec: all three readers called it the weakest picture where it stood. Its old spot is "Start with a roll.", students only, opening Rolls.
+- **The beach (Stances) and Mexico (Falls) photos stay at the top**, Rick's click, 30 Dec: they show what people learn, not where. Never name a place on them.
 - **The next photo cuts in along a blade.** A set moves only while it is on screen; an arrow, a dot, a swipe or the pause button stops it for good; nothing moves for people who
   switched motion off; only the photo on show and the next one load; without JavaScript it is a strip to push sideways.
 - **The photos** are Rick's own, cut from the originals in the Rick Tew Archive by `crop.py` on Kingston (Studio/RickTew/takes/ninja-camp-slides-2026-12-30/). Women are on the second and
