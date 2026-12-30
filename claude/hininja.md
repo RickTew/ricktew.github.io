@@ -477,7 +477,14 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **Live-in gets paid right on the page (his click, 30 Dec 2026, "Pay right on the page"):** NOT LIVE YET, the checkout has to sell it first ($555 holds the spot from
   2 weeks up, or the whole stay). Until then live-in stays on the form.
 - The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks.
-- Nothing about a new training center, and no early discount, until the Digital Dojo says the checkout gives it.
+- Nothing about a new training center on this page.
+- **The early price (Rick's click, 29 Dec 2026, "10% off until 31 January"; his click of 30 Dec turned it on in the checkout):** 10% off a stay from a week to 3 months,
+  both ways, extra days included, rounded down to whole dollars. Never a single day, Instructor or Mastery. The part that holds the spot ($222, $555) stays the same.
+  The HTML keeps the list prices; `showEarly()` in js/ninja-menu.js strikes them through and puts the early ones beside them on every `data-early`, and shows the
+  `.nc-early` lines. It all stops by itself at 2027-02-01T10:00:00Z, the checkout's own moment; after that, take the sentence out of llms.txt by hand.
+  Live-in shows the lower price on the list and in the form, but has no pay button until the Digital Dojo says its checkout is live.
+- **A student at their own place still gets the breakfast vouchers (his click in the martialartcamp.com chat, 30 Dec 2026, "Yes, all live-in"):** "If you move out, only the
+  bed stops: the breakfast vouchers go on, and the price stays the same."
 - The films of Rick are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof. Five are on the page: the split
   kick (#nc-kick), the wall flip (#nc-flip), the canyon jump and two splits (#nc-been); his GO for the last four, 29 Dec: "GO, publish them". The beach back
   flip is Junior, never Rick: never use it. Before any film names Rick, he says it is him.
@@ -485,5 +492,5 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   src=ricktew-ninja[-source]; ad clicks keep gns-gads-<campaign>-<g|b|w><click id>.
 - Tests: `python3 tests/serve.py`, then `node tests/ninja-home-book.mjs`, `node tests/ninja-home-pages.mjs`, `node tests/ask-home-golden.js`, and the sim sweep
   `node tests/ninja-sim-sweep.mjs` (every stay, random clicks, every form request, the payment hop, the chat; about 40 s; its LIST holds the prices by hand, so
-  a price change goes there too). First run 29 Dec 2026: two faults, both fixed. A price row could book a day with 2 weeks of picks (now `fit()` keeps what the
+  a price change goes there too; `WHEN=after` looks at the page as if January were over). First run 29 Dec 2026: two faults, both fixed. A price row could book a day with 2 weeks of picks (now `fit()` keeps what the
   stay holds, and the rest comes back with a longer stay), and a stay could reach the booking form without its 5 picks and be refused after it was filled in.

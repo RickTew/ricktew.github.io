@@ -20,7 +20,11 @@ main .part .wrap.nc > .nc-b{margin-top:clamp(56px,9vw,84px);scroll-margin-top:20
 .nc .btn-quiet:hover,.nc .nc-acts a.quiet:hover{background:var(--panel)}
 .nc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .nc-first p + p{margin-top:12px}
-.nc-first .when{color:var(--ink);font-weight:800}
+.nc-first .when,.nc-first .nc-early{color:var(--ink);font-weight:800}
+/* the early price, until 31 January 2027 */
+.nc-offer s,.nc-rows s{margin-right:3px;color:var(--muted);font-size:.72em;font-weight:700}
+.nc-way .nc-early{margin-top:12px;color:var(--body);font-size:16px}
+.nc .early-n{grid-column:1/-1;margin:0}
 main .part .nc figure.nc-photo{margin-top:28px;aspect-ratio:16/10}
 
 /* the top: what it is, both offers and the date, before any scrolling */
@@ -162,8 +166,8 @@ main .part .nc #nc-been > figure.nc-film{margin-top:20px}
 .nc .in-price{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--panel)}
 
 /* two ways to come */
-.nc-ways{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto;gap:0 16px;margin-top:22px}
-.nc-way{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding:24px 22px;border:1px solid var(--edge);border-radius:18px;background:#fff}
+.nc-ways{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto auto;gap:0 16px;margin-top:22px}
+.nc-way{display:grid;grid-row:span 6;grid-template-rows:subgrid;padding:24px 22px;border:1px solid var(--edge);border-radius:18px;background:#fff}
 .nc-way.live{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .nc-way .line{margin-top:6px;color:var(--ink)}
 .nc .ticks{list-style:none;margin-top:14px;display:grid;gap:8px;align-content:start}
@@ -218,6 +222,7 @@ main .part .nc .nc-book img{width:96px;height:auto;border-radius:6px}
   .nc a.nc-book{right:auto;left:12px;bottom:12px;padding:10px 20px}
   .nc-offer a{padding:14px 12px}
   .nc-offer i{font-size:21px}
+  .nc-offer s{display:block;margin:0 0 4px}
   .nc-kickrow,.nc-kickrow.nc-other{grid-template-columns:1fr;gap:20px}
   main .part .nc figure.nc-kick{width:300px;max-width:100%;margin:0 auto}
   .nc-menu,.nc .nc-form{padding:18px 14px}

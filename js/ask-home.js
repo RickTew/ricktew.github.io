@@ -143,6 +143,11 @@
      off-site]; send, only a person can answer it, so "Send it to Rick" is the main button; pri, wins a tie; quiet,
      never offered as a "closest" chip. Persona round of 9 Nov 2026 (635 questions) shaped most of these. */
   var X=true;
+  /* the early price (Rick's click, 29 Dec 2026): in the answers until 31 January 2027 is over in all of the US, then gone by itself. The rule and
+     the prices are in js/ninja-menu.js */
+  var EARLY_ON=Date.now()<Date.UTC(2027,1,1,10);
+  var EARLY=EARLY_ON?"<p>Early price, until 31 January 2027: 10% off, from a week to 3 months.</p><p>Training only: a week $299, 2 weeks $499, a month $799, 2 months $1,399, 3 months $1,799.</p><p>Live-in: a week $499, 2 weeks $999, a month $1,799, 2 months $2,698, 3 months $3,597.</p>":"";
+  var EARLY_S=EARLY_ON?"<p>Book until 31 January 2027 and a stay from a week to 3 months is 10% less.</p>":"";
   var LIBRARY=[
     /* ---- Rick ---- */
     {id:"about", pri:1, q:"Who is Rick Tew?",
@@ -380,7 +385,7 @@
     {id:"course", pri:3, q:"Can I train with Rick in person?",
      alt:["=ninja","train in person","train with you","train with rick","the ninja course","ninja course","martial arts vacation","martial arts holiday","learn martial arts in thailand","ninja menu","=do you have classes","book the ninja course","book ninja course","book a spot","reserve a spot","what island","for 4 people","for 3 people","for 2 people","group price","group of","fly to us","come to us","come to our city","travel to us","fly you in","whats the schedule","schedule like","typical day","what time does training start","how many hours a day","rest of the day","~price for 2 weeks","~price for a week","~price for a month","morning class","evening class","class in the morning","class in the evening"],
      keys:"price prices cost costs much fee island schedule course person train training class classes lesson lessons learn vacation holiday travel travelers small group menu workshop visit thailand samui ninja",
-     a:"<p>Yes: the Martial Art Ninja Course, on Koh Samui, Thailand, built from what you pick on the Ninja Menu. Arrive any day from 2 April 2027.</p><p>Training only: one 2-hour class a day, morning or evening. A week $333, 2 weeks $555, a month $888.</p><p>Live-in: both classes, a breakfast voucher each class day, and a free dorm bed if you need one. A week $555, 2 weeks $1,111, a month $1,999.</p><p>A private group has its own price: $1,555 a day for 2 people on Koh Samui, or $3,333 a day where you are, plus my travel costs.</p>",
+     a:"<p>Yes: the Martial Art Ninja Course, on Koh Samui, Thailand, built from what you pick on the Ninja Menu. Arrive any day from 2 April 2027.</p><p>Training only: one 2-hour class a day, morning or evening. A week $333, 2 weeks $555, a month $888.</p><p>Live-in: both classes, a breakfast voucher each class day, and a free dorm bed if you need one. A week $555, 2 weeks $1,111, a month $1,999.</p>"+EARLY_S+"<p>A private group has its own price: $1,555 a day for 2 people on Koh Samui, or $3,333 a day where you are, plus my travel costs.</p>",
      l:[["Build my class","#nc-menu"],["The two ways to come","#nc-ways"]]},
     {id:"course-solo", pri:4, q:"Can I do the Ninja Course on my own?",
      alt:["~on my own","~by myself","~come alone","~train alone","~just me","~just one person","~only one person","~for one person","~1 person","~solo","~my son train with","~my daughter train with","~my son and i","ninja course on my own","ninja course alone","ninja course by myself","ninja course solo"],
@@ -395,7 +400,7 @@
     {id:"course-livein", pri:4, q:"What is live-in, and what is in the price?",
      alt:["live in","live-in","living in","live there","live with you","can i live there","what is live in","whats included","what is included in live in","difference between live in and training only","training only or live in","train twice a day","two classes a day","breakfast","breakfast voucher","are meals included","is food included","airport pick up","airport pickup","t shirt"],
      keys:"live living breakfast meals meal food toastie airport pickup shirt twice both included difference",
-     a:"<p>You live here, and you train twice a day. In the price: both 2-hour classes, a breakfast voucher each class day, the WinJitsu app and a T-shirt. A bed in a shared men's or women's dorm is free, if you need one. Airport pick-up too, if you stay 2 weeks or longer.</p><p>A day is $111, a week $555, 2 weeks $1,111, a month $1,999. Your own place already, or not sure yet? That is fine too.</p>",
+     a:"<p>You live here, and you train twice a day. In the price: both 2-hour classes, a breakfast voucher each class day, the WinJitsu app and a T-shirt. A bed in a shared men's or women's dorm is free, if you need one. Airport pick-up too, if you stay 2 weeks or longer.</p><p>A day is $111, a week $555, 2 weeks $1,111, a month $1,999. Your own place already, or not sure yet? That is fine too.</p>"+EARLY_S,
      l:[["The two ways to come","#nc-ways"],["Reserve live-in","#nc-reserve"]]},
     {id:"course-start", pri:4, q:"When does the Ninja Course start?",
      alt:["when does the ninja course start","when does the course start","is there a start date","start date","whats the start date","when can i come train","when can we come","when can we train","when is the ninja course","when is the next course","when is the next camp","april","april 2027","what dates","course dates"],
@@ -410,8 +415,13 @@
     {id:"course-stay", q:"How long can I stay on the Ninja Course?",
      alt:["how long can i stay","how long is the course","how long is the ninja course","can i come for one day","just one day","one day only","can i stay 3 weeks","can i stay a week","how many days","is accommodation included","where do i sleep","where will i sleep","dorm","is a bed included","ninja course","the ninja course","can i stay for","stay for","3 months","three months","2 months","one class","single class","a bed","dorm bed","belt program","mastery","=instructor","instructor year","instructor course","instructor program"],
      keys:"ninja course stay long length day days week weeks month months dorm bed beds accommodation sleep room included",
-     a:"<p>Training only: one class is $66, up to 4 days. A week is $333, 2 weeks $555, a month $888, the 2-month belt program $1,555, and 3 months $1,999. It comes without a bed.</p><p>Live-in, with both classes, breakfast and a free dorm bed if you need one: a day is $111, up to 4 days. A week is $555, 2 weeks $1,111, a month $1,999, 2 months $2,998, 3 months $3,997, and each month after that $999.</p><p>Longer, live-in: Instructor is 1 year, $6,666, and Mastery is up to 2 years, $9,999.</p>",
+     a:"<p>Training only: one class is $66, up to 4 days. A week is $333, 2 weeks $555, a month $888, the 2-month belt program $1,555, and 3 months $1,999. It comes without a bed.</p><p>Live-in, with both classes, breakfast and a free dorm bed if you need one: a day is $111, up to 4 days. A week is $555, 2 weeks $1,111, a month $1,999, 2 months $2,998, 3 months $3,997, and each month after that $999.</p><p>Longer, live-in: Instructor is 1 year, $6,666, and Mastery is up to 2 years, $9,999.</p>"+EARLY,
      l:[["Build my class","#nc-menu"],["The two ways to come","#nc-ways"]]},
+    {id:"course-discount", pri:4, early:true, q:"Is there a discount on the Ninja Course?",
+     alt:["discount","a discount","any discount","is there a discount","discount on the course","discount on the ninja course","discount on the camp","early price","early bird","early bird price","early discount","special offer","any offers","promo code","discount code","coupon","can i get it cheaper","cheaper if i book early","book early"],
+     keys:"discount early bird price offer promo code coupon cheaper course camp",
+     a:EARLY+"<p>There is no code: the price on the page has it taken off. A single day, Instructor and Mastery keep their price.</p>",
+     l:[["The two ways to come","#nc-ways"],["Build my class","#nc-menu"]]},
     {id:"course-pay", pri:4, q:"How do I pay for the Ninja Course?",
      alt:["pay for the course","pay for the ninja course","course deposit","ninja course deposit","deposit for the course","deposit for the ninja course","pay a deposit","how much is the deposit","hold my spot","holds my spot"],
      keys:"pay paying paid payment deposit hold spot course",
@@ -620,7 +630,7 @@
      keys:"thx ty bye goodbye",
      a:"<p>You're welcome. Anything else, ask here, or send it to Rick.</p>",
      l:[]}
-  ];
+  ].filter(function(e){ return EARLY_ON||!e.early; });
   var STARTERS=["about","now","from-home","course","ninjagym","speaking"];
 
   var api={answer:answer, search:search, tokens:tokens, norm:norm, LIBRARY:LIBRARY, STARTERS:STARTERS};

@@ -38,6 +38,7 @@
     if(!$("reserveLevel").value) return fail("Please pick your level.","reserveLevel");
     var lines=["From Request a spot on ricktew.com/ninja","","Program: "+text("reserveProgram"),"People: "+text("reservePeople")];
     if(k==="live") lines.push("How long: "+text("reserveStay"));
+    if(k==="live"&&$("reserveStay").value!=="days"&&Date.now()<Date.UTC(2027,1,1,10)) lines.push("Early price: 10% off, already taken off above");
     if(k==="live"||k==="long") lines.push("Sleeping: "+text("reserveSleep"));
     if(k==="private") lines.push("Days: "+text("reserveDays"));
     if(k==="school") lines.push("Dorm beds: "+text("reserveBed"));

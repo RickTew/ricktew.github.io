@@ -3,6 +3,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import os from 'os'
 const { chromium }=createRequire('/Users/ricktew/Dev/NinjaVillage/package.json')('playwright');
 const find=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name); if(e.isDirectory()){const r=find(p); if(r) return r;} else if(e.name==='chrome-headless-shell') return p;} return null;};
 const b=await chromium.launch({executablePath:find(path.join(os.homedir(),'Library/Caches/ms-playwright/chromium_headless_shell-1248'))}); const U=process.env.U||'http://127.0.0.1:8795';
+const NOW=Date.now()<Date.UTC(2027,1,1,10); /* the early price is on */
 let ok=0,bad=0; const t=(n,c,x='')=>{ c?ok++:(bad++,console.log('FAIL',n,x)); };
 async function open(w,url){ const c=await b.newContext({viewport:{width:w,height:844}}); const p=await c.newPage(); p.setDefaultTimeout(9000); p.errs=[]; p.out=[]; p.on('pageerror',e=>p.errs.push(e.message)); p.on('request',r=>{ if(!r.url().startsWith(U)&&!r.url().startsWith('data:')) p.out.push(r.method()+' '+r.url()); }); await p.route(/\.(webp|png|jpe?g|mp4|gif)(\?|$)/,r=>r.abort()); await p.goto(U+url,{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>document.querySelector('#nc-menu .tile')&&window.rtAskOpen); await p.waitForTimeout(1500); return p; }
 const near=(p,s)=>p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect(); return r.top>-60&&r.top<500;},s);
@@ -26,7 +27,7 @@ async function links(w){ const p=await open(w,'/ninja/#reserve'); t(w+' /ninja#r
   await q.click('#nc-faq [data-open-ninja]:visible >> nth=-1'); t(w+' chat opens',await q.isVisible('#chatPanel')); await q.context().close();
   const g=await open(w,'/ninja/'); await g.click('#nc-menu .ways-o button >> nth=1').catch(()=>{}); await picks(g); await g.click('#nc-menu .ways-o .stay-o >> nth=1'); await g.locator('#nc-menu .mc-stack .btn').first().click(); await g.waitForTimeout(600); t(w+' menu live-in goes to the form with the picks',/^My picks from the Ninja Menu: /.test(await g.inputValue('#reserveMsg'))&&await g.inputValue('#reserveProgram')==='live-in'); await g.context().close(); }
 const row=(s)=>`#nc-ways [data-stay="${s}"]`, lrow=s=>`#nc-ways [data-length="${s}"]`; const W=[1280,390];
-const jobs=W.flatMap(w=>[()=>train(w,'1','&weeks=1&p=3',row('1')),()=>train(w,'m1','&months=1&p=3&pay=deposit',row('m1')),()=>train(w,'m2','&months=2&p=3&pay=deposit',row('m2')),()=>live(w,'2','2 weeks, $1,111',lrow('2')),()=>live(w,'m3','3 months, $3,997',lrow('m3')),()=>links(w),()=>sales(w)]);
+const jobs=W.flatMap(w=>[()=>train(w,'1','&weeks=1&p=3',row('1')),()=>train(w,'m1','&months=1&p=3&pay=deposit',row('m1')),()=>train(w,'m2','&months=2&p=3&pay=deposit',row('m2')),()=>live(w,'2',NOW?'2 weeks, $999':'2 weeks, $1,111',lrow('2')),()=>live(w,'m3',NOW?'3 months, $3,597':'3 months, $3,997',lrow('m3')),()=>links(w),()=>sales(w)]);
 async function lane(){ for(let j;(j=jobs.shift());) await j().catch(e=>{bad++;console.log('STOPPED',e.message.split('\n').slice(0,3).join(' | '),(e.stack.match(/book\.mjs:\d+/g)||[]).join(' '));}); }
 await Promise.all([lane(),lane(),lane(),lane()]);
 console.log(ok+' ok, '+bad+' failed'); await b.close(); process.exit(bad?1:0);

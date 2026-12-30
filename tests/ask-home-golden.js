@@ -111,6 +111,8 @@ const G = {
   thai: ["\u0e40\u0e23\u0e35\u0e22\u0e19\u0e28\u0e34\u0e25\u0e1b\u0e30\u0e44\u0e14\u0e49\u0e44\u0e2b\u0e21"],
   miss_p: ["best pad thai", "is rick married"],
 };
+/* the early price: its answer is there until 31 January 2027 is over in all of the US */
+if (Date.now() < Date.UTC(2027, 1, 1, 10)) G["course-discount"] = ["is there a discount?", "do you have a discount on the ninja course", "early bird price", "is it cheaper if i book early", "do you have a promo code"];
 let bad = 0, n = 0;
 for (const [want, qs] of Object.entries(G)) for (const q of qs) {
   n++;
