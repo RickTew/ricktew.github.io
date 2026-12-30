@@ -110,32 +110,31 @@
      cap: how many Ninja Weeks of picks it holds; book: the Book button's words. No `two`: paid in full, one Book button.
      The ladder is Day, Week, Month, Year, Mastery (Rick, 29 Oct 2026: "a simple day, week, month, year strategy").
      Every Buy names its price list to the checkout (p=), so old links keep theirs. */
-  /* 28 Dec 2026, Rick's click "Lower, bed extra": the THIRD price list, p=3 at the checkout. Training only; a dorm bed is
-     $111 a week on top (beds: how many weeks of bed a stay holds, a month is 4). Days have no bed. A week takes up to 3
-     extra days, since a 4th would cost more than 2 weeks. */
-  var DAY=66, BED=111, DEPOSIT=222;
+  /* 28 Dec 2026, Rick's click "Lower, bed extra": the THIRD price list, p=3 at the checkout. Training only. Its $111 bed is
+     gone since 30 Dec 2026 (Rick: "we don't sell beds we just provide them for free but sell the training"; his click "Take
+     the $111 bed off"): never sell a bed here. A week takes up to 3 extra days, since a 4th would cost more than 2 weeks. */
+  var DAY=66, DEPOSIT=222;
   var STAYS=[
-    {key:"d1", cap:1, name:"1 day", price:66, book:"Book my day", day:1, beds:0},
-    {key:"d2", cap:1, name:"2 days", price:132, book:"Book my 2 days", day:2, beds:0},
-    {key:"d3", cap:1, name:"3 days", price:198, book:"Book my 3 days", day:3, beds:0},
-    {key:"d4", cap:1, name:"4 days", price:264, book:"Book my 4 days", day:4, beds:0},
-    {key:"1", cap:1, name:"1 week", price:333, book:"Book my week", beds:1},
-    {key:"2", cap:2, name:"2 weeks", price:555, two:true, book:"Book my two weeks", beds:2},
-    {key:"m1", cap:4, name:"1 month", price:888, two:true, book:"Book my month", beds:4},
-    {key:"m2", cap:8, name:"2 months, the belt program", price:1555, two:true, book:"Book my 2 months", belt:true, beds:8},
-    {key:"m3", cap:12, name:"3 months", price:1999, two:true, book:"Book my 3 months", beds:12}];
-  /* 29 Dec 2026, DRAFT ("Two ways to come"): how they live comes first, then how long. Live-in (CMS) has the bed, a breakfast voucher and both
-     classes in the price; it is not in the checkout, so its button fills the page's own form at #reserve. */
+    {key:"d1", cap:1, name:"1 day", price:66, book:"Book my day", day:1},
+    {key:"d2", cap:1, name:"2 days", price:132, book:"Book my 2 days", day:2},
+    {key:"d3", cap:1, name:"3 days", price:198, book:"Book my 3 days", day:3},
+    {key:"d4", cap:1, name:"4 days", price:264, book:"Book my 4 days", day:4},
+    {key:"1", cap:1, name:"1 week", price:333, book:"Book my week"},
+    {key:"2", cap:2, name:"2 weeks", price:555, two:true, book:"Book my two weeks"},
+    {key:"m1", cap:4, name:"1 month", price:888, two:true, book:"Book my month"},
+    {key:"m2", cap:8, name:"2 months, the belt program", price:1555, two:true, book:"Book my 2 months", belt:true},
+    {key:"m3", cap:12, name:"3 months", price:1999, two:true, book:"Book my 3 months"}];
+  /* 29 Dec 2026, DRAFT ("Two ways to come"): how they live comes first, then how long. Live-in (CMS) has both classes and a breakfast voucher in
+     the price, and a dorm bed free for who needs one; it is not in the checkout, so its button fills the page's own form at #reserve. */
   var LIVE={d1:111, d2:222, d3:333, d4:444, "1":555, "2":1111, m1:1999, m2:2998, m3:3997};
   function livesIn(){ return plan.way==="live"; }
   function cost(o){ return livesIn() ? LIVE[o.key] : o.price; }
   function maxExtra(w){ return String(w)==="1" ? 3 : 4; }
-  [1,2].forEach(function(w){ for(var d=1; d<=maxExtra(w); d++) STAYS.push({key:"w"+w+"d"+d, cap:w, base:String(w), extra:d, beds:w,
+  [1,2].forEach(function(w){ for(var d=1; d<=maxExtra(w); d++) STAYS.push({key:"w"+w+"d"+d, cap:w, base:String(w), extra:d,
     name:w+(w>1?" weeks":" week")+" and "+d+(d>1?" days":" day"), price:(w===1?333:555)+DAY*d, two:w===2, book:"Book my stay"}); });
   /* two ways to pay from 2 weeks up: $222 now and the rest 2 weeks before arrival, or the whole stay now. The $222 is PART
      of the price, kept on a cancel (Rick's click, 28 Dec 2026: "$222, part of the price"; until then it was on top). */
-  function bedCost(){ return draft.bed==="yes" ? BED*stay().beds : 0; }
-  function total(){ return stay().price+bedCost(); }
+  function total(){ return stay().price; }
   function find(k){ for(var i=0;i<STAYS.length;i++) if(STAYS[i].key===k) return STAYS[i]; return null; }
   function stay(){ return find(plan.stay)||find("1"); } /* else the week */
   function money(n){ return "$"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
@@ -207,7 +206,7 @@
   function checkoutUrl(pay){
     /* a partner's or a post's ?src= rides on the order too (ricktew-plan-nerdhostel) */
     var src=AD&&AD.click ? "gns-gads-"+AD.campaign+"-"+AD.letter+AD.click : "ricktew-ninja"+(SRC!=="direct"?"-"+SRC:"");
-    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+(bedCost()?"&bed="+stay().beds:"")+"&p=3"+(pay==="deposit"||pay==="full"?"&pay="+pay:"");
+    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+"&p=3"+(pay==="deposit"||pay==="full"?"&pay="+pay:"");
   }
 
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
@@ -230,7 +229,7 @@
   function levelText(it){ return it.level ? BELTS[it.level] : ""; }
 
   var step="menu", openCat=null;
-  var draft={name:"", email:"", friend:"", bed:"", cls:"", arrive:""}; /* what was typed in the form survives a re-render (a week added on the form step) */
+  var draft={name:"", email:"", friend:"", cls:"", arrive:""}; /* what was typed in the form survives a re-render (a week added on the form step) */
   function go(s,focus){ step=s; render(focus!==false); }
 
   /* how they live: one choice for the menu, the price lists and the form. Live-in has no days on top of a week */
@@ -261,13 +260,13 @@
     if(onBook){
       var sl=el("div","stay-line");
       sl.appendChild(el("span","stay-l","Your stay"));
-      sl.appendChild(el("b",null,stay().name+", "+money(stay().price)+(bedCost()?" + bed "+money(bedCost())+" = "+money(total()):"")));
+      sl.appendChild(el("b",null,stay().name+", "+money(stay().price)));
       sl.appendChild(btn("mc-back","Change",function(){ go("ready"); }));
       t.appendChild(sl);
     } else {
     var wr=el("div","stays ways-o"); wr.setAttribute("role","group"); wr.setAttribute("aria-label","How do you want to live?");
     wr.appendChild(el("span","stay-l","How do you want to live?"));
-    [["train","Training only","One class a day"],["live","Live-in","Both classes, bed, breakfast"]].forEach(function(w){
+    [["train","Training only","One class a day"],["live","Live-in","Both classes, breakfast, free bed"]].forEach(function(w){
       var b=btn("stay-o",null,function(){ setWay(w[0]); render(false); var f=root.querySelector('.ways-o .stay-o[aria-pressed="true"]'); if(f) f.focus(); say(w[1]+". "+stay().name+", "+money(cost(stay()))+"."); });
       b.setAttribute("aria-pressed",plan.way===w[0]?"true":"false");
       b.appendChild(el("b",null,w[1])); b.appendChild(el("span",null,w[2]));
@@ -472,7 +471,7 @@
       ["A small-group workshop, built from everyone's picks",
        livesIn()?"Both 2-hour classes, morning and evening":"One 2-hour class a day: pick morning or evening",
        "The WinJitsu app",
-       livesIn()?"A dorm bed for as long as you stay, a breakfast voucher each class day, and a T-shirt":"A dorm bed for $111 a week, if you need one",
+       livesIn()?"A breakfast voucher each class day, a T-shirt, and a free dorm bed if you need one":"You sleep at your own place",
        "Arrive any day from 2 April 2027"].forEach(function(t){ get.appendChild(el("li",null,t)); });
       root.appendChild(get);
       root.appendChild(el("p","mc-p","Now pick how you live, then how long you stay."));
@@ -529,7 +528,6 @@
     if(!pay) lines.push("Paying: in full, "+money(total()));
     if(friend) lines.push("Friend, FREE (booked in November): "+friend+", same dates, same stay");
     if(draft.arrive) lines.push("Arrival, desired or estimated: "+longDate(draft.arrive));
-    if(draft.bed || !stay().beds) lines.push("Bed: "+(!stay().beds?"no, a day stay":draft.bed==="yes"?"yes, a dorm bed for "+stay().beds+(stay().beds>1?" weeks, ":" week, ")+money(bedCost()):"no, I have my own place"));
     if(draft.cls) lines.push("Class: "+(draft.cls==="unsure"?"not sure yet":draft.cls));
     lines.push("");
     if(!plan.picks.length) lines.push("No picks yet.");
@@ -566,23 +564,8 @@
       fr.i.addEventListener("input",function(){ draft.friend=fr.i.value; });
       f.appendChild(fr.d);
     }
-    /* the bed pick, asked of every stay (Rick, 29 Oct 2026: "they should choose here if they need or do not need a bed
-       for their stay"); it rides in the plan mail, the checkout is unchanged */
-    var bw=stay().beds;
-    if(bw){
-      var bed=el("fieldset","mc-bed"); bed.appendChild(el("legend",null,"A dorm bed for your stay?"));
-      [["yes","Yes, add "+money(BED*bw)],["no","No, I have my own place"]].forEach(function(o){
-        var b=el("button","bed-o",o[1]); b.type="button"; b.setAttribute("data-bed",o[0]);
-        b.setAttribute("aria-pressed",draft.bed===o[0]?"true":"false");
-        /* the price changes with it, so the step is drawn again; what was typed is kept in draft */
-        b.addEventListener("click",function(){ draft.bed=o[0]; render(false); var x=root.querySelector('.bed-o[data-bed="'+o[0]+'"]'); if(x) x.focus();
-          say(o[0]==="yes"?"Bed added. "+money(total())+" in all.":"No bed. "+money(total())+" in all."); });
-        bed.appendChild(b);
-      });
-      bed.appendChild(el("p","mc-small","A dorm bed is $111 a week"+(bw>1?": "+bw+" weeks, "+money(BED*bw):"")+"."+(stay().extra?" It covers your whole weeks; the extra nights are yours to book.":"")));
-      f.appendChild(bed);
-    } else f.appendChild(el("p","mc-small","Beds come by the week. For a day or two, book a place nearby."));
-    /* which class (Rick, 28 Dec 2026: "Two classes a day", each student picks one); it rides in the plan mail like the bed */
+    f.appendChild(el("p","mc-small","Training only comes without a bed. Need one? With live-in, a dorm bed is free."));
+    /* which class (Rick, 28 Dec 2026: "Two classes a day", each student picks one); it rides in the plan mail */
     var cls=el("fieldset","mc-bed"); cls.appendChild(el("legend",null,"Which class?"));
     [["morning","Morning"],["evening","Evening"],["unsure","Not sure yet"]].forEach(function(o){
       var b=el("button","bed-o",o[1]); b.type="button"; b.setAttribute("data-class",o[0]);
@@ -601,7 +584,7 @@
     whole.addEventListener("click",function(){ payWith="full"; });
     pays.appendChild(send); if(twoWays) pays.appendChild(whole); f.appendChild(pays);
     var err=el("p","err"); err.setAttribute("role","alert"); f.appendChild(err);
-    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?"$222 holds your spot. It is part of the price: the rest, "+money(total()-DEPOSIT)+", is due 2 weeks before you arrive. If you cancel, it is kept. Or pay in full now. ":"A day or a week is paid in full. ")+"Ill, or your flights change? Your dates can move, within a year of buying. Not for you after your first class? You get your money back, minus $66 for that class and, if you took a bed, $111 for its first week. After that, all sales are final."));
+    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?"$222 holds your spot. It is part of the price: the rest, "+money(total()-DEPOSIT)+", is due 2 weeks before you arrive. If you cancel, it is kept. Or pay in full now. ":"A day or a week is paid in full. ")+"Ill, or your flights change? Your dates can move, within a year of buying. Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."));
     var askA=btn("mc-ask","A question about your plan? Ask the ninja",function(){ if(window.rtAskOpen) window.rtAskOpen(); });
     f.appendChild(askA);
     f.addEventListener("submit",function(e){
@@ -613,7 +596,6 @@
       draft.arrive=ar.i.value;
       if(!draft.arrive){ fail("Your arrival date, or your best guess."); return; }
       if(draft.arrive<FIRST_DAY){ fail("Classes start 2 April 2027: pick a date from then."); return; }
-      if(stay().beds && !draft.bed){ fail("Do you need a dorm bed? Pick yes or no."); return; }
       if(!draft.cls){ fail("Which class: morning, evening or not sure yet?"); return; }
       if(!ready() && !stay().belt){ fail("Build your Ninja Week first: 5 picks from the menu."); return; }
       var trap=document.getElementById("askWebsite");

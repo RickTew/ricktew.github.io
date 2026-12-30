@@ -21,7 +21,7 @@
     for(var n=r[0];n<=r[1];n++){ var o=document.createElement("option"); o.value=n; o.textContent=n===1?"1 person":n+" people"; p.appendChild(o); }
     p.value=was>=r[0]&&was<=r[1]?was:r[0];
     $("reservePeopleL").textContent=k==="school"?"How many students?":"How many of you?";
-    $("fldStay").hidden=k!=="live"; $("fldDays").hidden=k!=="private"; $("fldBed").hidden=k!=="school";
+    $("fldStay").hidden=k!=="live"; $("fldDays").hidden=k!=="private"; $("fldBed").hidden=k!=="school"; $("fldSleep").hidden=k!=="live"&&k!=="long";
     $("reserveIn").hidden=k!=="live"&&k!=="long";
   }
   $("reserveProgram").addEventListener("change",draw); draw();
@@ -38,6 +38,7 @@
     if(!$("reserveLevel").value) return fail("Please pick your level.","reserveLevel");
     var lines=["From Request a spot on ricktew.com/ninja","","Program: "+text("reserveProgram"),"People: "+text("reservePeople")];
     if(k==="live") lines.push("How long: "+text("reserveStay"));
+    if(k==="live"||k==="long") lines.push("Sleeping: "+text("reserveSleep"));
     if(k==="private") lines.push("Days: "+text("reserveDays"));
     if(k==="school") lines.push("Dorm beds: "+text("reserveBed"));
     lines.push("First day: "+(day||"not sure yet"),"Level: "+text("reserveLevel"));

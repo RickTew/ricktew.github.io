@@ -469,6 +469,13 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - Two ways: training only (in the checkout) and live-in (the Reserve a spot form only: never straight to a checkout, and never print how many long stays fit).
 - A price or a refund line changes in all of these: index.html (#nc-offer rows, #nc-ways, #nc-every, the form), js/ninja-menu.js, js/ask-home.js, llms.txt, the
   Terms, and martialartcamp.com (tell that chat).
+- **We sell the training, never a bed (Rick, 30 Dec 2026):** "we don't sell beds we just provide them for free but sell the training. So if they depart they don't get
+  money back for a bed etc". "we sell access to the center to train and training itself and the rest we give them if they need it to help them out and many will want
+  to find their own location. So we give them a figure it out later option." So: the $111 bed is gone everywhere (his click "Take the $111 bed off"), no price ever
+  stands next to a bed, live-in has a free dorm bed for who needs one, and the form asks where they sleep: decide later, a free dorm bed, or their own place. Private
+  rooms come later, as "an add-on or upgrade after they choose and pay their program based on TIME"; nothing about them on the page until they exist.
+- **Live-in gets paid right on the page (his click, 30 Dec 2026, "Pay right on the page"):** NOT LIVE YET, the checkout has to sell it first ($555 holds the spot from
+  2 weeks up, or the whole stay). Until then live-in stays on the form.
 - The visa line is Rick's click ("Yes, that one line"), nothing more about visas. Live-in that stops after the first class: $177 for a week or less, $555 from 2 weeks.
 - Nothing about a new training center, and no early discount, until the Digital Dojo says the checkout gives it.
 - The films of Rick are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof. Five are on the page: the split
