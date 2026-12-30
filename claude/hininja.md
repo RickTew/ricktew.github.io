@@ -510,4 +510,4 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **His four clicks the same day:** (1) cancelled before arrival, "All but the hold": we keep the part that holds a spot ($222 training only, $555 live-in) and
   anything more goes back; for a day or a week we keep $66 or $177, never more than was paid. Same words on the page, in the form, the chat, the Terms and llms.txt.
   (2) NerdHostel's dorm photo under "Where you stay and train" (`ninja/img/dorm-room.webp`), no price and no number of beds beside it. (3) "Bring travel insurance
-  that covers martial arts training." (4) "Gym clothes, barefoot".
+  that covers martial art training." (4) "Gym clothes, barefoot".
