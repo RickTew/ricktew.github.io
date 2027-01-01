@@ -559,7 +559,8 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 ## 1 Jan 2027, afternoon: the Ninja Menu first, and no work for the visitor
 
 - Rick, after he looked on his phone: "very hard to understand as the ninja menu concept is not straight forward like we designed it and it uses odd impages that are not so exciting. People do
-  not want to scroll through images and so you are giving them WORK, they should auto swap to show the variety, studensst from all ages and backgrounds." Then his click: **"The Ninja Menu"**.
+  not want to scroll through images and so you are giving them WORK, they should auto swap to show the variety, studensst from all ages and backgrounds." Then his click: **"The Ninja Menu"**. He looked at the result on his phone the same
+  afternoon: **"Good, keep it"**. This order and these eight photos stay unless he asks.
 - **The order on a phone:** the name, one strip of photos with "Beginners welcome.", the real menu (the eight gold icons, the five empty boxes right under them, then the quick picks), then both
   prices, the early price, the date and Book now. On a computer the menu is left, the photos and the prices right. The gold icons appear once: they ARE the menu, never again dots under a photo.
 - **Every photo set on the page swaps by itself** (2.6 seconds a photo): no arrows, no dots, a swipe moves one photo and the set goes on. Only the small pause button holds it; that one stays, for
