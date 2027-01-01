@@ -566,3 +566,12 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   people who need a page to hold still. People who switched motion off get the same photos without the blade. This replaces the arrows, dots and "stops for good" of 30 December.
 - **The eight photos at the top** (`ninja/img/s/t1-` to `t8-`): a beach class, women and men, younger and older, many backgrounds. The recipe is crop.py in Kingston's
   Studio/RickTew/takes/ninja-camp-strip-2027-01-01/; four small originals were made sharp there. The photos they replaced stay in `ninja/img/s/`.
+
+## 1 Jan 2027: the thank-you page holds the camp's details
+
+- Rick, in the Digital Dojo's chat: "just let people register on the page and get a pdf or html page for details and they pay like a normal person does", then his clicks there, "Yes, put both live"
+  and "Times now, place later". So `/hininja/thanks/`, where the checkout sends every camp buyer and the booking mail links, now says when, the class times (8 to 10am, 8 to 10pm), what each way gets,
+  what to bring, visa, 16 or 17, the rest of the price and new dates, with a button that prints it or saves it as a PDF (one sheet). The address stays. It is the same for everybody.
+- **The class times stand there and in the mail only.** The camp page and the chat keep "The exact times come with your booking". The exact place comes by email before arrival.
+- `node tests/ninja-thanks.mjs` checks that its facts are the camp page's own: change a fact on one, change it on the other.
+- **Signing online is parked** (Rick, the same day, through the Digital Dojo), so `/sign/camp/` was taken down. It opened nothing any more; the Digital Dojo's builder can make it again.

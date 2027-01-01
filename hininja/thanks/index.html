@@ -3,40 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Where the one checkout sends a GNS buyer after paying (HIN-GNS-2W, 9 Oct
-     2026). No promise of when: the receipt comes from the checkout, and the
-     arrival date they typed reaches Rick in the sale notice. -->
+<!-- Where the one checkout sends everybody who booked the camp (ricktew-shop's `thanks` address for HIN-; the booking mail
+     links here too, so the address stays). The details are on it since 1 Jan 2027, Rick's click "Yes, put both live" in the
+     Digital Dojo's chat, with the class times ("Times now, place later"): this page and the mail are "with your booking".
+     It says the same to everybody and knows nobody's name or stay, and it is also open to a person who did not pay.
+     A fact that changes on the camp page (/ninja) changes here too: tests/ninja-thanks.mjs compares the two. -->
 <meta name="robots" content="noindex">
-<title>Thank you | Martial Art Ninja Course | Rick Tew</title>
+<title>Thank you | Koh Samui Island Ninja Camp | Rick Tew</title>
 <link rel="icon" href="/assets/images/favicon.png">
-<link href="/assets/fonts/oswald-opensans-48e45d.css" rel="stylesheet">
+<link href="/assets/fonts/archivo-nunito-4dd723.css" rel="stylesheet">
 <style>
-body{margin:0;background:#fff;color:#101418;font:400 17px/1.65 "Open Sans","Helvetica Neue",Arial,sans-serif}
-.doorbar{background:#101418;color:#aab2bc;font-size:12.5px;line-height:1.4}
-.doorbar-in{max-width:1040px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
-.doorbar a{color:#fff;text-decoration:none;font-weight:700}
-.doorbar .db-here{margin:0 auto;text-transform:uppercase;letter-spacing:1.2px;font-size:11.5px}
-.doorbar .db-here b{color:#ff7a7e}
-.doorbar .db-other{color:#6db3f0}
-@media (max-width:700px){ .doorbar-in{justify-content:center;text-align:center;gap:4px 14px;padding:8px 14px} .doorbar .db-here{margin:0} }
-main{max-width:640px;margin:0 auto;padding:72px 24px 96px;text-align:center}
-.k{font-family:"Oswald",Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#69707a}
-h1{font-family:"Oswald",Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,6vw,52px);line-height:1.08;margin:12px 0 0}
-h1 span{color:#20262c;display:block}
-p{margin:16px auto 0;max-width:48ch;color:#20262c}
-.btn{display:inline-block;margin-top:26px;font-family:"Oswald",Arial,sans-serif;font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;background:#d61f26;border-radius:999px;padding:13px 28px}
-.btn.quiet{background:#fff;color:#101418;border:2px solid #e8e6e2;margin-left:8px}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#101418;--body:#3a424b;--line:#e3e1dd;--blue:#175a94;--t:"Archivo","Helvetica Neue",Arial,sans-serif;--b:"Nunito","Helvetica Neue",Arial,sans-serif}
+body{background:#fff;color:var(--body);font:400 17px/1.6 var(--b)}
+main{max-width:680px;margin:0 auto;padding:24px 16px 72px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+header img{display:block;width:clamp(112px,30vw,190px);height:auto;border-radius:14px}
+h1{font:900 clamp(34px,9vw,60px)/1 var(--t);letter-spacing:-.03em;color:var(--ink)}
+header p{margin-top:8px;color:var(--ink);font-weight:800;line-height:1.35}
+.first{margin-top:24px;color:var(--ink);font-weight:800;font-size:20px;line-height:1.4}
+.first + p{margin-top:8px}
+h2{margin-top:44px;font:800 clamp(24px,6vw,30px)/1.15 var(--t);letter-spacing:-.015em;color:var(--ink)}
+dl{margin-top:14px;border-bottom:1px solid var(--line)}
+dl div{padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--ink);font-weight:800}
+dd + dd{margin-top:4px}
+.two{display:grid;gap:14px;margin-top:16px}
+.two section{padding:18px;border:1px solid var(--ink);border-radius:16px}
+h3{font:800 20px/1.25 var(--t);color:var(--ink)}
+ul{display:grid;gap:8px;margin-top:10px;padding-left:20px}
+a{color:var(--blue);font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.acts :is(a,button){flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:800 17px/1.3 var(--b);text-decoration:none;text-align:center;cursor:pointer}
+.acts [hidden]{display:none}
+.acts a{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (min-width:640px){ main{padding-top:48px} .two{grid-template-columns:1fr 1fr} dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 20px} dd{grid-column:2} }
+@media print{
+  @page{margin:12mm 14mm}
+  body{color:#000;font-size:10.5pt;line-height:1.35}
+  main{max-width:none;padding:0}
+  header img{width:96px}
+  h1{font-size:28pt}
+  header p{margin-top:4pt}
+  .first{margin-top:10pt;font-size:13pt} .first + p{margin-top:3pt}
+  ul{gap:3pt;margin-top:5pt} h3{font-size:13pt}
+  h2{margin-top:13pt;font-size:15pt}
+  .two{grid-template-columns:1fr 1fr;gap:10pt;margin-top:8pt}
+  .two section{padding:10pt}
+  dl{margin-top:6pt} dl div{display:grid;grid-template-columns:120pt minmax(0,1fr);gap:0 12pt;padding:4pt 0} dd{grid-column:2}
+  dl div,.two section,h2{break-inside:avoid} h2{break-after:avoid}
+  .acts{display:none}
+}
 </style>
 </head>
 <body>
 <main>
-  <!-- no "HI Ninja" and no "Gooffy Ninja ShhT!!" on the buyer's pages (Rick, 29 Oct 2026, his click "The buyer's pages
-       too"); the question button goes to the form, #ask (#enrol had gone), and no "Write to me" on an HI page -->
-  <div class="k">Ninjitsu &middot; Koh Samui</div>
-  <h1>Thank you. <span>See you on Koh Samui.</span></h1>
-  <p>Your receipt comes to the email you paid with, and the arrival date you gave comes to me with it.</p>
-  <p>A question before you fly, or a date to move? Use the question form.</p>
-  <a class="btn" href="/hininja/#ask">The question form</a><a class="btn quiet" href="/hininja/">Back to the course</a>
+  <header>
+    <img src="/ninja/img/island-logo.webp" alt="Rick Tew's Martial Science: two fighters and a palm tree on an island" width="1024" height="769">
+    <div>
+      <h1>Thank you.</h1>
+      <p>Koh Samui Island Ninja Camp</p>
+    </div>
+  </header>
+  <p class="first">Paid? Then you are booked. See you on Koh Samui.</p>
+  <p>Your receipt and your booking email go to the address you paid with. This page is the same for everybody: your own stay and your day are in the email.</p>
+
+  <h2>Your camp.</h2>
+  <dl>
+    <div><dt>When</dt><dd>Arrive any day from 2 April 2027.</dd></div>
+    <div><dt>Classes</dt><dd>2 hours, Monday to Friday. Training only: one class a day, morning or evening. Live-in: both.</dd></div>
+    <div><dt>Class times</dt><dd>Morning: 8 to 10am.</dd><dd>Evening: 8 to 10pm.</dd></div>
+    <div><dt>Where</dt><dd>On Koh Samui. The exact place comes by email before you arrive.</dd></div>
+  </dl>
+
+  <h2>What you get.</h2>
+  <div class="two">
+    <section>
+      <h3>Training only</h3>
+      <ul>
+        <li>One 2-hour class a day</li>
+        <li>The WinJitsu app</li>
+        <li>You sleep at your own place</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Live-in</h3>
+      <ul>
+        <li>Both 2-hour classes</li>
+        <li>A breakfast voucher each class day</li>
+        <li>The WinJitsu app, and a T-shirt</li>
+        <li>A free bed in a shared men's or women's dorm, if you need one</li>
+        <li>Airport pick-up, if you stay 2 weeks or longer</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Before you come.</h2>
+  <dl>
+    <div><dt>Bring</dt><dd>Gym clothes you can move in, and bare feet on the mats. Travel insurance that covers martial art training.</dd></div>
+    <div><dt>An old injury?</dt><dd>Every drill has an easier version. Tell us in the <a href="/#contact">question form</a> before you come.</dd></div>
+    <div><dt>Visa</dt><dd>Staying more than 30 days? Ask a Thai embassy which visa you need.</dd></div>
+    <div><dt>16 or 17?</dt><dd>A parent signs the papers before you come. Ask for them in the <a href="/#contact">question form</a>.</dd></div>
+    <div><dt>The rest of your price</dt><dd>Did you pay the part that holds your spot? The rest is due 2 weeks before you arrive.</dd></div>
+    <div><dt>New dates</dt><dd>Ill, or your flights change? Your dates can move, within a year of buying.</dd></div>
+  </dl>
+
+  <div class="acts"><button type="button" id="print" hidden>Print or save as PDF</button><a href="/#contact">Ask a question</a><a href="/ninja/">Back to the camp</a></div>
 </main>
+<script>
+(function(){ var b=document.getElementById("print"); if(!window.print) return; b.hidden=false; b.addEventListener("click",function(){ window.print(); }); })();
+</script>
 </body>
 </html>
