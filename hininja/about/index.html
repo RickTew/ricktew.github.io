@@ -488,9 +488,11 @@
 <span class="doors"><a href="/">Rick Tew</a></span></footer>
 
 <script>
-/* Installable: register the site's service worker. Registration is silent
-   and the page works exactly the same without it. */
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }); }
+/* The site's old stored copies go (1 Jan 2027): one of them showed a phone the new page with an old style file. See sw.js. */
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){
+  navigator.serviceWorker.getRegistrations().then(function(r){ r.forEach(function(x){ x.unregister(); }); }).catch(function(){});
+  if(window.caches) caches.keys().then(function(k){ k.forEach(function(x){ if(x.indexOf("rt-")===0) caches.delete(x); }); }).catch(function(){});
+}); }
 </script>
 <script src="/js/seen.js" defer></script>
 </body>

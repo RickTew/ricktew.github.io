@@ -1,0 +1,27 @@
+// A phone must never show today's page with yesterday's styles (Rick's phone, 1 Jan 2027). This visits the site as it was before the slides of 30 Dec 2026, with its
+// sw.js, comes back to today's page, and lets each style and script fail; then it looks for anything wider than the screen on three phones. Brings its own server.
+// About 30 s: node tests/phone-parts.mjs (Safari's engine for the widths: WK=<a playwright webkit's pw_run.sh>)
+import { createRequire } from 'module'; import fs from 'fs'; import os from 'os'; import path from 'path'; import http from 'http'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url';
+const PW=createRequire('/Users/ricktew/Dev/NinjaVillage/package.json')('playwright'), ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'), OLD='1ee02b1';
+const find=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name); if(e.isDirectory()){const r=find(p); if(r) return r;} else if(e.name==='chrome-headless-shell') return p;} return null;};
+const chrome=()=>PW.chromium.launch({executablePath:find(path.join(os.homedir(),'Library/Caches/ms-playwright/chromium_headless_shell-1248'))});
+let ok=0,bad=0; const t=(n,c,x='')=>{ c?ok++:(bad++,console.log('FAIL',n,x)); };
+try{ execFileSync('python3',[path.join(ROOT,'tests/stamp.py'),'--check'],{stdio:'pipe'}); t('script marks',true); }catch(e){ t('script marks',false,String(e.stderr||e.message)); }
+const TYPE={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',webp:'image/webp',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',svg:'image/svg+xml',webmanifest:'application/manifest+json',woff2:'font/woff2'}, was={};
+function old(f){ if(!(f in was)) try{ was[f]=execFileSync('git',['show',OLD+':'+f],{cwd:ROOT,maxBuffer:1e8,stdio:['ignore','pipe','ignore']}); }catch{ was[f]=null; } return was[f]; }
+function serve(){ const s={mode:'new',fail:null,failed:[]}; s.srv=http.createServer((q,r)=>{ const u=new URL(q.url,'http://x'); let f=decodeURIComponent(u.pathname).slice(1); if(!f||f.endsWith('/')) f+='index.html';
+    if(s.fail&&s.fail.test(f)){ s.failed.push(f); q.socket.destroy(); return; } const full=path.join(ROOT,f); let b=null; if(s.mode==='old'&&/\.(html|css|js)$/.test(f)) b=old(f); else if(full.startsWith(ROOT)&&fs.existsSync(full)&&fs.statSync(full).isFile()) b=fs.readFileSync(full);
+    if(!b){ r.writeHead(404); r.end(); return; } r.writeHead(200,{'content-type':TYPE[f.split('.').pop()]||'application/octet-stream','cache-control':'max-age=0'}); r.end(b); }); return new Promise(d=>s.srv.listen(0,'127.0.0.1',()=>{ s.U='http://127.0.0.1:'+s.srv.address().port; d(s); })); }
+const look=p=>p.evaluate(()=>{ const W=innerWidth,out=[]; document.querySelectorAll('#p-ninja-course *').forEach(e=>{ const r=e.getBoundingClientRect(); if(!r.width||!r.height||getComputedStyle(e).visibility==='hidden') return; if(r.right>W+1||r.left<-1){ for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){ if(/hidden|clip|auto|scroll/.test(getComputedStyle(a).overflowX)) return; } out.push((e.className||e.tagName)+' '+Math.round(r.left)+'..'+Math.round(r.right)); } });
+  const v=document.querySelector('.sl-top .sl-v'); return {over:document.documentElement.scrollWidth-W,out:out.slice(0,5),top:v?v.offsetHeight:0,bullets:v?getComputedStyle(v).listStyleType:'?'}; });
+const fine=x=>x.over<=0&&!x.out.length&&x.top>100&&x.top<500&&x.bullets==='none';
+async function phone(p,U){ await p.route(u=>!u.href.startsWith(U)&&!/^(data|blob):/.test(u.href),r=>r.abort()); }
+async function comesBack(){ const s=await serve(), b=await chrome(); /* the page as it was, its sw.js stores everything; then today's page, one file failing at a time */
+  const c=await b.newContext({viewport:{width:375,height:730}}), p=await c.newPage(); await phone(p,s.U); s.mode='old'; await p.goto(s.U+'/#nc-top',{waitUntil:'load'}); await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:15000}); await p.reload({waitUntil:'load'}); await p.waitForTimeout(800);
+  t('the old visit stored its style file',await p.evaluate(async()=>!!(await caches.match('/css/ninja-course.css')))); s.mode='new';
+  for(const [n,f] of [['every style and script fails',/\.(css|js)$/],['nothing fails',null],['the menu fails',/ninja-menu\.js$/],['the slides fail',/ninja-course\.js$/]]){ s.fail=f; s.failed=[]; await p.reload({waitUntil:'load',timeout:9000}); await p.waitForTimeout(n==='nothing fails'?1500:900); const x=await look(p); t('comes back, '+n,fine(x)&&(!f||s.failed.length>0),JSON.stringify(x)+' failed '+s.failed.length); }
+  t('the phone holds no copies any more',await p.evaluate(async()=>!navigator.serviceWorker.controller&&!(await caches.keys()).length&&!(await navigator.serviceWorker.getRegistrations()).length)); await b.close(); s.srv.close(); }
+async function widths(){ const s=await serve(), b=process.env.WK?await PW.webkit.launch({executablePath:process.env.WK}):await chrome();
+  await Promise.all([320,375,430].map(async w=>{ const c=await b.newContext({viewport:{width:w,height:730},serviceWorkers:'block'}), p=await c.newPage(); await phone(p,s.U); await p.goto(s.U+'/#nc-top',{waitUntil:'load'}); await p.waitForTimeout(1500); const x=await look(p); t(w+' wide',fine(x),JSON.stringify(x)); await c.close(); })); await b.close(); s.srv.close(); }
+await Promise.all([comesBack().catch(e=>t('comes back',false,e.message.slice(0,300))),widths().catch(e=>t('widths',false,e.message.slice(0,300)))]);
+console.log(ok+' ok, '+bad+' failed'); process.exit(bad?1:0);
