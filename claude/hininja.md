@@ -462,7 +462,7 @@ ads and marketing to link to as it should sell better that way". **Both pages st
 His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and the palm tree logo, "Yes, that one".
 
 - `/ninja/` is a small forward to `/#nc-top` (keeps what is after the ?, maps the old #parts). The page itself is `section#p-ninja-course` in index.html;
-  `css/ninja-course.css`, `js/ninja-menu.js` (STAYS and LIVE hold the prices), `js/ninja-course.js` (the form, Book now, the film), pictures in `ninja/img/`.
+  its styles inside `index.html` (never in a file of their own, see 1 Jan 2027 below), `js/ninja-menu.js` (STAYS and LIVE hold the prices), `js/ninja-course.js` (the form, Book now, the film), pictures in `ninja/img/`.
 - His words for it: "can a customer grasp the offer in 5 seconds"; "stop saying ninja course at the top but mabe more obvious first like Thailand Camp,
   then Koh Samui island Ninja Camp"; "show the island logo a bit more"; "super easy to fnd the offers and buy while also very easy to see the social
   proof"; "easy to get bcak to booking".
@@ -524,7 +524,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 ## 30 Dec 2026, evening: no photo stands alone, they come as slides
 
 - Rick: "improve the visuals so it doesn ever just show one photo but slides and the page needs to be more exciting etc." Every photo spot on ricktew.com/ninja is a set
-  of 4 to 8 now (`.sl` in index.html, js/ninja-course.js, css/ninja-course.css; pictures in `ninja/img/s/`). A new spot gets a set too, never one photo.
+  of 4 to 8 now (`.sl` in index.html, its styles there too, js/ninja-course.js; pictures in `ninja/img/s/`). A new spot gets a set too, never one photo.
 - **The top is the Ninja Menu in pictures:** one slide for each of its eight areas, the menu's own gold icons are the dots, "Pick yours" opens that area
   (`data-area` in js/ninja-menu.js). On a phone the photo, both prices, the date and Book now fit on the first screen: keep it so (tests/ninja-home-book.mjs checks it).
 - **The split kick film** plays first, then shows students under "Your turn.", which opens Kicks in the menu. The films stay untouched. **The wall flip film moved down** to "Been there, done
@@ -544,3 +544,14 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   twice, alt text on each. Its PLACE list names where each photo was taken: a new photo goes in there. By eye: no kids, no Rick leading fitness, no place, price or date in a picture,
   no price or number of beds beside the dorm, and no trip to another island beside "Explore", because the camp does not sell one.
 - The class names start with `s-` on purpose: `.now` belongs to the home page's wheel.
+
+## 1 Jan 2027: the phone comes first, and a page never travels without its styles
+
+- Rick, with a picture of the page in pieces on his phone: "most people look at the page on mobile so it should be mobile first ... Is a complete mess right now". Every change to the page
+  is looked at on a phone first (375 wide, Safari's engine), then on a computer.
+- **What had happened:** the site's `sw.js` kept copies on phones. When the style file failed to load once, it handed over the copy from before the slides, beside the new page: photos at
+  full size, spilling 961 px off the screen. Any visitor from before 30 December could get it.
+- **What holds now:** the camp's styles live inside `index.html`. The home page's own scripts carry `?v=<their content>`: after any edit of `js/ask-home.js`, `ninja-menu.js`,
+  `ninja-course.js` or `seen.js` run `python3 tests/stamp.py`. `sw.js` throws its copies away and removes itself: keep that file at its address, and never give the site a new one.
+- **The test:** `node tests/phone-parts.mjs` (10 s). It opens the site as it was before the slides, comes back to today's page with each file failing, and looks for anything wider than the screen
+  at 320, 375 and 430. Run it with the others before every push of the home page.

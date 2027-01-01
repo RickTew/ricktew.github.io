@@ -336,6 +336,9 @@ web components. Anyone who codes against that list will write against nothing.
 
 - `css/site.css` + `js/site.js` style the old Google Sites pages and
   `/hininja/`. Light only. Oswald + Open Sans.
+- **Mobile first (Rick, 1 Jan 2027: "most people look at the page on mobile").** Look at every change on a phone width before a computer.
+  The home page keeps its styles inside `index.html`, and after an edit of a script it loads: `python3 tests/stamp.py`, then
+  `node tests/phone-parts.mjs`. No service worker, ever again (`sw.js` only removes the old one). Why: the last block of claude/hininja.md.
 - The front page and `/aininja/` each carry their own `<style>` block inline,
   no shared stylesheet. Archivo + Nunito, from Google Fonts.
 - Shared palette across the front page and `/aininja/`, matched variable for
