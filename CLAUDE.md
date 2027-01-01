@@ -383,6 +383,9 @@ RickTew/
 │                   # "Who is Rick Tew" designs deleted 9 Oct; The Map IS
 │                   # /about/; its universe graph is /about/#universe since
 │                   # 10 Oct and the parked copy was deleted that day.)
+├── sign/           # private signing pages: noindex, NOT in the sitemap, linked from
+│                   # nowhere. sign/camp/ is made by the Digital Dojo's builder and
+│                   # carries a fingerprint of its own script: never edit it here.
 ├── supabase/       # the contact endpoint's source. NOT a page. Excluded
 │                   # from the Pages build by _config.yml.
 ├── _config.yml     # exists only to keep supabase/ off the live site
