@@ -484,6 +484,9 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **This chat leads the camp page and its prices (Rick, 30 Dec 2026, in the Digital Dojo chat):** "okay I am gettig price questions from 4 chats so one ricktew should be
   managing the ninja camp page and everyone else should match them". The checkout, martialartcamp.com and TEWBEDO follow this page and bring camp price questions here,
   not to Rick. Collect them and ask Rick once.
+- **Keep `assets/icons/icon-512-maskable.png` at that address (1 Jan 2027):** the camp's payment pages, in dollars and in baht, load the RT logo from
+  https://ricktew.com/assets/icons/icon-512-maskable.png (Rick's click in the Digital Dojo, "Yes, RT logo on both"). Without it the payment page opens with no logo. Before it
+  moves, or its picture changes, tell the Digital Dojo chat.
 - **The early price (Rick's click, 29 Dec 2026, "10% off until 31 January"; his click of 30 Dec turned it on in the checkout):** 10% off a stay from a week to 3 months,
   both ways, extra days included, rounded down to whole dollars. Never a single day, Instructor or Mastery. The part that holds the spot ($222, $555) stays the same.
   The HTML keeps the list prices; `showEarly()` in js/ninja-menu.js strikes them through and puts the early ones beside them on every `data-early`, and shows the
