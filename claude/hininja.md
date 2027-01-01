@@ -526,7 +526,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - Rick: "improve the visuals so it doesn ever just show one photo but slides and the page needs to be more exciting etc." Every photo spot on ricktew.com/ninja is a set
   of 4 to 8 now (`.sl` in index.html, its styles there too, js/ninja-course.js; pictures in `ninja/img/s/`). A new spot gets a set too, never one photo.
 - **The top is the Ninja Menu in pictures:** one slide for each of its eight areas, the menu's own gold icons are the dots, "Pick yours" opens that area
-  (`data-area` in js/ninja-menu.js). On a phone the photo, both prices, the date and Book now fit on the first screen: keep it so (tests/ninja-home-book.mjs checks it).
+  (`data-area` in js/ninja-menu.js). (Changed by Rick on 1 Jan 2027: see the last block.)
 - **The split kick film** plays first, then shows students under "Your turn.", which opens Kicks in the menu. The films stay untouched. **The wall flip film moved down** to "Been there, done
   that." on Rick's click, 30 Dec: all three readers called it the weakest picture where it stood. Its old spot is "Start with a roll.", students only, opening Rolls.
 - **The beach (Stances) and Mexico (Falls) photos stay at the top**, Rick's click, 30 Dec: they show what people learn, not where. Never name a place on them.
@@ -555,3 +555,14 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   `ninja-course.js` or `seen.js` run `python3 tests/stamp.py`. `sw.js` throws its copies away and removes itself: keep that file at its address, and never give the site a new one.
 - **The test:** `node tests/phone-parts.mjs` (10 s). It opens the site as it was before the slides, comes back to today's page with each file failing, and looks for anything wider than the screen
   at 320, 375 and 430. Run it with the others before every push of the home page.
+
+## 1 Jan 2027, afternoon: the Ninja Menu first, and no work for the visitor
+
+- Rick, after he looked on his phone: "very hard to understand as the ninja menu concept is not straight forward like we designed it and it uses odd impages that are not so exciting. People do
+  not want to scroll through images and so you are giving them WORK, they should auto swap to show the variety, studensst from all ages and backgrounds." Then his click: **"The Ninja Menu"**.
+- **The order on a phone:** the name, one strip of photos with "Beginners welcome.", the real menu (the eight gold icons, the five empty boxes right under them, then the quick picks), then both
+  prices, the early price, the date and Book now. On a computer the menu is left, the photos and the prices right. The gold icons appear once: they ARE the menu, never again dots under a photo.
+- **Every photo set on the page swaps by itself** (2.6 seconds a photo): no arrows, no dots, a swipe moves one photo and the set goes on. Only the small pause button holds it; that one stays, for
+  people who need a page to hold still. People who switched motion off get the same photos without the blade. This replaces the arrows, dots and "stops for good" of 30 December.
+- **The eight photos at the top** (`ninja/img/s/t1-` to `t8-`): a beach class, women and men, younger and older, many backgrounds. The recipe is crop.py in Kingston's
+  Studio/RickTew/takes/ninja-camp-strip-2027-01-01/; four small originals were made sharp there. The photos they replaced stay in `ninja/img/s/`.

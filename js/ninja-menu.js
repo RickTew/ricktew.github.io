@@ -364,7 +364,7 @@
     var h=el("div","stay-l","Your Ninja Week");
     t.appendChild(h);
     t.appendChild(row);
-    if(plan.picks.length) t.appendChild(el("p","tray-n",left+" more to go."));
+    t.appendChild(el("p","tray-n",plan.picks.length?left+" more to go.":"Rick combines everyone's picks, so you also learn what the others chose."));
     return t;
   }
   function ready(){ return plan.picks.length>=WEEK_MIN || plan.picks.some(isQuick); }
@@ -387,7 +387,7 @@
       /* two sentences at most in this box (Rick, 27 Oct 2026: "Max of two sentences on the right"); the
          workshop line is the hero's, beside it; "Pick 5 Tactics" and the kicker are his, 27 Oct ("it is not a quiz") */
       /* "tactics" explained once (Rick's click "Explain it once", 29 Oct 2026: 8 of 11 readers asked "you mean techniques?") */
-      root.appendChild(el("p","mc-p","Pick 5 tactics: the techniques you want to learn. Rick combines everyone's picks, so you also learn what the others chose."));
+      root.appendChild(el("p","mc-p","Pick 5 tactics: the techniques you want to learn. Press one to start."));
       /* no video here: Vid's explainer of how to pick was dropped (Rick's click, 27 Oct 2026, "Drop the video",
          after the menu got its icons and quick picks); its cuts stay on the Extreme Pro */
       var tiles=el("div","tiles");
@@ -405,7 +405,10 @@
         tiles.appendChild(b);
       });
       root.appendChild(tiles);
-      var ql=el("div","qp-l","Popular quick picks · a full week each"); ql.id="qpL";
+      /* the five boxes sit right under the icons, so "pick 5" shows what it means (Rick, 1 Jan 2027: "the ninja menu concept is not straight forward like we designed it") */
+      var filling=!ready() && !livesIn(); /* live-in can book without picks */
+      if(filling) root.appendChild(weekProgress());
+      var ql=el("div","qp-l",filling?"Or a popular quick pick · a full week each":"Popular quick picks · a full week each"); ql.id="qpL";
       root.appendChild(ql);
       var qs=el("div","qps"); qs.setAttribute("role","group"); qs.setAttribute("aria-labelledby","qpL");
       QUICK.forEach(function(n,i){
@@ -424,8 +427,7 @@
         qs.appendChild(b);
       });
       root.appendChild(qs);
-      if(!ready() && !livesIn()) root.appendChild(weekProgress()); /* live-in can book without picks */
-      else {
+      if(!filling){
         root.appendChild(tray());
         root.appendChild(bookBtn("btn btn-red mc-go"));
       }
