@@ -490,8 +490,10 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   `.nc-early` lines. It all stops by itself at 2027-02-01T10:00:00Z, the checkout's own moment; after that, take the sentence out of llms.txt by hand.
 - **A student at their own place still gets the breakfast vouchers (his click in the martialartcamp.com chat, 30 Dec 2026, "Yes, all live-in"):** "If you move out, only the
   bed stops: the breakfast vouchers go on, and the price stays the same."
-- The films of Rick are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof. Five are on the page: the split
-  kick (#nc-kick), the wall flip (#nc-flip), the canyon jump and two splits (#nc-been); his GO for the last four, 29 Dec: "GO, publish them". The beach back
+- The films of Rick are the Digital Dojo's and stay untouched (no sharpening, no color): untouched is what makes them proof. Six are on the page: the split
+  kick (#nc-kick), and in #nc-been the canyon jump, two splits, the flying side kick and the wall flip; his GO for four of them, 29 Dec: "GO, publish them".
+  The flying side kick went up on his click of 1 Jan 2027, "Yes, add it", with no words beside it. It opens on the run-up, so it carries its LAST picture as its
+  `<img>`: that is what shows before it plays, after it, and when motion or scripts are off. A new film that does not open on its best picture gets one too. The beach back
   flip is Junior, never Rick: never use it. Before any film names Rick, he says it is him.
 - The form's mail is subject "course" in ricktew-contact: "Ninja Course Request: <name>", to hi@, Auto-Submitted, X-Ninja-Course. Buy links carry
   src=ricktew-ninja[-source]; ad clicks keep gns-gads-<campaign>-<g|b|w><click id>.
