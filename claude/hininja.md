@@ -568,6 +568,9 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **The eight photos at the top** (`ninja/img/s/t1-` to `t8-`): a beach class, women and men, younger and older, many backgrounds. The recipe is crop.py in Kingston's
   Studio/RickTew/takes/ninja-camp-strip-2027-01-01/; four small originals were made sharp there. The photos they replaced stay in `ninja/img/s/`.
 
+- **Back from the checkout** (Rick's click in the martialartcamp chat, 1 Jan 2027, "Yes, fix it there too"): a phone shows the page just as it was left, with the Book buttons off. `js/ninja-menu.js` draws the booking step again on
+  `pageshow`, so they work and what was typed is still there. Keep that line when the menu changes; martialartcamp's `tests/course/sim.mjs` (PART=back) tests it.
+
 ## 1 Jan 2027: the thank-you page holds the camp's details
 
 - Rick, in the Digital Dojo's chat: "just let people register on the page and get a pdf or html page for details and they pay like a normal person does", then his clicks there, "Yes, put both live"

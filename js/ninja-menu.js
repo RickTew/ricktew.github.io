@@ -699,5 +699,8 @@
     });
     [].forEach.call(document.querySelectorAll("#p-ninja-course .nc-early"),function(e){ e.hidden=false; });
   })();
+  /* Back from the checkout: a phone shows this page just as it was left, with the Book buttons off and "Taking you to the checkout..." on them. Drawn
+     again, they work, and what was typed is still there (martialartcamp's sim test, 1 Jan 2027) */
+  window.addEventListener("pageshow",function(e){ if(e.persisted && step==="book") render(false); });
   render(false);
 })();
