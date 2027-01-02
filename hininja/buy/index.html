@@ -24,7 +24,9 @@
      Since 28 Dec 2026 ?p=3: the 2027 list, the only one a course item (HIN-) still sells on, and ?bed=1, 2, 4, 8 or 12:
      the weeks of a bed added to the stay.
      Since 30 Dec 2026 ?p=4: the live-in list (Rick's clicks "Pay right on the page" and "Yes, turn it on"), one stay of 1 to 4 days, 1 or
-     2 weeks or 1 to 3 months, ?pay only from 2 weeks up, ?sleep=dorm, own or later, and never a bed: with live-in it is free. -->
+     2 weeks or 1 to 3 months, ?pay only from 2 weeks up, ?sleep=dorm, own or later, and never a bed: with live-in it is free.
+     Since 2 Jan 2027 ?arrive=YYYY-MM-DD: the date typed in the form, so the payment page starts with it filled in. It changes nothing that is sold,
+     so a broken one is left out and the sale goes on. -->
 <style>
 body{margin:0;background:#fff;color:#101418;font:600 17px/1.6 "Nunito","Helvetica Neue",Arial,sans-serif}
 main{max-width:560px;margin:18vh auto 0;padding:0 24px;text-align:center}
@@ -40,7 +42,7 @@ a{color:#175a94;font-weight:800}
 (function(){
   var FN="https://qegfhbseccinnxnzfhxw.supabase.co/functions/v1/ricktew-shop/buy";
   var q; try{ q=new URLSearchParams(location.search); }catch(e){ q=null; }
-  var sku=(q&&q.get("sku"))||"", src=(q&&q.get("src"))||"", weeks=(q&&q.get("weeks"))||"", pay=(q&&q.get("pay"))||"", days=(q&&q.get("days"))||"", months=(q&&q.get("months"))||"", pl=(q&&q.get("p"))||"", bed=(q&&q.get("bed"))||"", sleep=(q&&q.get("sleep"))||"";
+  var sku=(q&&q.get("sku"))||"", src=(q&&q.get("src"))||"", weeks=(q&&q.get("weeks"))||"", pay=(q&&q.get("pay"))||"", days=(q&&q.get("days"))||"", months=(q&&q.get("months"))||"", pl=(q&&q.get("p"))||"", bed=(q&&q.get("bed"))||"", sleep=(q&&q.get("sleep"))||"", when=q?q.getAll("arrive"):[];
   /* 16 Nov 2026, Rick: "I will not be offering the Rick Tew training as before ... I will only be doing PRIVATE group
      training of two or more people." The old stays (a day to Mastery) no longer sell here: the course's HIN- items stop
      at this page and point to the new offer. Other items pass through as before.
@@ -67,7 +69,7 @@ a{color:#175a94;font-weight:800}
     document.getElementById("msg").innerHTML='That link is missing its product. <a href="/ninja/">Back to the Martial Art Ninja Course</a>.';
     return;
   }
-  location.replace(FN+"?sku="+encodeURIComponent(sku)+(/^[A-Za-z0-9_-]{1,200}$/.test(src)?"&src="+encodeURIComponent(src):"")+(/^[1-8]$/.test(weeks)?"&weeks="+weeks:"")+(/^[1-4]$/.test(days)?"&days="+days:"")+(/^[1-3]$/.test(months)?"&months="+months:"")+(/^[23]$/.test(pl)||(pl==="4"&&/^HIN-/.test(sku))?"&p="+pl:"")+(/^(1|2|4|8|12)$/.test(bed)?"&bed="+bed:"")+(/^(deposit|full)$/.test(pay)?"&pay="+pay:"")+(pl==="4"&&/^(dorm|own|later)$/.test(sleep)?"&sleep="+sleep:"")+"&cur=thb"); /* every Buy pays Rick Tew Co., 21 Oct 2026: see /assets/th.js */
+  location.replace(FN+"?sku="+encodeURIComponent(sku)+(/^[A-Za-z0-9_-]{1,200}$/.test(src)?"&src="+encodeURIComponent(src):"")+(/^[1-8]$/.test(weeks)?"&weeks="+weeks:"")+(/^[1-4]$/.test(days)?"&days="+days:"")+(/^[1-3]$/.test(months)?"&months="+months:"")+(/^[23]$/.test(pl)||(pl==="4"&&/^HIN-/.test(sku))?"&p="+pl:"")+(/^(1|2|4|8|12)$/.test(bed)?"&bed="+bed:"")+(/^(deposit|full)$/.test(pay)?"&pay="+pay:"")+(pl==="4"&&/^(dorm|own|later)$/.test(sleep)?"&sleep="+sleep:"")+(/^HIN-/.test(sku)&&when.length===1&&/^20\d\d-[01]\d-[0-3]\d$/.test(when[0])?"&arrive="+when[0]:"")+"&cur=thb"); /* every Buy pays Rick Tew Co., 21 Oct 2026: see /assets/th.js */
 })();
 </script>
 </body>

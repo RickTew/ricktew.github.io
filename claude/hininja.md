@@ -592,4 +592,5 @@ SPIRIT in white; vector on Kingston, Studio/RickTew/takes/rtms-logo/2027-01-02/)
 - **The Ninja Menu** (`js/ninja-menu.js`, the same changes as martialartcamp.com's `menu.js`): a quick pick no longer wipes a visitor's own picks without a word, they wait and come back with a longer stay or when the quick
   pick is taken out; the buttons under "Stay longer?" are the ones the words name; coming from a price with no full week yet, the menu says the stay, the price and what is still to do; one day says why it asks for 5.
 - **The chat** answers three more: other people picking different things, bringing a school, one class first. Two people? One booking is for one person.
+- **The arrival date is asked once:** the menu sends `&arrive=YYYY-MM-DD`, `/hininja/buy/` passes it on for course items, and the payment page starts with it filled in (the Digital Dojo, live the same day). A broken date is left out and the sale goes on.
 - **Test:** `SITE=ricktew BASE=http://127.0.0.1:8795 node ~/Dev/MartialArtCamp/tests/course/readers.mjs` (about 15 s, with tests/serve.py 8795 running). Run it after any change to the menu, the prices at the top or the class times.

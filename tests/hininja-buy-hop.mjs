@@ -37,6 +37,11 @@ const cases = [
   ...['', 'weeks=1&days=1', 'weeks=2&months=1', 'weeks=3', 'weeks=8', 'days=5', 'months=4', 'weeks=2&bed=2', 'weeks=1&bed=1', 'weeks=1&pay=deposit', 'days=2&pay=full',
     'weeks=2&pay=half', 'weeks=2&sleep=hotel', 'weeks=2&sleep=', 'weeks=2&sleep=dorm&sleep=own', 'weeks=2&p=3', 'weeks=1&weeks=2'].map((x) => [`?${G}&p=4&${x}`, 'STOP']),
   [`?${G}&p=3&weeks=2&sleep=dorm`, 'STOP'],   // training only has no sleeping answer
+  // the arrival date rides on (2 Jan 2027); a broken one is left out and never stops a sale, and it never goes along with another product
+  [`?${G}&src=ninja&weeks=1&p=3&arrive=2027-04-05`, `?${G}&src=ninja&weeks=1&p=3&arrive=2027-04-05${T}`],
+  [`?${G}&months=1&p=4&sleep=own&pay=full&arrive=2027-12-31`, `?${G}&months=1&p=4&pay=full&sleep=own&arrive=2027-12-31${T}`],
+  ...['', '5 April', '2027-4-5', '2027-13-45x', '1999-04-05', '2027-04-05%26pay=full', '2027-04-05&arrive=2027-04-06'].map((d) => [`?${G}&p=3&weeks=1&arrive=${d}`, `?${G}&weeks=1&p=3${T}`]),
+  ['?sku=AIN-MAMAMIA&arrive=2027-04-05', `?sku=AIN-MAMAMIA${T}`],
   ['?sku=AIN-MAMAMIA&p=4', `?sku=AIN-MAMAMIA${T}`],
   // everything else as before
   ['?sku=AIN-MAMAMIA&src=x', `?sku=AIN-MAMAMIA&src=x${T}`], ['?sku=AIN-MAMAMIA&p=2', `?sku=AIN-MAMAMIA&p=2${T}`],

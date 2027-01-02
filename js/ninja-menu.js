@@ -216,7 +216,7 @@
   function checkoutUrl(pay){
     /* a partner's or a post's ?src= rides on the order too (ricktew-plan-nerdhostel) */
     var src=AD&&AD.click ? "gns-gads-"+AD.campaign+"-"+AD.letter+AD.click : "ricktew-ninja"+(SRC!=="direct"?"-"+SRC:"");
-    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+(livesIn()?"&p=4&sleep="+draft.sleep:"&p=3")+(pay==="deposit"||pay==="full"?"&pay="+pay:"");
+    return "/hininja/buy/?sku=HIN-GNS-2W&src="+encodeURIComponent(src)+stayParam()+(livesIn()?"&p=4&sleep="+draft.sleep:"&p=3")+(pay==="deposit"||pay==="full"?"&pay="+pay:"")+(/^20\d\d-\d\d-\d\d$/.test(draft.arrive)?"&arrive="+draft.arrive:""); /* the payment page's own arrival box starts filled in (Rick, 2 Jan 2027: asked once; the Digital Dojo reads it) */
   }
 
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
@@ -618,7 +618,7 @@
     var back=!livesIn()?"Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."
       :total()<=LIVE_KEPT?"All sales are final."
       :"Not for you after your first class? We keep "+money(twoWays?LIVE_DEPOSIT:LIVE_KEPT)+", and the rest goes back to you. After that, all sales are final.";
-    f.appendChild(el("p","mc-small","Your plan goes to Rick. Then comes the secure checkout, which asks for your arrival date once more. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. Or pay in full now. ":"A day or a week is paid in full. ")+cancelled+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
+    f.appendChild(el("p","mc-small","Your plan goes to Rick. Then comes the secure checkout, with your arrival date already filled in. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. Or pay in full now. ":"A day or a week is paid in full. ")+cancelled+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
     var askA=btn("mc-ask","A question about your plan? Ask the ninja",function(){ if(window.rtAskOpen) window.rtAskOpen(); });
     f.appendChild(askA);
     f.addEventListener("submit",function(e){
