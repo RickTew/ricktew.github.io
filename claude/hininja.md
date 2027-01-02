@@ -582,5 +582,5 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 
 **2 Jan 2027, certificates and the logo.** Rick: "We do not sell certification to teach etc but we provide certifications in our training to prove they
 achieved that level and so we would be okay with them sharing up to that level". So a certificate proves the level a student reached, never a license to
-teach. The round Rick Tew's Martial Science logo on the home page is the new sharp one, his click: `assets/images/w/rtms-logo-2027.webp` (MIND, BODY and
+teach. The round Rick Tew's Martial Science logo on the home page and on /rtms/ is the new sharp one, his clicks: `assets/images/w/rtms-logo-2027.webp` (MIND, BODY and
 SPIRIT in white; vector on Kingston, Studio/RickTew/takes/rtms-logo/2027-01-02/). Use it wherever that logo is needed.
