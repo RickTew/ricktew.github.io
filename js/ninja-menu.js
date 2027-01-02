@@ -224,7 +224,7 @@
   function has(id){ return plan.picks.indexOf(id)>=0; }
   function toggle(id){
     var i=plan.picks.indexOf(id);
-    if(i>=0) plan.picks.splice(i,1);
+    if(i>=0){ plan.picks.splice(i,1); if(isQuick(id) && spare.length) fit(); } /* a quick pick taken out makes room again for the picks it pushed aside */
     else if(room(isQuick(id))) plan.picks.push(id);
     keep();
   }
@@ -238,7 +238,7 @@
   var BELTS=["","Yellow belt","Orange belt","Green belt","Blue belt","Red belt"];
   function levelText(it){ return it.level ? BELTS[it.level] : ""; }
 
-  var step="menu", openCat=null;
+  var step="menu", openCat=null, chose=false; /* chose: they came from a price, so the menu says what is still to do (a reader nearly left, 2 Jan 2027) */
   var draft={name:"", email:"", friend:"", cls:"", arrive:"", sleep:""}; /* what was typed in the form survives a re-render (a week added on the form step) */
   function go(s,focus){ step=s; render(focus!==false); }
 
@@ -364,7 +364,7 @@
     var h=el("div","stay-l","Your Ninja Week");
     t.appendChild(h);
     t.appendChild(row);
-    t.appendChild(el("p","tray-n",plan.picks.length?left+" more to go.":"Rick combines everyone's picks, so you also learn what the others chose."));
+    t.appendChild(el("p","tray-n",plan.picks.length?left+" more to go."+(stay().day?" Even for "+(stay().day>1?"a few days":"one day")+", pick 5: Rick fits in as many as he can.":""):"Rick fits in as many of your picks as the week allows, and you also learn what the others chose."));
     return t;
   }
   function ready(){ return plan.picks.length>=WEEK_MIN || plan.picks.some(isQuick); }
@@ -387,7 +387,7 @@
       /* two sentences at most in this box (Rick, 27 Oct 2026: "Max of two sentences on the right"); the
          workshop line is the hero's, beside it; "Pick 5 Tactics" and the kicker are his, 27 Oct ("it is not a quiz") */
       /* "tactics" explained once (Rick's click "Explain it once", 29 Oct 2026: 8 of 11 readers asked "you mean techniques?") */
-      root.appendChild(el("p","mc-p","Pick 5 tactics: the techniques you want to learn. Press one to start."));
+      root.appendChild(el("p","mc-p",chose&&!ready()&&!livesIn()?"You chose "+stay().name+", "+money(total())+". First pick 5 tactics, the techniques you want to learn, or one quick pick. Then you book.":"Pick 5 tactics: the techniques you want to learn. Press one to start."));
       /* no video here: Vid's explainer of how to pick was dropped (Rick's click, 27 Oct 2026, "Drop the video",
          after the menu got its icons and quick picks); its cuts stay on the Extreme Pro */
       var tiles=el("div","tiles");
@@ -414,7 +414,8 @@
       QUICK.forEach(function(n,i){
         var id="q"+i, on=has(id);
         var b=btn("qp",null,function(){
-          var wasReady=ready(); if(!on && !room(true) && swap()) plan.picks=[]; toggle(id);
+          var wasReady=ready(); if(!on && !room(true) && swap()){ spare=plan.picks.concat(spare); plan.picks=[]; } /* they wait, and the plan says so (three readers, 2 Jan 2027: gone without a word) */
+          toggle(id);
           if(!on && !wasReady && ready()){ go("ready"); return; }
           render(false);
           var again=root.querySelectorAll(".qp")[i]; if(again) again.focus();
@@ -483,7 +484,7 @@
       /* short ticks, not sentences (Rick's pick "Short ticks", 27 Oct 2026); the times, who teaches
          and the dates are on the page below, in When and How */
       ["A workshop, built from everyone's picks",
-       livesIn()?"Both 2-hour classes, morning and evening":"One 2-hour class a day: pick morning or evening",
+       livesIn()?"Both 2-hour classes, 8 to 10am and 8 to 10pm":"One 2-hour class a day: 8 to 10am, or 8 to 10pm",
        "The WinJitsu app",
        livesIn()?"A breakfast voucher each class day, a T-shirt, and a free dorm bed if you need one":"You sleep at your own place",
        "Arrive any day from 2 April 2027"].forEach(function(t){ get.appendChild(el("li",null,t)); });
@@ -500,14 +501,15 @@
       hd=head("Your plan","Save your plan and book");
       root.appendChild(hd.frag);
       root.appendChild(tray(true));
-      /* one step up from each stay, and the belt program; nothing past the belt or the 3 months */
+      /* one step up from each stay; nothing past the belt or the 3 months */
       var k=stay().key, set=function(n){ return function(){ plan.stay=n; fit(); keep(); render(false); }; };
       var $k=function(n){ return money(cost(find(n))); }, DAYTXT=early()?"Add a day":"Add a day for "+money(DAY);
+      var ORDAY=livesIn()?"":" Or add a day.";
       var DAYUP="Stay longer? Add a day for "+$k("d1")+", or make it a week for "+$k("1")+".";
       var UP={d1:[DAYUP,"d2","2 days in all, "+$k("d2")], d2:[DAYUP,"d3","3 days in all, "+$k("d3")], d3:[DAYUP,"d4","4 days in all, "+$k("d4")],
-        d4:["Stay longer? A week is 7 days with 5 classes, "+$k("1")+"."],
-        "1":["Stay longer? Make it 2 weeks for "+$k("2")+", or a month for "+$k("m1")+".","2","2 weeks in all, "+$k("2")],
-        "2":["Stay longer? Make it a month for "+$k("m1")+", or 2 months in the belt program for "+$k("m2")+".","m1","1 month, "+$k("m1")],
+        d4:["Stay longer? A week is 7 days with "+(livesIn()?10:5)+" classes, "+$k("1")+"."],
+        "1":["Stay longer? Make it 2 weeks for "+$k("2")+", or a month for "+$k("m1")+"."+ORDAY,"2","2 weeks in all, "+$k("2")],
+        "2":["Stay longer? Make it a month for "+$k("m1")+", or 2 months in the belt program for "+$k("m2")+"."+ORDAY,"m1","1 month, "+$k("m1")],
         m1:["Stay longer? 2 months in the belt program is "+$k("m2")+"."]}[k];
       /* a week or two plus days: one more day while there is room, else the next stay up */
       var o0=stay(), nx=o0.extra && o0.extra<maxExtra(o0.base) ? find("w"+o0.base+"d"+(o0.extra+1)) : null;
@@ -518,8 +520,10 @@
         up.appendChild(el("p",null,UP[0]));
         if(UP[1]) up.appendChild(btn("btn btn-quiet",UP[2],set(UP[1])));
         if(stay().day) up.appendChild(btn("btn btn-quiet","1 week, "+$k("1"),set("1")));
+        /* the buttons are the ones the words name (a reader, 2 Jan 2027: the text said a month, the button 2 months) */
+        if(k==="1") up.appendChild(btn("btn btn-quiet","1 month, "+$k("m1"),set("m1")));
+        if(k==="2"||k==="m1") up.appendChild(btn("btn btn-quiet","2 months, the belt program, "+$k("m2"),set("m2")));
         if((k==="1"||k==="2") && !livesIn()) up.appendChild(btn("btn btn-quiet",early()?find("w"+k+"d1").name+", "+$k("w"+k+"d1"):"Add a day, $66",set("w"+k+"d1")));
-        up.appendChild(btn("btn btn-quiet","2 months, the belt program, "+$k("m2"),set("m2")));
         root.appendChild(up);
       }
       root.appendChild(bookForm());
@@ -598,7 +602,7 @@
     }
     /* live-in has both classes, so it asks where they sleep; the answer rides to the checkout and in the plan mail */
     if(livesIn()) choice("Where will you sleep?",[["later","I will decide later"],["dorm","A free dorm bed"],["own","My own place"]],"sleep","data-sleep");
-    else choice("Which class?",[["morning","Morning"],["evening","Evening"],["unsure","Not sure yet"]],"cls","data-class");
+    else choice("Which class?",[["morning","Morning, 8 to 10am"],["evening","Evening, 8 to 10pm"],["unsure","Not sure yet"]],"cls","data-class");
     /* a stay with no pay-now price (a day, the 1 week) has one button, paid in full: no ?pay rides to the checkout */
     var twoWays=!!stay().two, payWith=twoWays?"deposit":"";
     var pays=el("div","mc-pay");
@@ -614,7 +618,7 @@
     var back=!livesIn()?"Not for you after your first class? You get your money back, minus $66 for that class. After that, all sales are final."
       :total()<=LIVE_KEPT?"All sales are final."
       :"Not for you after your first class? We keep "+money(twoWays?LIVE_DEPOSIT:LIVE_KEPT)+", and the rest goes back to you. After that, all sales are final.";
-    f.appendChild(el("p","mc-small","Your plan goes to Rick, then the secure checkout, where you add your arrival date. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. Or pay in full now. ":"A day or a week is paid in full. ")+cancelled+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
+    f.appendChild(el("p","mc-small","Your plan goes to Rick. Then comes the secure checkout, which asks for your arrival date once more. "+(twoWays?money(deposit())+" holds your spot. It is part of the price: the rest, "+money(total()-deposit())+", is due 2 weeks before you arrive. Or pay in full now. ":"A day or a week is paid in full. ")+cancelled+"Ill, or your flights change? Your dates can move, within a year of buying. "+back));
     var askA=btn("mc-ask","A question about your plan? Ask the ninja",function(){ if(window.rtAskOpen) window.rtAskOpen(); });
     f.appendChild(askA);
     f.addEventListener("submit",function(e){
@@ -655,7 +659,7 @@
       var w=a.getAttribute("data-way"); if(w || a.getAttribute("data-stay")!=="keep") setWay(w||"train");
       /* live-in books without picks; data-step="ready" shows first what they get and how long they can stay */
       plan.stay=k; if(livesIn() && stay().extra) plan.stay=stay().base;
-      fit(); keep(); step=livesIn()?(a.getAttribute("data-step")||"book"):(stay().belt||ready())?"book":"menu"; render(false);
+      fit(); keep(); step=livesIn()?(a.getAttribute("data-step")||"book"):(stay().belt||ready())?"book":"menu"; chose=step==="menu"; render(false);
       setTimeout(function(){ var h=root.querySelector(".mc-h"); if(h) h.focus({preventScroll:true}); },400);
     });
   });

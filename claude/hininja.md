@@ -511,7 +511,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   a plan once there is one, "Longer" says $899 for the second and third month while the early price is on, and the chat answers a day and its class
   times, where the course is, the dorm, booking for somebody else, getting hurt, and cancelling before arrival. Its prices say today's price first.
 - The payment page opens in the buyer's own money (euros or dollars when read on 30 Dec), so the page needs no word about baht. A stand-in payment page in a test must show dollars.
-- Still as he ruled it: no class hours, no place closer than Koh Samui.
+- Still as he ruled it: no place closer than Koh Samui. (The class hours are shown since 2 Jan 2027, see the end.)
 - **His four clicks the same day:** (1) cancelled before arrival, "All but the hold": we keep the part that holds a spot ($222 training only, $555 live-in) and
   anything more goes back; for a day or a week we keep $66 or $177, never more than was paid. Same words on the page, in the form, the chat, the Terms and llms.txt.
   (2) NerdHostel's dorm photo under "Where you stay and train" (`ninja/img/dorm-room.webp`), no price and no number of beds beside it. (3) "Bring travel insurance
@@ -536,7 +536,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
   third slide at the top and first among the students: a reader felt "small" when the first students were all men.
 - **Three made-up customers read it the same evening** (phone, computer, phone; exciting 6, 6 and 7 of 10; all three reached the payment page). Fixed from their lists: "Beginners welcome" back on
   the first phone screen, the words "a shared men's or women's dorm" open the dorm photos, a Self-defense photo with faces, a line in the booking form for somebody who books for another
-  person, and chat answers on meals, the belt program, other women and the evening class. Left alone because Rick ruled on them: no class hours, no number of beds.
+  person, and chat answers on meals, the belt program, other women and the evening class. Left alone because Rick ruled on them: no class hours (shown since 2 Jan 2027, see the end), no number of beds.
 - **Rick's rule for this course's photos: tight crops, and no pads, mitts or kick shields** ("it makes it look like we focus on boxing or kickboxing"). It stood only in the martialartcamp.com notes
   until 30 Dec; the photos were recut for it the same evening. Crop out punching bags and stacks of pads behind people too. Mats and the exercise ball are fine.
   The woman kicking the canvas target on the wall (p2) stays, Rick's click, 30 Dec: it reads as a dojo, not a boxing gym.
@@ -576,7 +576,7 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - Rick, in the Digital Dojo's chat: "just let people register on the page and get a pdf or html page for details and they pay like a normal person does", then his clicks there, "Yes, put both live"
   and "Times now, place later". So `/hininja/thanks/`, where the checkout sends every camp buyer and the booking mail links, now says when, the class times (8 to 10am, 8 to 10pm), what each way gets,
   what to bring, visa, 16 or 17, the rest of the price and new dates, with a button that prints it or saves it as a PDF (one sheet). The address stays. It is the same for everybody.
-- **The class times stand there and in the mail only.** The camp page and the chat keep "The exact times come with your booking". The exact place comes by email before arrival.
+- **The class times** stood there and in the mail only until 2 Jan 2027; now the camp page and the chat say them too (below). The exact place comes by email before arrival.
 - `node tests/ninja-thanks.mjs` checks that its facts are the camp page's own: change a fact on one, change it on the other.
 - **Signing online is parked** (Rick, the same day, through the Digital Dojo), so `/sign/camp/` was taken down. It opened nothing any more; the Digital Dojo's builder can make it again.
 
@@ -584,3 +584,12 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 achieved that level and so we would be okay with them sharing up to that level". So a certificate proves the level a student reached, never a license to
 teach. The round Rick Tew's Martial Science logo on the home page and on /rtms/ is the new sharp one, his clicks: `assets/images/w/rtms-logo-2027.webp` (MIND, BODY and
 SPIRIT in white; vector on Kingston, Studio/RickTew/takes/rtms-logo/2027-01-02/). Use it wherever that logo is needed.
+
+## 2 Jan 2027: what six made-up visitors ran into (Rick's clicks in the martialartcamp chat)
+
+- **Class times are shown** ("Yes, show them"): morning 8 to 10am, evening 8 to 10pm, on the camp page, in the booking form and in the chat. The exact place still comes with the booking.
+- **The picks** ("As many as fit"): "Rick fits in as many of your picks as the week allows, and you also learn what the others chose." Never a promise of all 5.
+- **The Ninja Menu** (`js/ninja-menu.js`, the same changes as martialartcamp.com's `menu.js`): a quick pick no longer wipes a visitor's own picks without a word, they wait and come back with a longer stay or when the quick
+  pick is taken out; the buttons under "Stay longer?" are the ones the words name; coming from a price with no full week yet, the menu says the stay, the price and what is still to do; one day says why it asks for 5.
+- **The chat** answers three more: other people picking different things, bringing a school, one class first. Two people? One booking is for one person.
+- **Test:** `SITE=ricktew BASE=http://127.0.0.1:8795 node ~/Dev/MartialArtCamp/tests/course/readers.mjs` (about 15 s, with tests/serve.py 8795 running). Run it after any change to the menu, the prices at the top or the class times.
