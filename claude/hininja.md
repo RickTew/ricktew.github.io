@@ -172,8 +172,8 @@ instruction files). CLAUDE.md keeps the short rules and points here. Add new rul
     files `gallery/p<number>.webp` keep his Canva gallery number. The originals were NOT on the Extreme Pro (only
     134 and 135 were): they now are, in `Rick Tew Archive/Photos/From Canva/`. His 320 (an old Level Two
     certificate) became a NEW Instructor certificate, in the Instructor price card since 28 Oct 2026 (his click
-    "Under the Instructor price card"; `hininja/img/rtms/instructor-certificate.webp`, source in the Extreme Pro
-    takes `instructor-certificate/`): no name, date or signature on it. Never show the old one (a student's name and
+    "Under the Instructor price card"; since 2 Jan 2027 the picture is `hininja/img/rtms/instructor-certificate-2027.webp`,
+    the one before it said "certified to teach" and is deleted, his click; source on Kingston, takes `instructor-certificate/`): no name, date or signature on it. Never show the old one (a student's name and
     a date).
   - **`#system`**, between the belts and Mastery: Rick Tew's Martial Science, the two logos from his training
     shirt (round Mind Body Spirit on the back, the red patch on the chest), the free PDF
@@ -579,3 +579,8 @@ His GO here, 29 Dec: "GO, put it live". His clicks here: "Good, finish it", and 
 - **The class times stand there and in the mail only.** The camp page and the chat keep "The exact times come with your booking". The exact place comes by email before arrival.
 - `node tests/ninja-thanks.mjs` checks that its facts are the camp page's own: change a fact on one, change it on the other.
 - **Signing online is parked** (Rick, the same day, through the Digital Dojo), so `/sign/camp/` was taken down. It opened nothing any more; the Digital Dojo's builder can make it again.
+
+**2 Jan 2027, certificates and the logo.** Rick: "We do not sell certification to teach etc but we provide certifications in our training to prove they
+achieved that level and so we would be okay with them sharing up to that level". So a certificate proves the level a student reached, never a license to
+teach. The round Rick Tew's Martial Science logo on the home page is the new sharp one, his click: `assets/images/w/rtms-logo-2027.webp` (MIND, BODY and
+SPIRIT in white; vector on Kingston, Studio/RickTew/takes/rtms-logo/2027-01-02/). Use it wherever that logo is needed.
